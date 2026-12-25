@@ -188,15 +188,19 @@
 
 ## US3 緊急時向當地人求助
 
-- [ ] T013 [US3] 全螢幕展示卡：複製、朗讀與日文斷行
-  - 狀態：Pending
+- [x] T013 [US3] 全螢幕展示卡：複製、朗讀與日文斷行
+  - 狀態：Done
   - 需求：FR-013
-  - 範圍：`src/controls/DisplayCard/`、`src/services/speech.ts`、`src/services/clipboard.ts`、`package.json`
+  - 範圍：`src/controls/DisplayCard/`、`src/services/speech.ts`、`src/services/clipboard.ts`、`src/utils/japanese.ts`、`src/views/shares/theme/theme.css`、`package.json`、`tests/`
   - 依賴：T005
   - 驗收：`npm run e2e -- -g FR-013`：可全螢幕、複製、朗讀；不支援時顯示替代方式；Esc 可關閉且焦點回到原按鈕；大字模式不截斷
-  - 驗證：NotRun
-  - 證據：無
-  - 未解與下一步：安裝方案核准的 `budoux`
+  - 驗證：Passed
+  - 證據：commit=b10842323bca2b0e5972bd9b684d5aa87fe53821；command=npm run build；exit=0；time=2026-12-25T15:41:34+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=建置成功
+  - 證據：commit=b10842323bca2b0e5972bd9b684d5aa87fe53821；command=npm run lint；exit=0；time=2026-12-25T15:41:34+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=無錯誤
+  - 證據：commit=b10842323bca2b0e5972bd9b684d5aa87fe53821；command=npm test；exit=0；time=2026-12-25T15:41:34+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=10 項通過
+  - 證據：commit=b10842323bca2b0e5972bd9b684d5aa87fe53821；command=npm run e2e -- -g FR-013；exit=0；time=2026-12-25T15:41:34+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=17 項通過
+  - 證據：commit=b10842323bca2b0e5972bd9b684d5aa87fe53821；command=npm run e2e；exit=0；time=2026-12-25T15:41:34+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=113 項通過
+  - 未解與下一步：已安裝 `budoux` 0.11。`npm audit` 回報 4 個高風險，全部來自它給 Node 使用的 `linkedom`；瀏覽器版不含該套件，已檢查打包結果，不用 `--force` 降版。設計稿上的「撥打 119」按鈕於 T014 加入。朗讀以模擬測試，日語語音須以 Android 與 iOS 實機確認
 
 - [ ] T014 [US3] 緊急求助章：11 種情境與個人緊急資料
   - 狀態：Pending
