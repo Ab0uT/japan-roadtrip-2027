@@ -48,3 +48,56 @@
 .table td.numeric {
   white-space: nowrap;
 }
+
+@media (max-width: 767px) {
+  .stack,
+  .stack tbody,
+  .stack tr,
+  .stack th,
+  .stack td {
+    display: block;
+  }
+
+  /* 欄名改放在各欄內容前，表頭只保留給報讀 */
+  .stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .stack tbody tr {
+    padding: 0.875rem 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .stack tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .stack tbody th,
+  .stack tbody td {
+    padding: 0.125rem 0;
+    border-bottom: 0;
+  }
+
+  .stack tbody th {
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  .stack td::before {
+    content: attr(data-column) / '';
+    display: block;
+    margin-top: 0.375rem;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .stack td {
+    min-width: 7.5rem;
+  }
+}

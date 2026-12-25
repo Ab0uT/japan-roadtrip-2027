@@ -145,14 +145,20 @@ test.describe('FR-002', () => {
     })
 
   for (const width of [320, 390, 768, 1024, 1440])
-    for (const [theme, large] of [['light', '0'], ['dark', '0'], ['light', '1'], ['dark', '1']])
-      test(`版面正確：${width}px、${theme}${large === '1' ? '、大字' : ''}`, async ({ page }) => {
+    for (const [theme, large, route] of [
+      ['light', '0', 'short'],
+      ['dark', '0', 'full'],
+      ['light', '1', 'full'],
+      ['dark', '1', 'short'],
+    ])
+      test(`版面正確：${width}px、${theme}、${route}${large === '1' ? '、大字' : ''}`, async ({ page }) => {
         await page.addInitScript(
-          ([themeValue, largeValue]) => {
+          ([themeValue, largeValue, routeValue]) => {
             localStorage.setItem('sanin27-theme', themeValue)
             localStorage.setItem('sanin27-large', largeValue)
+            localStorage.setItem('sanin27-routeMode', routeValue)
           },
-          [theme, large],
+          [theme, large, route],
         )
         await page.setViewportSize({ width, height: 900 })
         await page.goto('./')
@@ -166,7 +172,7 @@ test.describe('FR-002', () => {
             range.selectNodeContents(el)
             return new Set([...range.getClientRects()].map(({ top }) => Math.round(top))).size
           }
-          for (const el of document.querySelectorAll('h1 span, [class*=toolbar] a[href="#help"]'))
+          for (const el of document.querySelectorAll('h1, [class*=toolbar] a[href="#help"]'))
             if (lines(el) > 1) found.push(`詞組被拆成兩行：${el.textContent}`)
           const visible = (el: Element) => el.checkVisibility() && el.getBoundingClientRect().width > 0
           if (document.documentElement.scrollWidth > innerWidth) found.push('頁面出現水平捲動')
@@ -186,6 +192,15 @@ test.describe('FR-002', () => {
             const art = part.getBoundingClientRect()
             if (boxes.some((b) => b.right > art.left && b.left < art.right && b.bottom > art.top && b.top < art.bottom))
               found.push(`標題壓到插畫：${part.getAttribute('data-part')}`)
+          }
+          // 日期列不可蓋到太陽或月亮
+          const row = document.querySelector('header [role=radiogroup]')!.getBoundingClientRect()
+          for (const part of document.querySelectorAll('header :is([data-part=sun], [data-part=moon])')) {
+            if (!visible(part)) continue
+            const { top, bottom } = part.getBoundingClientRect()
+            // 夕陽是完整的圓，下半部在海面後方
+            const shown = part.getAttribute('data-part') === 'sun' ? (top + bottom) / 2 : bottom
+            if (shown > row.top) found.push('日期列蓋到太陽或月亮')
           }
           return found
         })

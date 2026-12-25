@@ -49,7 +49,7 @@
   gap: 0.25rem;
   padding: 0.25rem;
   border-radius: 2rem;
-  background: var(--color-field);
+  background: var(--color-card);
 }
 
 .day .face,
@@ -63,6 +63,9 @@
 }
 
 .day-scene .face {
+  /* 插畫尺寸固定，大字模式也不能蓋到海面倒影 */
+  min-height: 66px;
+  border-radius: 33px;
   background: var(--color-chip);
   color: var(--color-chip-ink);
 }

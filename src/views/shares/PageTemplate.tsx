@@ -10,14 +10,18 @@ import styles from './PageTemplate.module.css'
 const CHAPTER_IDS = CHAPTERS.map(({ id }) => id)
 
 interface PageTemplateProps {
-  /** 頁首插畫上的標題 */
+  /** 頁首插畫上的標題與日期列 */
   hero: ReactNode
+  /** 緊接在頁首下方，途中最常用的內容 */
+  lead: ReactNode
+  /** 網站說明，位於章節之前 */
+  intro: ReactNode
   /** 依序放入各章節 */
   children: ReactNode
 }
 
 /** 整個網站的外框：工具列、頁首插畫、章節導覽、內容與頁尾。 */
-export function PageTemplate({ hero, children }: PageTemplateProps) {
+export function PageTemplate({ hero, lead, intro, children }: PageTemplateProps) {
   useHashNavigation()
   const current = useCurrentChapter(CHAPTER_IDS)
 
@@ -40,7 +44,7 @@ export function PageTemplate({ hero, children }: PageTemplateProps) {
 
       <header className={styles.hero}>
         <HeroScene />
-        <div className={styles.heroText}>{hero}</div>
+        {hero}
       </header>
 
       <div className={styles.layout}>
@@ -48,7 +52,9 @@ export function PageTemplate({ hero, children }: PageTemplateProps) {
           <ChapterList current={current} />
         </nav>
         <main id="content" className={styles.main}>
+          {lead}
           <ChapterJump />
+          {intro}
           {children}
         </main>
       </div>

@@ -4,6 +4,8 @@ export interface Chapter {
   /** 也是章節網址，舊版連結與書籤會用到，不可更改 */
   id: string
   title: string
+  /** 標題上方的小字 */
+  eyebrow?: string
   /** 選單使用的短名稱 */
   label: string
   motif: Motif
@@ -12,7 +14,7 @@ export interface Chapter {
 }
 
 export const CHAPTERS = [
-  { id: 'overview', label: '旅遊總覽', title: '旅遊總覽', motif: 'torii' },
+  { id: 'overview', label: '旅遊總覽', title: '旅遊總覽', eyebrow: 'START HERE', motif: 'torii' },
   { id: 'days', label: '每日行程', title: '每日行程｜神社慢旅行', motif: 'torii' },
   { id: 'route', label: '路線地圖', title: '環狀路線地圖', motif: 'lighthouse' },
   { id: 'shrines', label: '神社海岸', title: '神社・海岸自由探索', motif: 'torii' },

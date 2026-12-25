@@ -51,10 +51,6 @@
   color: var(--scene-ink);
 }
 
-.heroText {
-  position: relative;
-}
-
 .layout {
   max-width: 85rem;
   margin: 0 auto;
@@ -105,10 +101,6 @@
   .hero {
     min-height: 25rem;
     padding: 1.25rem 2.5rem 168px;
-  }
-
-  .heroText {
-    max-width: 42%;
   }
 
   .layout {
