@@ -1,0 +1,96 @@
+/*
+ * 「C 日本海夕照」設計稿的配色。元件只使用這些變數，不直接寫色碼。
+ * 名稱結尾的 -ink 是放在同名底色上的文字顏色。
+ */
+:root {
+  color-scheme: light;
+
+  --color-bg: #eef3f6;
+  --color-card: #fff;
+  --color-ink: #12314f;
+  --color-muted: #48627a;
+  --color-line: #d3dee6;
+  --color-field: #eef3f6;
+  --color-field-line: #6c859a;
+  --color-link: #a33a0b;
+  --color-ok: #1f5678;
+
+  --color-primary: #b8430f;
+  --color-primary-ink: #fff;
+  --color-selected: #f7c59f;
+  --color-selected-ink: #12314f;
+  --color-control: #fff;
+  --color-control-ink: #12314f;
+  --color-bar: #12314f;
+  --color-bar-ink: #fff;
+  --color-chip: #1f4a6e;
+  --color-chip-ink: #fff;
+  --color-notice: #fbe6d6;
+  --color-notice-ink: #7a2c08;
+  --color-sos: #a3201b;
+  --color-sos-ink: #fff;
+
+  --scene-sky: #f7c59f;
+  --scene-sky-low: #f3a778;
+  --scene-ink: #12314f;
+  --scene-sun: #e8602c;
+  --scene-sea: #1f5678;
+  --scene-land: #12314f;
+  --scene-glow: #f3a778;
+
+  --map-sea: #a9cfdf;
+  --map-land: #fcebdd;
+  --map-edge: #e9b48f;
+  --map-halo: #fff8f1;
+  --map-line: #b8430f;
+  --map-wave: #7fb2c8;
+
+  --font-body: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --font-title: var(--font-body);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: #0b1b2c;
+  --color-card: #142d45;
+  --color-ink: #eaf1f6;
+  --color-muted: #a9bece;
+  --color-line: #2b4964;
+  --color-field: #0f2437;
+  --color-field-line: #6f8ca3;
+  --color-link: #f6b48c;
+  --color-ok: #8cc4e6;
+
+  --color-primary: #f2a071;
+  --color-primary-ink: #0b1b2c;
+  --color-selected: #f2a071;
+  --color-selected-ink: #0b1b2c;
+  --color-control: #1d4363;
+  --color-control-ink: #eaf1f6;
+  --color-bar: #1b3a57;
+  --color-chip: #1d4363;
+  --color-notice: #3d2c2a;
+  --color-notice-ink: #f9c6a6;
+  --color-sos: #c22a24;
+
+  --scene-sky: #13283f;
+  --scene-sky-low: #2a3d58;
+  --scene-ink: #f6e3d3;
+  --scene-sun: #f6d9b8;
+  --scene-sea: #173e5b;
+  --scene-land: #081626;
+  --scene-glow: #f2a071;
+
+  --map-sea: #0f2c44;
+  --map-land: #2a4a66;
+  --map-edge: #4a6e8c;
+  --map-halo: #0b1b2c;
+  --map-line: #f2a071;
+  --map-wave: #2b5474;
+}
+
+/* 尺寸一律用 rem，大字模式只需放大根字級 */
+:root[data-large] {
+  font-size: 125%;
+}

@@ -2,9 +2,16 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
+import { applySettings } from './views/shares/theme/theme.ts'
+import { ThemeSwitch } from './views/shares/theme/ThemeSwitch.tsx'
+
+// 在畫面出現前套用，避免先閃過另一種顏色
+applySettings()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
+    {/* T007 建立頁首後移入 PageTemplate */}
+    <ThemeSwitch />
     <App />
   </StrictMode>,
 )
