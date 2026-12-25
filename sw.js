@@ -1,35 +1,67 @@
 // Service Worker 範本。建置時由 vite.config.ts 填入版本與檔案清單，輸出為 dist/sw.js。
-const CACHE = 'sanin-guide-__CACHE_VERSION__'
+
+// 核心快取：頁面、樣式與所有章節，每次建置換新。舊版網站也使用這個前綴，更新後會一併清除。
+// 地圖快取須使用其他前綴，才不會在網站改版時被刪除。
+const CORE_PREFIX = 'sanin-guide-'
+const CORE = `${CORE_PREFIX}__CACHE_VERSION__`
 const FILES = __PRECACHE_FILES__
 
-self.addEventListener('install', (event) => {
-  // cache: 'reload' 略過 HTTP 快取，避免新版快取存到舊的 index.html
-  const requests = FILES.map((file) => new Request(file, { cache: 'reload' }))
-  event.waitUntil(
-    caches.open(CACHE)
-      .then((cache) => cache.addAll(requests))
-      .then(() => self.skipWaiting()),
-  )
-})
+// V5.2 的快取名稱。V5.2 會直接使用瀏覽器暫存的頁面，發布新版後約 10 分鐘內仍可能顯示舊版
+const LEGACY = 'sanin-guide-2027-v5.2'
 
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(
-        keys.filter((key) => key.startsWith('sanin-guide-') && key !== CACHE).map((key) => caches.delete(key)),
-      ))
-      .then(() => self.clients.claim()),
-  )
-})
+// 訊號微弱時，超過這個時間就先顯示已下載的內容
+const PAGE_TIMEOUT_MS = 4000
+
+async function install() {
+  const cache = await caches.open(CORE)
+  try {
+    // cache: 'reload' 略過 HTTP 快取，避免新版快取存到舊的檔案
+    await cache.addAll(FILES.map((file) => new Request(file, { cache: 'reload' })))
+  } catch (error) {
+    // 任何一個檔案失敗就放棄這次更新，舊快取維持可用，下次開啟再試
+    await caches.delete(CORE)
+    throw error
+  }
+  await self.skipWaiting()
+}
+
+async function activate() {
+  const names = await caches.keys()
+  await Promise.all(names.filter((name) => name.startsWith(CORE_PREFIX) && name !== CORE).map((name) => caches.delete(name)))
+  await self.clients.claim()
+
+  if (names.includes(LEGACY)) {
+    // 從 V5.2 換過來的這一次，重新載入開著的頁面。不可等待完成：載入頁面須等 activate 結束
+    const pages = await self.clients.matchAll({ type: 'window' })
+    for (const page of pages) page.navigate(page.url).catch(() => {})
+  }
+}
+
+async function fromCore(request) {
+  const cache = await caches.open(CORE)
+  return cache.match(request, { ignoreVary: true })
+}
+
+/** 頁面優先使用網路上的最新版；離線、伺服器故障或等候過久時使用已下載的內容。 */
+async function openPage(request) {
+  // no-cache：向伺服器確認是否有新版，不直接使用瀏覽器暫存的頁面
+  const network = fetch(request, { cache: 'no-cache' })
+  const cached = await fromCore('./index.html')
+  if (!cached) return network
+
+  const latest = network.then((response) => (response.status >= 500 ? cached : response)).catch(() => cached)
+  const timeout = new Promise((resolve) => setTimeout(resolve, PAGE_TIMEOUT_MS, cached))
+  return Promise.race([latest, timeout])
+}
+
+self.addEventListener('install', (event) => event.waitUntil(install()))
+self.addEventListener('activate', (event) => event.waitUntil(activate()))
 
 self.addEventListener('fetch', (event) => {
   const { request } = event
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return
 
-  // 頁面優先走網路，離線時才用快取
-  if (request.mode === 'navigate') {
-    event.respondWith(fetch(request).catch(() => caches.match('./index.html', { ignoreVary: true })))
-    return
-  }
-  event.respondWith(caches.match(request, { ignoreVary: true }).then((cached) => cached || fetch(request)))
+  event.respondWith(
+    request.mode === 'navigate' ? openPage(request) : fromCore(request).then((cached) => cached ?? fetch(request)),
+  )
 })

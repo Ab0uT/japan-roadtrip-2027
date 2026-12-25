@@ -17,7 +17,8 @@ function serviceWorker(): Plugin {
       const files = readdirSync(dir, { recursive: true, encoding: 'utf8' })
         .filter((file) => statSync(join(dir, file)).isFile())
         .map((file) => file.replaceAll('\\', '/'))
-        .filter((file) => file !== 'sw.js' && !file.endsWith('.map'))
+        // 地圖資料另外快取，不列入核心
+        .filter((file) => file !== 'sw.js' && !file.endsWith('.map') && !file.startsWith('map/'))
         .sort()
 
       const template = readFileSync(join(import.meta.dirname, 'sw.js'), 'utf8')
