@@ -23,7 +23,7 @@ const INTERACTIVE: Record<string, string> = {
 }
 
 /** 已搬移的章節，逐字與舊版比對 */
-const MIGRATED = ['overview', 'days', 'shrines', 'shopping-area', 'insurance', 'road', 'fuel', 'machines', 'apps', 'esim', 'help', 'chairing', 'gourmet', 'food', 'culture', 'faq', 'emergency', 'sources']
+const MIGRATED = ['overview', 'days', 'shrines', 'shopping-area', 'insurance', 'road', 'fuel', 'machines', 'apps', 'esim', 'help', 'language', 'chairing', 'gourmet', 'food', 'culture', 'faq', 'emergency', 'sources']
 
 for (const id of MIGRATED)
   test(`content:${id} 文字、表格與連結和舊版相同`, async ({ page }) => {

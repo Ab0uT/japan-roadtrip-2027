@@ -2,22 +2,25 @@ import styles from './TextField.module.css'
 
 interface TextFieldProps {
   label: string
-  type?: 'text' | 'tel'
+  /** 畫面上已有說明文字時，只保留報讀名稱 */
+  hideLabel?: boolean
+  type?: 'text' | 'tel' | 'search'
   placeholder?: string
   value: string
   onChange: (value: string) => void
-  /** 輸入內容需要注意時的說明 */
+  /** 輸入內容的說明或搜尋結果，改變時會報讀 */
   hint?: string
 }
 
-export function TextField({ label, type = 'text', placeholder, value, onChange, hint }: TextFieldProps) {
+export function TextField({ label, hideLabel, type = 'text', placeholder, value, onChange, hint }: TextFieldProps) {
   return (
     <div>
       <label className={styles.field}>
-        <span className={styles.label}>{label}</span>
+        {!hideLabel && <span className={styles.label}>{label}</span>}
         <input
           className={styles.input}
           type={type}
+          aria-label={hideLabel ? label : undefined}
           placeholder={placeholder}
           value={value}
           onChange={(event) => onChange(event.target.value)}

@@ -12,6 +12,7 @@ import { Fuel } from './views/chapters/Fuel.tsx'
 import { Gourmet } from './views/chapters/Gourmet.tsx'
 import { Help } from './views/chapters/Help.tsx'
 import { Insurance } from './views/chapters/Insurance.tsx'
+import { Language } from './views/chapters/Language.tsx'
 import { Machines } from './views/chapters/Machines.tsx'
 import { Overview } from './views/chapters/Overview.tsx'
 import { Road } from './views/chapters/Road.tsx'
@@ -35,6 +36,7 @@ const CONTENT: Partial<Record<ChapterId, ComponentType>> = {
   apps: Apps,
   esim: Esim,
   help: Help,
+  language: Language,
   chairing: Chairing,
   gourmet: Gourmet,
   food: Food,
