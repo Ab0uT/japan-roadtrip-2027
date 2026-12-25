@@ -19,15 +19,19 @@
   - 證據：commit=c6bed02225c7105b7a9d9033e7a1bb384d5067b6；command=npm run e2e；exit=0；time=2026-12-25T14:29:41+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=2 項通過
   - 未解與下一步：提交前另以錯誤預期值試跑，單元與瀏覽器測試都如預期失敗；舊版頁面檔名為 `legacy-v5.2.html`
 
-- [ ] T002 [共用] 由舊版頁面實際執行，產生預期結果檔 `tests/fixtures/legacy-expected.json`
-  - 狀態：Pending
+- [x] T002 [共用] 由舊版頁面實際執行，產生預期結果檔 `tests/fixtures/legacy-expected.json`
+  - 狀態：Done
   - 需求：FR-004、FR-006、FR-007、FR-009、FR-010、FR-012
   - 範圍：`tests/`；不改舊版頁面
   - 依賴：T001
   - 驗收：`npm run e2e -- -g legacy-baseline` 重新產生的結果與檔案一致；含 12 種預算組合、37 個準備項目與各篩選結果、5 個搜尋詞筆數、11 種求助情境、15 種食材
-  - 驗證：NotRun
-  - 證據：無
-  - 未解與下一步：無
+  - 驗證：Passed
+  - 證據：commit=c8910515c14f7a6bd5045ce8df8ce1a831b3a853；command=npm run build；exit=0；time=2026-12-25T14:32:06+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=建置成功
+  - 證據：commit=c8910515c14f7a6bd5045ce8df8ce1a831b3a853；command=npm run lint；exit=0；time=2026-12-25T14:32:06+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=無錯誤
+  - 證據：commit=c8910515c14f7a6bd5045ce8df8ce1a831b3a853；command=npm test；exit=0；time=2026-12-25T14:32:06+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=1 項通過
+  - 證據：commit=c8910515c14f7a6bd5045ce8df8ce1a831b3a853；command=npm run e2e -- -g legacy-baseline；exit=0；time=2026-12-25T14:32:06+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=1 項通過
+  - 證據：commit=c8910515c14f7a6bd5045ce8df8ce1a831b3a853；command=npm run e2e；exit=0；time=2026-12-25T14:32:06+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=3 項通過
+  - 未解與下一步：提交前竄改一筆總額，測試如預期失敗。`budget.resets` 的 B 路線是舊版錯誤（購物 10,000、總額 51,827），新版應依 FR-008 為 11,000、52,827
 
 - [ ] T003 [共用] 本機儲存：`src/services/storage.ts`
   - 狀態：Pending
