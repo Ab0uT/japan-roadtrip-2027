@@ -262,15 +262,19 @@
   - 證據：commit=9782b43a5e3ec3d2f6b03388165157818178ddcd；command=npm run e2e；exit=0；time=2026-12-25T16:25:25+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=127 項通過
   - 未解與下一步：只有計算規則，畫面與切換路線時的重設於 T018 接上。人數不是 1 至 6 的整數時以 1 人計。金額沿用舊版估算，未重新查價
 
-- [ ] T018 [US4] 費用與住宿章
-  - 狀態：Pending
+- [x] T018 [US4] 費用與住宿章
+  - 狀態：Done
   - 需求：FR-006、FR-008、FR-023
-  - 範圍：`src/views/chapters/`
+  - 範圍：`src/views/chapters/`、`src/services/`、`src/data/`、`src/utils/budget.ts`、`src/controls/TextField/`、`src/App.tsx`、`tests/e2e/`
   - 依賴：T003、T007、T008、T017
   - 驗收：`npm run e2e -- -g "budget|content:budget"`：調整欄位後總額即時更新並保留；切換路線與人數依規則重設；B 路線恢復後購物為 11,000
-  - 驗證：NotRun
-  - 證據：無
-  - 未解與下一步：無
+  - 驗證：Passed
+  - 證據：commit=91ca7c6e8fa29b11aeb1911ee6f6dd844eb1fad0；command=npm run build；exit=0；time=2026-12-25T16:38:37+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=建置成功
+  - 證據：commit=91ca7c6e8fa29b11aeb1911ee6f6dd844eb1fad0；command=npm run lint；exit=0；time=2026-12-25T16:38:37+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=無錯誤
+  - 證據：commit=91ca7c6e8fa29b11aeb1911ee6f6dd844eb1fad0；command=npm test；exit=0；time=2026-12-25T16:38:37+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=26 項通過
+  - 證據：commit=91ca7c6e8fa29b11aeb1911ee6f6dd844eb1fad0；command=npm run e2e -- -g "budget|content:budget"；exit=0；time=2026-12-25T16:38:37+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=9 項通過
+  - 證據：commit=91ca7c6e8fa29b11aeb1911ee6f6dd844eb1fad0；command=npm run e2e；exit=0；time=2026-12-25T16:38:37+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=136 項通過
+  - 未解與下一步：金額、住宿與評論沿用舊版，未重新查證；未做報讀軟體與實機測試
 
 - [ ] T019 [US4] 準備清單的篩選與進度計算：`src/utils/prep.ts`
   - 狀態：Pending
