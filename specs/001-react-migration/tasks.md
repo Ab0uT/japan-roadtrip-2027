@@ -156,17 +156,21 @@
   - 證據：commit=f4b770621b3ddc700ba58fbaa47f1559d4b5f65f；command=npm test；exit=0；time=2026-12-25T15:15:24+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=8 項通過
   - 證據：commit=f4b770621b3ddc700ba58fbaa47f1559d4b5f65f；command=npm run e2e -- -g "content:(insurance|road|fuel|machines|layout)"；exit=0；time=2026-12-25T15:15:24+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=10 項通過，含 320px 表格檢查
   - 證據：commit=f4b770621b3ddc700ba58fbaa47f1559d4b5f65f；command=npm run e2e；exit=0；time=2026-12-25T15:15:24+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=81 項通過
-  - 未解與下一步：這四章在舊版沒有電話連結；兩間加油站的電話沿用純文字，但設計稿畫成可撥號連結，由負責人決定是否改為連結。租車、加油與道路資訊沿用舊版文字，未重新查核
+  - 未解與下一步：這四章在舊版沒有電話連結；兩間加油站的電話沿用純文字，但設計稿畫成可撥號連結，負責人已於 2026-12-25 決定維持純文字。租車、加油與道路資訊沿用舊版文字，未重新查核
 
-- [ ] T011 [US1] App、eSIM、文化禮儀、安心旅遊、出發前速查、官方資訊六章
-  - 狀態：Pending
+- [x] T011 [US1] App、eSIM、文化禮儀、安心旅遊、出發前速查、官方資訊六章
+  - 狀態：Done
   - 需求：FR-001、FR-023
-  - 範圍：`src/views/chapters/`、`src/data/`
+  - 範圍：`src/views/`、`src/data/`、`src/controls/`、`src/App.tsx`、`tests/e2e/`
   - 依賴：T007
   - 驗收：`npm run e2e -- -g "content:(apps|esim|culture|faq|emergency|sources)"`：與舊版一致；手機平台篩選可用；使用說明改為加入主畫面，章節數為 22
-  - 驗證：NotRun
-  - 證據：無
-  - 未解與下一步：無
+  - 驗證：Passed
+  - 證據：commit=dd3d0f3e44854b23aa266ccadf762688689dd0c5；command=npm run build；exit=0；time=2026-12-25T15:19:15+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=建置成功
+  - 證據：commit=dd3d0f3e44854b23aa266ccadf762688689dd0c5；command=npm run lint；exit=0；time=2026-12-25T15:19:15+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=無錯誤
+  - 證據：commit=dd3d0f3e44854b23aa266ccadf762688689dd0c5；command=npm test；exit=0；time=2026-12-25T15:19:15+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=8 項通過
+  - 證據：commit=dd3d0f3e44854b23aa266ccadf762688689dd0c5；command=npm run e2e -- -g "content:(apps|esim|culture|faq|emergency|sources)"；exit=0；time=2026-12-25T15:19:15+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=8 項通過
+  - 證據：commit=dd3d0f3e44854b23aa266ccadf762688689dd0c5；command=npm run e2e；exit=0；time=2026-12-25T15:19:15+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=89 項通過
+  - 未解與下一步：除官方資訊的使用說明外，App 章節最後一句也提到下載 HTML 檔，一併改為連線開啟一次後可離線使用；兩處新文字列在 `tests/e2e/content.spec.ts` 的 `CHANGES`，由負責人於 T028 確認。`README.txt` 仍寫可下載單一 HTML，發布前須更新。各項資訊沿用舊版文字，未重新查核
 
 - [ ] T012 [US1] 核心離線快取：與地圖快取分開
   - 狀態：Pending
