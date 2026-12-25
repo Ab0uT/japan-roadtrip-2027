@@ -248,15 +248,19 @@
 
 ## US4 出發前準備與試算
 
-- [ ] T017 [US4] 預算計算：`src/utils/budget.ts`
-  - 狀態：Pending
+- [x] T017 [US4] 預算計算：`src/utils/budget.ts`
+  - 狀態：Done
   - 需求：FR-006、FR-007、FR-008
   - 範圍：`src/utils/`、`src/data/`、`tests/unit/`
   - 依賴：T002
   - 驗收：`npm test -- -t "FR-006|FR-007|FR-008"`：12 種組合與舊版相同；負數、空白與非數字以 0 計；恢復估算值 A 為 49,127、B 為 52,827
-  - 驗證：NotRun
-  - 證據：無
-  - 未解與下一步：無
+  - 驗證：Passed
+  - 證據：commit=9782b43a5e3ec3d2f6b03388165157818178ddcd；command=npm run build；exit=0；time=2026-12-25T16:25:25+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=建置成功
+  - 證據：commit=9782b43a5e3ec3d2f6b03388165157818178ddcd；command=npm run lint；exit=0；time=2026-12-25T16:25:25+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=無錯誤
+  - 證據：commit=9782b43a5e3ec3d2f6b03388165157818178ddcd；command=npm test；exit=0；time=2026-12-25T16:25:25+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=26 項通過
+  - 證據：commit=9782b43a5e3ec3d2f6b03388165157818178ddcd；command=npm test -- -t "FR-006|FR-007|FR-008"；exit=0；time=2026-12-25T16:25:25+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=12 項通過
+  - 證據：commit=9782b43a5e3ec3d2f6b03388165157818178ddcd；command=npm run e2e；exit=0；time=2026-12-25T16:25:25+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=127 項通過
+  - 未解與下一步：只有計算規則，畫面與切換路線時的重設於 T018 接上。人數不是 1 至 6 的整數時以 1 人計。金額沿用舊版估算，未重新查價
 
 - [ ] T018 [US4] 費用與住宿章
   - 狀態：Pending
