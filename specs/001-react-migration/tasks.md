@@ -33,15 +33,20 @@
   - 證據：commit=c8910515c14f7a6bd5045ce8df8ce1a831b3a853；command=npm run e2e；exit=0；time=2026-12-25T14:32:06+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=3 項通過
   - 未解與下一步：提交前竄改一筆總額，測試如預期失敗。`budget.resets` 的 B 路線是舊版錯誤（購物 10,000、總額 51,827），新版應依 FR-008 為 11,000、52,827
 
-- [ ] T003 [共用] 本機儲存：`src/services/storage.ts`
-  - 狀態：Pending
+- [x] T003 [共用] 本機儲存：`src/services/storage.ts`
+  - 狀態：Done
   - 需求：FR-019、FR-020
   - 範圍：`src/services/`、`tests/unit/`；鍵值名稱與格式不得改變
   - 依賴：T001
   - 驗收：`npm test -- -t FR-019`：能讀出舊版寫入的每一類資料；禁止儲存時改用記憶體並回報失敗；不合法的值回到預設。`npm test -- -t FR-020`：程式沒有對外請求
-  - 驗證：NotRun
-  - 證據：無
-  - 未解與下一步：無
+  - 驗證：Passed
+  - 證據：commit=0002c636736ed077ae04683a12540bb21aef6121；command=npm run build；exit=0；time=2026-12-25T14:34:14+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=建置成功
+  - 證據：commit=0002c636736ed077ae04683a12540bb21aef6121；command=npm run lint；exit=0；time=2026-12-25T14:34:14+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=無錯誤
+  - 證據：commit=0002c636736ed077ae04683a12540bb21aef6121；command=npm test -- -t FR-019；exit=0；time=2026-12-25T14:34:14+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=6 項通過
+  - 證據：commit=0002c636736ed077ae04683a12540bb21aef6121；command=npm test -- -t FR-020；exit=0；time=2026-12-25T14:34:14+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=1 項通過
+  - 證據：commit=0002c636736ed077ae04683a12540bb21aef6121；command=npm test；exit=0；time=2026-12-25T14:34:14+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=8 項通過
+  - 證據：commit=0002c636736ed077ae04683a12540bb21aef6121；command=npm run e2e；exit=0；time=2026-12-25T14:34:14+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=3 項通過
+  - 未解與下一步：提交前改動鍵值前綴，測試如預期失敗。寫入失敗時回傳 `false`，由使用的章節顯示提示；整個網站的對外請求於 T027 以瀏覽器檢查
 
 - [ ] T004 [共用] 主題與字型：夕照配色變數、淺色／深色／自動、大字模式
   - 狀態：Pending
