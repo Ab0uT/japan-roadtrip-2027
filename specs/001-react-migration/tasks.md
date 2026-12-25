@@ -232,15 +232,19 @@
   - 證據：commit=f3379d0d03c270c25c2a042ab3852e0168d5fd76；command=npm run e2e；exit=0；time=2026-12-25T16:14:54+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=124 項通過
   - 未解與下一步：負責人於 2026-12-25 決定記住「避免原因」，新增鍵值 `sanin27-dietReason`；舊版會忽略此鍵值。日文未經母語者確認，沿用舊版文字
 
-- [ ] T016 [US3] 實用日語章：14 句、補充句與搜尋
-  - 狀態：Pending
+- [x] T016 [US3] 實用日語章：14 句、補充句與搜尋
+  - 狀態：Done
   - 需求：FR-014
-  - 範圍：`src/views/chapters/`、`src/data/`
+  - 範圍：`src/views/chapters/`、`src/data/`、`src/controls/TextField/`、`src/utils/text.ts`、`src/App.tsx`、`tests/`
   - 依賴：T007、T013
   - 驗收：`npm run e2e -- -g "FR-014|content:language"`：句數與文字和舊版相同；搜尋可篩選，清空後恢復；點句子可全螢幕展示
-  - 驗證：NotRun
-  - 證據：無
-  - 未解與下一步：無
+  - 驗證：Passed
+  - 證據：commit=65401815b8b11c45d81c06f92ffe1f314f155c66；command=npm run build；exit=0；time=2026-12-25T16:22:25+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=建置成功
+  - 證據：commit=65401815b8b11c45d81c06f92ffe1f314f155c66；command=npm run lint；exit=0；time=2026-12-25T16:22:25+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=無錯誤
+  - 證據：commit=65401815b8b11c45d81c06f92ffe1f314f155c66；command=npm test；exit=0；time=2026-12-25T16:22:25+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=14 項通過
+  - 證據：commit=65401815b8b11c45d81c06f92ffe1f314f155c66；command=npm run e2e -- -g "FR-014|content:language"；exit=0；time=2026-12-25T16:22:25+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=3 項通過
+  - 證據：commit=65401815b8b11c45d81c06f92ffe1f314f155c66；command=npm run e2e；exit=0；time=2026-12-25T16:22:25+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=127 項通過
+  - 未解與下一步：搜尋範圍與舊版相同，只含 14 句，不含 8 句補充句；搜尋框提示的「加油」因此沒有結果，已改為顯示找不到的說明。是否擴大搜尋或調整提示字由負責人決定
 
 ## US4 出發前準備與試算
 
