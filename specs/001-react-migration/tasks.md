@@ -144,15 +144,19 @@
   - 證據：commit=2baea2dad2694e099fb22a6ef974ef2c9962c3f7；command=npm run e2e；exit=0；time=2026-12-25T15:10:26+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=77 項通過
   - 未解與下一步：外部連結一律在新分頁開啟，舊版採購章節的 3 個官方網站原本在同一分頁開啟。比對連結時，網址中的空白寫成 + 或 %20 視為相同。店家營業與公休沿用舊版文字，未重新查核
 
-- [ ] T010 [US1] 租車與保險、交通與 ETC、加油與休息站、自助設備四章
-  - 狀態：Pending
+- [x] T010 [US1] 租車與保險、交通與 ETC、加油與休息站、自助設備四章
+  - 狀態：Done
   - 需求：FR-001
-  - 範圍：`src/views/chapters/`、`src/data/`
+  - 範圍：`src/views/`、`src/controls/`、`src/App.tsx`、`tests/e2e/`
   - 依賴：T007
   - 驗收：`npm run e2e -- -g "content:(insurance|road|fuel|machines)"`：文字、表格、外部與電話連結和舊版一致；寬度 320px 時表格不撐破頁面
-  - 驗證：NotRun
-  - 證據：無
-  - 未解與下一步：無
+  - 驗證：Passed
+  - 證據：commit=f4b770621b3ddc700ba58fbaa47f1559d4b5f65f；command=npm run build；exit=0；time=2026-12-25T15:15:24+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=建置成功
+  - 證據：commit=f4b770621b3ddc700ba58fbaa47f1559d4b5f65f；command=npm run lint；exit=0；time=2026-12-25T15:15:24+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=無錯誤
+  - 證據：commit=f4b770621b3ddc700ba58fbaa47f1559d4b5f65f；command=npm test；exit=0；time=2026-12-25T15:15:24+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=8 項通過
+  - 證據：commit=f4b770621b3ddc700ba58fbaa47f1559d4b5f65f；command=npm run e2e -- -g "content:(insurance|road|fuel|machines|layout)"；exit=0；time=2026-12-25T15:15:24+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=10 項通過，含 320px 表格檢查
+  - 證據：commit=f4b770621b3ddc700ba58fbaa47f1559d4b5f65f；command=npm run e2e；exit=0；time=2026-12-25T15:15:24+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=81 項通過
+  - 未解與下一步：這四章在舊版沒有電話連結；兩間加油站的電話沿用純文字，但設計稿畫成可撥號連結，由負責人決定是否改為連結。租車、加油與道路資訊沿用舊版文字，未重新查核
 
 - [ ] T011 [US1] App、eSIM、文化禮儀、安心旅遊、出發前速查、官方資訊六章
   - 狀態：Pending
