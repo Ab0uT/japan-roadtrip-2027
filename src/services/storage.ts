@@ -29,6 +29,8 @@ export type StorageKey =
   | `v5-budget-${BudgetField}`
   | `prep-${number}`
   | `diet-${number}`
+  /** V5.2 沒有這一項，舊版會忽略 */
+  | 'dietReason'
   | `local-${LocalField}`
 
 /** 瀏覽器無法儲存時的替代，只保留到關閉頁面為止。 */

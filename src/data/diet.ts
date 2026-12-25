@@ -27,6 +27,7 @@ export const INGREDIENTS: readonly Ingredient[] = [
 
 export type DietReason = 'preference' | 'allergy'
 
+/** 值會存入瀏覽器，不可更動 */
 export const DIET_REASONS: readonly { value: DietReason; label: string }[] = [
   { value: 'preference', label: '個人偏好／文化因素' },
   { value: 'allergy', label: '過敏（須確認交叉接觸）' },

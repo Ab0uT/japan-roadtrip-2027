@@ -84,3 +84,29 @@ test('content:food 瀏覽器無法儲存時提示，卡片仍可使用', async (
   await expect(chapter(page).getByRole('alert')).toContainText('瀏覽器無法儲存')
   await expect(card(page)).toContainText('牛肉エキス')
 })
+
+test('content:food 記住避免原因，過敏者重新開啟後仍是過敏說法', async ({ page }) => {
+  await page.goto('./')
+  const reason = chapter(page).getByRole('combobox', { name: '避免原因' })
+  const stored = () => page.evaluate(() => localStorage.getItem('sanin27-dietReason'))
+  // 沒有資料（包含由舊版更新）時為個人偏好，開啟頁面不寫入
+  await expect(reason).toHaveValue('preference')
+  expect(await stored()).toBeNull()
+
+  await box(page, '蛋類').check()
+  await reason.selectOption('allergy')
+  expect(await stored()).toBe('allergy')
+  await page.reload()
+  await expect(reason).toHaveValue('allergy')
+  await expect(card(page)).toContainText('卵に食物アレルギーがあります。')
+
+  await reason.selectOption('preference')
+  await page.reload()
+  await expect(reason).toHaveValue('preference')
+  await expect(card(page)).toContainText('卵は食べられません。')
+
+  // 不合法的值回到個人偏好
+  await page.evaluate(() => localStorage.setItem('sanin27-dietReason', 'unknown'))
+  await page.reload()
+  await expect(reason).toHaveValue('preference')
+})
