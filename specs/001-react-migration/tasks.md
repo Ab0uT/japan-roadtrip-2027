@@ -202,15 +202,20 @@
   - 證據：commit=b10842323bca2b0e5972bd9b684d5aa87fe53821；command=npm run e2e；exit=0；time=2026-12-25T15:41:34+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=113 項通過
   - 未解與下一步：已安裝 `budoux` 0.11。`npm audit` 回報 4 個高風險，全部來自它給 Node 使用的 `linkedom`；瀏覽器版不含該套件，已檢查打包結果，不用 `--force` 降版。設計稿上的「撥打 119」按鈕於 T014 加入。朗讀以模擬測試，日語語音須以 Android 與 iOS 實機確認
 
-- [ ] T014 [US3] 緊急求助章：11 種情境與個人緊急資料
-  - 狀態：Pending
+- [x] T014 [US3] 緊急求助章：11 種情境與個人緊急資料
+  - 狀態：Done
   - 需求：FR-012、FR-015
-  - 範圍：`src/views/chapters/`、`src/data/`
+  - 範圍：`src/views/chapters/`、`src/data/`、`src/controls/`、`src/utils/phone.ts`、`src/App.tsx`、`tests/`
   - 依賴：T002、T003、T007、T013
   - 驗收：`npm test -- -t FR-012:help` 與 `npm run e2e -- -g "FR-015|content:help"`：文字與舊版相同；填電話後出現正確撥號連結，空白或無效時不顯示；測試不得真的撥號
-  - 驗證：NotRun
-  - 證據：無
-  - 未解與下一步：無
+  - 驗證：Passed
+  - 證據：commit=ec6c99de7d8a298bd9a3f2e939b3f62f2557cc97；command=npm run build；exit=0；time=2026-12-25T15:57:09+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=建置成功
+  - 證據：commit=ec6c99de7d8a298bd9a3f2e939b3f62f2557cc97；command=npm run lint；exit=0；time=2026-12-25T15:57:09+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=無錯誤
+  - 證據：commit=ec6c99de7d8a298bd9a3f2e939b3f62f2557cc97；command=npm test；exit=0；time=2026-12-25T15:57:09+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=12 項通過
+  - 證據：commit=ec6c99de7d8a298bd9a3f2e939b3f62f2557cc97；command=npm test -- -t FR-012:help；exit=0；time=2026-12-25T15:57:09+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=1 項通過
+  - 證據：commit=ec6c99de7d8a298bd9a3f2e939b3f62f2557cc97；command=npm run e2e -- -g "FR-015|content:help"；exit=0；time=2026-12-25T15:57:09+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=5 項通過
+  - 證據：commit=ec6c99de7d8a298bd9a3f2e939b3f62f2557cc97；command=npm run e2e；exit=0；time=2026-12-25T15:57:09+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=118 項通過
+  - 未解與下一步：全螢幕求助卡的撥號按鈕依舊版說明對應：需要救護車、有人失去意識、有人受傷為 119，發生交通事故為 110，其餘 7 種不顯示，由負責人於 T028 確認。填寫的電話只取第一組號碼，舊版會把分機併入而撥錯。未實際撥號，撥號介面於實機測試確認。各電話沿用舊版，未重新查核
 
 - [ ] T015 [US3] 飲食限制章：15 種食材與過敏說法
   - 狀態：Pending
