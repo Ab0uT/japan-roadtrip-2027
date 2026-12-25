@@ -217,15 +217,20 @@
   - 證據：commit=ec6c99de7d8a298bd9a3f2e939b3f62f2557cc97；command=npm run e2e；exit=0；time=2026-12-25T15:57:09+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=118 項通過
   - 未解與下一步：全螢幕求助卡的撥號按鈕依舊版說明對應：需要救護車、有人失去意識、有人受傷為 119，發生交通事故為 110，其餘 7 種不顯示，由負責人於 T028 確認。填寫的電話只取第一組號碼，舊版會把分機併入而撥錯。未實際撥號，撥號介面於實機測試確認。各電話沿用舊版，未重新查核
 
-- [ ] T015 [US3] 飲食限制章：15 種食材與過敏說法
-  - 狀態：Pending
+- [x] T015 [US3] 飲食限制章：15 種食材與過敏說法
+  - 狀態：Done
   - 需求：FR-012
-  - 範圍：`src/views/chapters/`、`src/data/`
+  - 範圍：`src/views/chapters/`、`src/data/`、`src/controls/CheckGroup/`、`src/index.css`、`src/App.tsx`、`tests/`
   - 依賴：T002、T003、T007、T013
   - 驗收：`npm test -- -t FR-012:diet` 與 `npm run e2e -- -g content:food`：兩種原因與三種語言的文字和舊版相同；未選食材時顯示提示；選擇會保留
-  - 驗證：NotRun
-  - 證據：無
-  - 未解與下一步：無
+  - 驗證：Passed
+  - 證據：commit=84be480f8e3181b1e5c39935aebb92dc7b7809ba；command=npm run build；exit=0；time=2026-12-25T16:03:00+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=建置成功
+  - 證據：commit=84be480f8e3181b1e5c39935aebb92dc7b7809ba；command=npm run lint；exit=0；time=2026-12-25T16:03:00+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=無錯誤
+  - 證據：commit=84be480f8e3181b1e5c39935aebb92dc7b7809ba；command=npm test；exit=0；time=2026-12-25T16:03:00+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=14 項通過
+  - 證據：commit=84be480f8e3181b1e5c39935aebb92dc7b7809ba；command=npm test -- -t FR-012:diet；exit=0；time=2026-12-25T16:03:00+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=2 項通過
+  - 證據：commit=84be480f8e3181b1e5c39935aebb92dc7b7809ba；command=npm run e2e -- -g content:food；exit=0；time=2026-12-25T16:03:00+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=5 項通過
+  - 證據：commit=84be480f8e3181b1e5c39935aebb92dc7b7809ba；command=npm run e2e；exit=0；time=2026-12-25T16:03:00+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=123 項通過
+  - 未解與下一步：「避免原因」與舊版相同，不會儲存，重新開啟後回到「個人偏好」；過敏者須重新選擇。若要保留須新增儲存鍵值，由負責人決定。日文未經母語者確認，沿用舊版文字
 
 - [ ] T016 [US3] 實用日語章：14 句、補充句與搜尋
   - 狀態：Pending
