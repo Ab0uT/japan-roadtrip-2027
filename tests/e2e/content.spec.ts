@@ -17,10 +17,13 @@ const CHANGES: Record<string, [before: string, after: string][]> = {
 }
 
 /** 由程式產生或改變的部分不列入比對，另有專屬測試；其餘文字仍逐字比對 */
-const INTERACTIVE: Record<string, string> = { help: 'option, button, [aria-live], [role=status]' }
+const INTERACTIVE: Record<string, string> = {
+  help: 'option, button, [aria-live], [role=status]',
+  food: 'option, button, [aria-live], [role=status], [role=group]',
+}
 
 /** 已搬移的章節，逐字與舊版比對 */
-const MIGRATED = ['overview', 'days', 'shrines', 'shopping-area', 'insurance', 'road', 'fuel', 'machines', 'apps', 'esim', 'help', 'chairing', 'gourmet', 'culture', 'faq', 'emergency', 'sources']
+const MIGRATED = ['overview', 'days', 'shrines', 'shopping-area', 'insurance', 'road', 'fuel', 'machines', 'apps', 'esim', 'help', 'chairing', 'gourmet', 'food', 'culture', 'faq', 'emergency', 'sources']
 
 for (const id of MIGRATED)
   test(`content:${id} 文字、表格與連結和舊版相同`, async ({ page }) => {

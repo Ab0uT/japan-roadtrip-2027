@@ -7,6 +7,7 @@ import { Days } from './views/chapters/Days.tsx'
 import { Emergency } from './views/chapters/Emergency.tsx'
 import { Esim } from './views/chapters/Esim.tsx'
 import { Faq } from './views/chapters/Faq.tsx'
+import { Food } from './views/chapters/Food.tsx'
 import { Fuel } from './views/chapters/Fuel.tsx'
 import { Gourmet } from './views/chapters/Gourmet.tsx'
 import { Help } from './views/chapters/Help.tsx'
@@ -36,6 +37,7 @@ const CONTENT: Partial<Record<ChapterId, ComponentType>> = {
   help: Help,
   chairing: Chairing,
   gourmet: Gourmet,
+  food: Food,
   culture: Culture,
   faq: Faq,
   emergency: Emergency,

@@ -27,6 +27,10 @@ a {
   color: var(--color-link);
 }
 
+[lang='ja'] {
+  font-family: var(--font-ja);
+}
+
 button,
 input,
 select {
