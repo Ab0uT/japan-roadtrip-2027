@@ -90,15 +90,19 @@
   - 證據：commit=907854bbc8e52e176976daf8cb6d9218a12bb899；command=npm run e2e；exit=0；time=2026-12-25T14:50:35+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=31 項通過
   - 未解與下一步：43f28cb 的全部瀏覽器測試曾因測試頁同時建置而失敗，已於 907854b 修正。與設計稿的差異：船上燈籠改為橘紅色，1024px 以上才用寬版頁首；負責人於 T028 確認畫面。各章使用的主題圖於搬移時指定
 
-- [ ] T007 [共用] 基底模板 `PageTemplate`、`ChapterTemplate` 與三種章節導覽
-  - 狀態：Pending
+- [x] T007 [共用] 基底模板 `PageTemplate`、`ChapterTemplate` 與三種章節導覽
+  - 狀態：Done
   - 需求：FR-002
-  - 範圍：`src/views/shares/`、`src/App.tsx`、`index.html`；移除範本檔 `App.css`、`src/assets/`、`public/icons.svg`
+  - 範圍：`src/views/shares/`、`src/App.tsx`、`src/main.tsx`、`src/index.css`、`src/data/chapters.ts`、`src/controls/Icon/`、`src/controls/Scene/`、`tests/e2e/`、`index.html`；移除範本檔 `App.css`、`src/assets/`、`public/icons.svg`
   - 依賴：T005、T006
   - 驗收：`npm run e2e -- -g FR-002`：以 22 個空章節測試，舊版每個 `#` 網址、快速列、選單與下拉選單都到達正確章節；手機與桌面版面正確
-  - 驗證：NotRun
-  - 證據：無
-  - 未解與下一步：無
+  - 驗證：Passed
+  - 證據：commit=91ad194114dd42233155df0f7af4ec50098ae512；command=npm run build；exit=0；time=2026-12-25T14:56:31+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=建置成功
+  - 證據：commit=91ad194114dd42233155df0f7af4ec50098ae512；command=npm run lint；exit=0；time=2026-12-25T14:56:31+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=無錯誤
+  - 證據：commit=91ad194114dd42233155df0f7af4ec50098ae512；command=npm test；exit=0；time=2026-12-25T14:56:31+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=8 項通過
+  - 證據：commit=91ad194114dd42233155df0f7af4ec50098ae512；command=npm run e2e -- -g FR-002；exit=0；time=2026-12-25T14:56:31+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=29 項通過
+  - 證據：commit=91ad194114dd42233155df0f7af4ec50098ae512；command=npm run e2e；exit=0；time=2026-12-25T14:56:31+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=60 項通過
+  - 未解與下一步：快速列依設計稿為章節、加油、清單、預算、日語，桌面改用側欄；下拉選單在設計稿沒有位置，放在內容最上方。段落網址暫放在各章空白處，搬移內容時移到實際段落。頁首其餘文字與日期列由 T008 處理。`public/favicon.svg` 已不使用，未刪除
 
 - [ ] T031 [共用] 標題字型：只打包標題用到的字
   - 狀態：Pending
