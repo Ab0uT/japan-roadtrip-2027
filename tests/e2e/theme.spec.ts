@@ -46,6 +46,11 @@ test.describe('theme', () => {
     await expect(root(page)).toHaveCSS('font-size', '16px')
     await expect(largeButton(page)).toHaveAttribute('aria-pressed', 'false')
 
+    // 依序經過「跳到內容」與網站名稱
+    for (const link of ['跳到內容', '山陰・山陽 2027']) {
+      await page.keyboard.press('Tab')
+      await expect(page.getByRole('link', { name: link })).toBeFocused()
+    }
     await page.keyboard.press('Tab')
     await expect(largeButton(page)).toBeFocused()
     await page.keyboard.press('Enter')

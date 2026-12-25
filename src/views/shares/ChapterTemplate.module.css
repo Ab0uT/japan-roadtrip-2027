@@ -1,0 +1,24 @@
+.chapter {
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: var(--color-card);
+}
+
+.body {
+  padding: 1rem 1.125rem 1.25rem;
+}
+
+.title {
+  margin: 0 0 0.75rem;
+  font-size: 1.75rem;
+}
+
+@media (min-width: 1024px) {
+  .body {
+    padding: 1.25rem 1.625rem 1.625rem;
+  }
+
+  .title {
+    font-size: 2.125rem;
+  }
+}

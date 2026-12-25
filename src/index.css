@@ -37,3 +37,8 @@ select {
   outline: 3px solid var(--color-ink);
   outline-offset: 2px;
 }
+
+/* 前往章節時避開固定在頂端的工具列 */
+html {
+  scroll-padding-top: 5.5rem;
+}

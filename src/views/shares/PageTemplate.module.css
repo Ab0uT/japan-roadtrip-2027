@@ -1,0 +1,137 @@
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  z-index: 7;
+  padding: 0.75rem 1.25rem;
+  border-radius: 1.5rem;
+  background: var(--color-card);
+  color: var(--color-ink);
+}
+
+.skip:focus {
+  top: 0.75rem;
+}
+
+/* 固定在頂端，捲動時仍可按緊急求助；底色與天空相同，停在頁首時看不出邊界 */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem min(1rem, 4vw);
+  background: var(--scene-sky);
+}
+
+.toolbar :focus-visible,
+.brand {
+  color: var(--scene-ink);
+}
+
+.toolbar :focus-visible {
+  outline-color: var(--scene-ink);
+}
+
+.brand {
+  display: none;
+}
+
+.sos {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.hero {
+  position: relative;
+  min-height: 20rem;
+  /* 文字留在島嶼與夕陽上方 */
+  padding: 0.25rem 1.25rem 226px;
+  color: var(--scene-ink);
+}
+
+.heroText {
+  position: relative;
+}
+
+.layout {
+  max-width: 85rem;
+  margin: 0 auto;
+  padding: 1.125rem 1rem 2rem;
+}
+
+.sidebar {
+  display: none;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.125rem;
+}
+
+.footer {
+  /* 避開底部的快速列 */
+  padding: 0 1rem 7rem;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.footer a {
+  display: inline-block;
+  padding: 0.5rem 0;
+}
+
+@media (min-width: 1024px) {
+  .toolbar {
+    gap: 0.75rem;
+    padding: 1rem 2.5rem;
+  }
+
+  .brand {
+    display: block;
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    margin-right: auto;
+  }
+
+  .sos {
+    margin-left: 0;
+  }
+
+  .hero {
+    min-height: 25rem;
+    padding: 1.25rem 2.5rem 168px;
+  }
+
+  .heroText {
+    max-width: 42%;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 2rem;
+    padding: 2rem 2.5rem 2.5rem;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 6rem;
+    display: block;
+    align-self: start;
+    max-height: calc(100dvh - 7rem);
+    overflow-y: auto;
+  }
+
+  .main {
+    gap: 1.75rem;
+  }
+
+  .footer {
+    padding-bottom: 2rem;
+  }
+}
