@@ -1,34 +1,14 @@
-import { execFileSync } from 'node:child_process'
 import { expect, test, type Page } from '@playwright/test'
-import { preview, type PreviewServer } from 'vite'
+import { serveHarness } from '../harness/serve.ts'
 
 // 網站還沒有使用這些控制項，因此另外建置 tests/harness/controls.html
-let server: PreviewServer
-let url: string
+let harness: Awaited<ReturnType<typeof serveHarness>>
 
 test.beforeAll(async () => {
-  const { parallelIndex } = test.info()
-  const outDir = `node_modules/.tmp/controls-${parallelIndex}`
-  // Playwright 的模組載入器與 Babel 衝突，必須在獨立程序建置
-  execFileSync(process.execPath, [
-    'node_modules/vite/bin/vite.js',
-    'build',
-    '--config=tests/harness/vite.config.ts',
-    `--outDir=${outDir}`,
-    '--logLevel=error',
-  ])
-  server = await preview({
-    configFile: false,
-    base: '/japan-roadtrip-2027/',
-    build: { outDir },
-    preview: { port: 4180 + parallelIndex, strictPort: true },
-  })
-  url = new URL('tests/harness/controls.html', server.resolvedUrls!.local[0]).href
+  harness = await serveHarness('controls.html', test.info().parallelIndex)
 })
 
-test.afterAll(async () => {
-  await server.close()
-})
+test.afterAll(() => harness.close())
 
 async function open(page: Page, { theme = 'light', large = false } = {}) {
   await page.addInitScript(
@@ -38,7 +18,7 @@ async function open(page: Page, { theme = 'light', large = false } = {}) {
     },
     [theme, large ? '1' : '0'],
   )
-  await page.goto(url)
+  await page.goto(harness.url)
   await expect(page.getByRole('main')).toBeVisible()
 }
 

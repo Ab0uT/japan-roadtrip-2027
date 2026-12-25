@@ -1,0 +1,44 @@
+.chapter,
+.hero {
+  --scene-white: #fff;
+
+  overflow: hidden;
+}
+
+.chapter {
+  height: 132px;
+}
+
+.hero {
+  position: absolute;
+  inset: 0;
+}
+
+.drawing {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.night,
+:global(:root[data-theme='dark']) .day {
+  display: none;
+}
+
+:global(:root[data-theme='dark']) .night {
+  display: inline;
+}
+
+.hero .wide {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .hero .wide {
+    display: block;
+  }
+
+  .hero .narrow {
+    display: none;
+  }
+}
