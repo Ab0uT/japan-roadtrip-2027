@@ -1,0 +1,50 @@
+/* 內容放不下時只捲動表格，不撐破頁面 */
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 0.6875rem 0.75rem 0.6875rem 0;
+  border-bottom: 1px solid var(--color-line);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+.table th:last-child,
+.table td:last-child {
+  padding-right: 0;
+}
+
+.table thead th {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.table tbody:last-child tr:last-child > * {
+  border-bottom: 0;
+}
+
+.table tfoot th,
+.table tfoot td {
+  border-top: 2px solid var(--color-ink);
+  border-bottom: 0;
+  font-weight: 700;
+}
+
+.table .numeric {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* 金額拆成兩行容易看錯 */
+.table td.numeric {
+  white-space: nowrap;
+}

@@ -1,0 +1,19 @@
+.notice {
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  font-weight: 500;
+}
+
+.info {
+  background: var(--color-notice);
+  color: var(--color-notice-ink);
+}
+
+.danger {
+  background: var(--color-sos);
+  color: var(--color-sos-ink);
+}
+
+.notice a {
+  color: inherit;
+}
