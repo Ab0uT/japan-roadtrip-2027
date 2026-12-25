@@ -187,7 +187,8 @@ test.describe('FR-018', () => {
 
     host.site = current
     const updated = await reopen(page, host.url)
-    await expect(updated.getByRole('radiogroup', { name: '選擇日期' })).toBeVisible()
+    // V5.2 先顯示暫存的舊頁面，瀏覽器約 2 秒後才檢查更新；電腦忙碌時會更久
+    await expect(updated.getByRole('radiogroup', { name: '選擇日期' })).toBeVisible({ timeout: 20_000 })
     // 原本開著的舊版分頁也換成新版
     await expect(page.getByRole('radiogroup', { name: '選擇日期' })).toBeVisible()
     await expect(updated.getByRole('radio', { name: 'B 完整環狀' })).toBeChecked()
