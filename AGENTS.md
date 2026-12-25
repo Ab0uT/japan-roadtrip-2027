@@ -15,11 +15,12 @@
 
 | 用途 | 命令 |
 |---|---|
-| 安裝 | 無 |
-| 建置 | 無 |
+| 安裝 | `npm ci` |
+| 開發 | `npm run dev` |
+| 建置 | `npm run build` |
 | 單一測試 | 無 |
 | 全部測試 | 無 |
-| 靜態檢查 | 無 |
+| 靜態檢查 | `npm run lint` |
 | 流程檢查 | `python tools/check_ai_standard.py`；加 `--run` 執行上列命令 |
 
 ## 關卡

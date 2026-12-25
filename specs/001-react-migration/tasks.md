@@ -1,0 +1,319 @@
+# Tasks: React 改版
+
+- Input：[spec.md](spec.md)、[plan.md](plan.md)
+
+所有任務共同的邊界：不改 `sanin27-` 鍵值與格式、不改行程內容、不刪測試或放寬斷言；可重複使用的 UI 放 `src/controls`，章節沿用 `src/views/shares` 的模板。完成任何任務前，`npm run build`、`npm run lint` 與既有測試都須通過。
+
+## 共用基礎
+
+- [ ] T001 [共用] 建立測試工具與舊版基準：Vitest、Playwright 與 `tests/fixtures/`
+  - 狀態：Pending
+  - 需求：FR-001
+  - 範圍：`package.json`、`package-lock.json`、`vite.config.ts`、`playwright.config.ts`、`tsconfig*.json`、`tests/`、`AGENTS.md` 命令表；`backup.html` 移入 `tests/fixtures/`，內容不得改動
+  - 依賴：無
+  - 驗收：`npm test` 與 `npm run e2e` 各有一項範例測試通過；`tests/fixtures/` 的舊版頁面與 Git f4fcf1a 的 `index.html` 內容相同；故意改錯預期值時測試會失敗
+  - 驗證：NotRun
+  - 證據：無
+  - 未解與下一步：安裝方案核准的 `vitest` 與 `@playwright/test`；測試用瀏覽器優先使用電腦已安裝的 Chrome
+
+- [ ] T002 [共用] 由舊版頁面實際執行，產生預期結果檔 `tests/fixtures/legacy-expected.json`
+  - 狀態：Pending
+  - 需求：FR-004、FR-006、FR-007、FR-009、FR-010、FR-012
+  - 範圍：`tests/`；不改舊版頁面
+  - 依賴：T001
+  - 驗收：`npm run e2e -- -g legacy-baseline` 重新產生的結果與檔案一致；含 12 種預算組合、37 個準備項目與各篩選結果、5 個搜尋詞筆數、11 種求助情境、15 種食材
+  - 驗證：NotRun
+  - 證據：無
+  - 未解與下一步：無
+
+- [ ] T003 [共用] 本機儲存：`src/services/storage.ts`
+  - 狀態：Pending
+  - 需求：FR-019、FR-020
+  - 範圍：`src/services/`、`tests/unit/`；鍵值名稱與格式不得改變
+  - 依賴：T001
+  - 驗收：`npm test -- -t FR-019`：能讀出舊版寫入的每一類資料；禁止儲存時改用記憶體並回報失敗；不合法的值回到預設。`npm test -- -t FR-020`：程式沒有對外請求
+  - 驗證：NotRun
+  - 證據：無
+  - 未解與下一步：無
+
+- [ ] T004 [共用] 主題與字型：夕照配色變數、淺色／深色／自動、大字模式
+  - 狀態：Pending
+  - 需求：FR-016、FR-021
+  - 範圍：`src/index.css`、`src/views/shares/theme/`、`src/main.tsx`、`package.json`
+  - 依賴：T003
+  - 驗收：`npm run e2e -- -g theme`：三種設定與大字模式切換後保留；文字對比至少 4.5:1；標題字型只包含標題用到的字，並記錄檔案大小
+  - 驗證：NotRun
+  - 證據：無
+  - 未解與下一步：安裝方案核准的 `@fontsource/lxgw-wenkai-tc`
+
+- [ ] T005 [共用] 共用控制項：按鈕、路線切換、日期列、選單、標籤、表格、進度條、提示訊息
+  - 狀態：Pending
+  - 需求：FR-021
+  - 範圍：`src/controls/`、`tests/`；控制項不得讀寫本機儲存
+  - 依賴：T004
+  - 驗收：`npm run e2e -- -g controls`：每個控制項都能只用鍵盤操作、有報讀名稱、觸控範圍至少 44px；淺色、深色與大字皆無文字截斷
+  - 驗證：NotRun
+  - 證據：無
+  - 未解與下一步：無
+
+- [ ] T006 [共用] 場景插畫元件：海面、日月與章節主題圖
+  - 狀態：Pending
+  - 需求：FR-021
+  - 範圍：`src/controls/Scene/`
+  - 依賴：T004
+  - 驗收：`npm run e2e -- -g scene`：淺色與深色畫面符合設計稿；插畫不被報讀，寬度 320 至 1440px 不變形
+  - 驗證：NotRun
+  - 證據：無
+  - 未解與下一步：無
+
+- [ ] T007 [共用] 基底模板 `PageTemplate`、`ChapterTemplate` 與三種章節導覽
+  - 狀態：Pending
+  - 需求：FR-002
+  - 範圍：`src/views/shares/`、`src/App.tsx`、`index.html`；移除範本檔 `App.css`、`src/assets/`、`public/icons.svg`
+  - 依賴：T005、T006
+  - 驗收：`npm run e2e -- -g FR-002`：以 22 個空章節測試，舊版每個 `#` 網址、快速列、選單與下拉選單都到達正確章節；手機與桌面版面正確
+  - 驗證：NotRun
+  - 證據：無
+  - 未解與下一步：無
+
+## US1 途中離線查資料
+
+- [ ] T008 [US1] 旅遊總覽、每日行程兩章，含 A／B 路線切換
+  - 狀態：Pending
+  - 需求：FR-001、FR-003
+  - 範圍：`src/views/chapters/`、`src/data/`
+  - 依賴：T002、T007
+  - 驗收：`npm run e2e -- -g "FR-003|content:overview|content:days"`：文字與連結和舊版一致；預設 A，切換後展開對應行程，重新開啟後保留
+  - 驗證：NotRun
+  - 證據：無
+  - 未解與下一步：無
+
+- [ ] T009 [US1] 神社海岸、採購、露營椅休息、美食咖啡四章
+  - 狀態：Pending
+  - 需求：FR-001
+  - 範圍：`src/views/chapters/`、`src/data/`
+  - 依賴：T007
+  - 驗收：`npm run e2e -- -g "content:(shrines|shopping-area|chairing|gourmet)"`：文字與外部連結和舊版一致，無遺漏
+  - 驗證：NotRun
+  - 證據：無
+  - 未解與下一步：無
+
+- [ ] T010 [US1] 租車與保險、交通與 ETC、加油與休息站、自助設備四章
+  - 狀態：Pending
+  - 需求：FR-001
+  - 範圍：`src/views/chapters/`、`src/data/`
+  - 依賴：T007
+  - 驗收：`npm run e2e -- -g "content:(insurance|road|fuel|machines)"`：文字、表格、外部與電話連結和舊版一致；寬度 320px 時表格不撐破頁面
+  - 驗證：NotRun
+  - 證據：無
+  - 未解與下一步：無
+
+- [ ] T011 [US1] App、eSIM、文化禮儀、安心旅遊、出發前速查、官方資訊六章
+  - 狀態：Pending
+  - 需求：FR-001、FR-023
+  - 範圍：`src/views/chapters/`、`src/data/`
+  - 依賴：T007
+  - 驗收：`npm run e2e -- -g "content:(apps|esim|culture|faq|emergency|sources)"`：與舊版一致；手機平台篩選可用；使用說明改為加入主畫面，章節數為 22
+  - 驗證：NotRun
+  - 證據：無
+  - 未解與下一步：無
+
+- [ ] T012 [US1] 核心離線快取：與地圖快取分開
+  - 狀態：Pending
+  - 需求：FR-017、FR-018
+  - 範圍：`sw.js`、`vite.config.ts`、`src/services/offline.ts`、`tests/e2e/`
+  - 依賴：T008、T009、T010、T011
+  - 驗收：`npm run e2e -- -g "FR-017|FR-018"`：子路徑載入正常；斷網後可重新開啟；由舊版快取更新後連線開啟即為新版；某檔下載失敗時舊快取仍可用
+  - 驗證：NotRun
+  - 證據：無
+  - 未解與下一步：無
+
+## US3 緊急時向當地人求助
+
+- [ ] T013 [US3] 全螢幕展示卡：複製、朗讀與日文斷行
+  - 狀態：Pending
+  - 需求：FR-013
+  - 範圍：`src/controls/DisplayCard/`、`src/services/speech.ts`、`src/services/clipboard.ts`、`package.json`
+  - 依賴：T005
+  - 驗收：`npm run e2e -- -g FR-013`：可全螢幕、複製、朗讀；不支援時顯示替代方式；Esc 可關閉且焦點回到原按鈕；大字模式不截斷
+  - 驗證：NotRun
+  - 證據：無
+  - 未解與下一步：安裝方案核准的 `budoux`
+
+- [ ] T014 [US3] 緊急求助章：11 種情境與個人緊急資料
+  - 狀態：Pending
+  - 需求：FR-012、FR-015
+  - 範圍：`src/views/chapters/`、`src/data/`
+  - 依賴：T002、T003、T007、T013
+  - 驗收：`npm test -- -t FR-012:help` 與 `npm run e2e -- -g "FR-015|content:help"`：文字與舊版相同；填電話後出現正確撥號連結，空白或無效時不顯示；測試不得真的撥號
+  - 驗證：NotRun
+  - 證據：無
+  - 未解與下一步：無
+
+- [ ] T015 [US3] 飲食限制章：15 種食材與過敏說法
+  - 狀態：Pending
+  - 需求：FR-012
+  - 範圍：`src/views/chapters/`、`src/data/`
+  - 依賴：T002、T003、T007、T013
+  - 驗收：`npm test -- -t FR-012:diet` 與 `npm run e2e -- -g content:food`：兩種原因與三種語言的文字和舊版相同；未選食材時顯示提示；選擇會保留
+  - 驗證：NotRun
+  - 證據：無
+  - 未解與下一步：無
+
+- [ ] T016 [US3] 實用日語章：14 句、補充句與搜尋
+  - 狀態：Pending
+  - 需求：FR-014
+  - 範圍：`src/views/chapters/`、`src/data/`
+  - 依賴：T007、T013
+  - 驗收：`npm run e2e -- -g "FR-014|content:language"`：句數與文字和舊版相同；搜尋可篩選，清空後恢復；點句子可全螢幕展示
+  - 驗證：NotRun
+  - 證據：無
+  - 未解與下一步：無
+
+## US4 出發前準備與試算
+
+- [ ] T017 [US4] 預算計算：`src/utils/budget.ts`
+  - 狀態：Pending
+  - 需求：FR-006、FR-007、FR-008
+  - 範圍：`src/utils/`、`src/data/`、`tests/unit/`
+  - 依賴：T002
+  - 驗收：`npm test -- -t "FR-006|FR-007|FR-008"`：12 種組合與舊版相同；負數、空白與非數字以 0 計；恢復估算值 A 為 49,127、B 為 52,827
+  - 驗證：NotRun
+  - 證據：無
+  - 未解與下一步：無
+
+- [ ] T018 [US4] 費用與住宿章
+  - 狀態：Pending
+  - 需求：FR-006、FR-008、FR-023
+  - 範圍：`src/views/chapters/`
+  - 依賴：T003、T007、T008、T017
+  - 驗收：`npm run e2e -- -g "budget|content:budget"`：調整欄位後總額即時更新並保留；切換路線與人數依規則重設；B 路線恢復後購物為 11,000
+  - 驗證：NotRun
+  - 證據：無
+  - 未解與下一步：無
+
+- [ ] T019 [US4] 準備清單的篩選與進度計算：`src/utils/prep.ts`
+  - 狀態：Pending
+  - 需求：FR-009、FR-010
+  - 範圍：`src/utils/`、`src/data/`、`tests/unit/`
+  - 依賴：T002
+  - 驗收：`npm test -- -t "FR-009|FR-010"`：37 個項目、各篩選組合、完成判定與進度數字和舊版相同
+  - 驗證：NotRun
+  - 證據：無
+  - 未解與下一步：無
+
+- [ ] T020 [US4] 行前準備章：清單、匯出與重設
+  - 狀態：Pending
+  - 需求：FR-009、FR-010、FR-011、FR-023
+  - 範圍：`src/views/chapters/`、`src/services/`
+  - 依賴：T003、T007、T019
+  - 驗收：`npm run e2e -- -g "FR-011|content:prep"`：狀態會保留；匯出內容正確；取消重設時資料不變；無法儲存時有提示；報讀文字為「外交部」
+  - 驗證：NotRun
+  - 證據：無
+  - 未解與下一步：無
+
+## US5 快速找到資訊
+
+- [ ] T021 [US5] 搜尋計算：`src/utils/search.ts`
+  - 狀態：Pending
+  - 需求：FR-004
+  - 範圍：`src/utils/`、`tests/unit/`
+  - 依賴：T002
+  - 驗收：`npm test -- -t FR-004`：不分全半形與大小寫，多詞同時符合，同義詞有效；無結果與空白輸入正確處理
+  - 驗證：NotRun
+  - 證據：無
+  - 未解與下一步：無
+
+- [ ] T022 [US5] 全站搜尋介面與前往結果
+  - 狀態：Pending
+  - 需求：FR-004、FR-005
+  - 範圍：`src/views/shares/`、`src/controls/`
+  - 依賴：T008、T009、T010、T011、T014、T015、T016、T018、T020、T021、T024
+  - 驗收：`npm run e2e -- -g "FR-004|FR-005"`：5 個搜尋詞的筆數與舊版相同，差異逐筆說明；收合或被篩選的結果會展開、捲動並標示
+  - 驗證：NotRun
+  - 證據：無
+  - 未解與下一步：無
+
+## US6 離線查看路線地圖
+
+- [ ] T023 [US6] 離線地圖檔與站點座標
+  - 狀態：Pending
+  - 需求：FR-024、FR-028
+  - 範圍：`public/map/`、`src/data/`、`tools/`、`tests/unit/`；地圖資料不超過 15 MB
+  - 依賴：T001
+  - 驗收：`npm test -- -t "map-data"`：檔案未超過上限；A、B 每一天的站點都有座標與來源，且都在地圖範圍內；資料授權已記錄
+  - 驗證：NotRun
+  - 證據：無
+  - 未解與下一步：下載擷取工具與地圖資料前，須先取得負責人同意；座標由負責人確認
+
+- [ ] T024 [US6] 路線地圖章的文字路線與外部導航連結
+  - 狀態：Pending
+  - 需求：FR-001、FR-027
+  - 範圍：`src/views/chapters/`、`src/data/`
+  - 依賴：T007、T008
+  - 驗收：`npm run e2e -- -g content:route`：A、B 各段文字與導航連結和舊版一致；沒有地圖時仍完整可用
+  - 驗證：NotRun
+  - 證據：無
+  - 未解與下一步：無
+
+- [ ] T025 [US6] 站內地圖與 lazy load
+  - 狀態：Pending
+  - 需求：FR-024、FR-025、FR-027、FR-028
+  - 範圍：`src/controls/RouteMap/`、`src/services/`、`src/views/chapters/`、`package.json`
+  - 依賴：T023、T024
+  - 驗收：`npm run e2e -- -g "FR-024|FR-025|FR-027|FR-028"`：站點與順序和文字路線一致；前往章節前不執行地圖程式；裝置不支援時改用文字路線；顯示來源；可只用鍵盤縮放
+  - 驗證：NotRun
+  - 證據：無
+  - 未解與下一步：先做最小驗證，確認套件與 Vite 8 相容；不可行就停止回報
+
+- [ ] T026 [US6] 地圖背景下載與獨立快取
+  - 狀態：Pending
+  - 需求：FR-026
+  - 範圍：`sw.js`、`vite.config.ts`、`src/services/offline.ts`
+  - 依賴：T012、T025
+  - 驗收：`npm run e2e -- -g FR-026`：未開過地圖，斷網後仍可顯示；下載失敗不影響其他章節，下次開啟會再試；網站改版時不重新下載未變更的地圖
+  - 驗證：NotRun
+  - 證據：無
+  - 未解與下一步：無
+
+## US2 更新後資料還在，以及上線
+
+- [ ] T027 [US2] 新舊版全面比對
+  - 狀態：Pending
+  - 需求：FR-001、FR-019、FR-020、FR-023
+  - 範圍：`tests/e2e/`；只修正比對找出的差異
+  - 依賴：T012、T022、T026
+  - 驗收：`npm run e2e -- -g "FR-001|FR-019|FR-020|FR-023"`：22 個章節、167 處外部連結、9 處電話無遺漏；每一類舊資料都保留；填寫資料時沒有對外請求
+  - 驗證：NotRun
+  - 證據：無
+  - 未解與下一步：無
+
+- [ ] T028 [US2] 列印版面、鍵盤操作與設計稿對照畫面
+  - 狀態：Pending
+  - 需求：FR-016、FR-021
+  - 範圍：`src/`、`tests/e2e/`
+  - 依賴：T022、T026
+  - 驗收：`npm run e2e -- -g "FR-016|FR-021"`：列印不缺內容；全站可只用鍵盤操作；產生手機、桌面、淺色、深色、大字、求助卡與地圖畫面供負責人對照
+  - 驗證：NotRun
+  - 證據：無
+  - 未解與下一步：無
+
+- [ ] T029 [US2] 手動觸發的發布流程
+  - 狀態：Pending
+  - 需求：FR-022
+  - 範圍：`.github/workflows/`、`README.md`、`README.txt`；不執行發布
+  - 依賴：T001
+  - 驗收：檢查流程檔：只有手動觸發，合併或推送不會發布；發布前必須通過測試；README 寫明發布與復原步驟
+  - 驗證：NotRun
+  - 證據：無
+  - 未解與下一步：GitHub Pages 設定由負責人變更
+
+- [ ] T030 [US2] 實機測試與負責人確認
+  - 狀態：Pending
+  - 需求：FR-017、FR-021
+  - 範圍：只記錄結果；發現問題另開任務
+  - 依賴：T027、T028、T029
+  - 驗收：Android Chrome 與 iOS Safari 各完成一次 US1 與 US3；負責人確認畫面符合設計稿與站點位置正確
+  - 驗證：NotRun
+  - 證據：無
+  - 未解與下一步：需要負責人的手機，以及一個可從手機連線的 HTTPS 測試網址
