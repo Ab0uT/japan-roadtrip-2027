@@ -27,6 +27,7 @@
 }
 
 .table thead th {
+  white-space: nowrap;
   color: var(--color-muted);
   font-size: 0.875rem;
 }
@@ -100,7 +101,7 @@
 
   .stack tbody td {
     display: grid;
-    grid-template-columns: 5.5rem minmax(0, 1fr);
+    grid-template-columns: 6.25rem minmax(0, 1fr);
     gap: 0.5rem;
     align-items: baseline;
   }

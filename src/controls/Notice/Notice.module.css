@@ -4,6 +4,10 @@
   font-weight: 500;
 }
 
+.notice > :last-child {
+  margin-bottom: 0;
+}
+
 .info {
   background: var(--color-notice);
   color: var(--color-notice-ink);

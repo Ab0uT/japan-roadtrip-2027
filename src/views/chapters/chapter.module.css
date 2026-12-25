@@ -1,0 +1,15 @@
+.small {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+/* 要給當地人看或照著念的日文 */
+.phrase {
+  margin-bottom: 0.25rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.phrase + p {
+  margin-top: 0;
+}

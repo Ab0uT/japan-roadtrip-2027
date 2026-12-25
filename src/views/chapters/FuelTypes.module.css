@@ -1,0 +1,27 @@
+.types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+
+.types b {
+  flex: 1 1 5.25rem;
+  padding: 0.5rem 0.125rem;
+  border-radius: 1rem;
+  color: var(--fuel-ink);
+  text-align: center;
+}
+
+.types .regular {
+  background: var(--fuel-regular);
+}
+
+.types .premium {
+  background: var(--fuel-premium);
+  color: var(--fuel-premium-ink);
+}
+
+.types .diesel {
+  background: var(--fuel-diesel);
+}

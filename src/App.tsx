@@ -2,8 +2,12 @@ import { useState, type ComponentType } from 'react'
 import { CHAPTERS, type Chapter, type ChapterId } from './data/chapters.ts'
 import { Chairing } from './views/chapters/Chairing.tsx'
 import { Days } from './views/chapters/Days.tsx'
+import { Fuel } from './views/chapters/Fuel.tsx'
 import { Gourmet } from './views/chapters/Gourmet.tsx'
+import { Insurance } from './views/chapters/Insurance.tsx'
+import { Machines } from './views/chapters/Machines.tsx'
 import { Overview } from './views/chapters/Overview.tsx'
+import { Road } from './views/chapters/Road.tsx'
 import { Shopping } from './views/chapters/Shopping.tsx'
 import { Shrines } from './views/chapters/Shrines.tsx'
 import { ChapterTemplate } from './views/shares/ChapterTemplate.tsx'
@@ -16,6 +20,10 @@ const CONTENT: Partial<Record<ChapterId, ComponentType>> = {
   days: Days,
   shrines: Shrines,
   'shopping-area': Shopping,
+  insurance: Insurance,
+  road: Road,
+  fuel: Fuel,
+  machines: Machines,
   chairing: Chairing,
   gourmet: Gourmet,
 }

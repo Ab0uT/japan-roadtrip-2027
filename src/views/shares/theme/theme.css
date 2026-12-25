@@ -45,6 +45,13 @@
   --map-line: #b8430f;
   --map-wave: #7fb2c8;
 
+  /* 實際油槍的顏色，不隨深淺色改變 */
+  --fuel-ink: #fff;
+  --fuel-regular: #b82e35;
+  --fuel-premium: #e5ba42;
+  --fuel-premium-ink: #222;
+  --fuel-diesel: #23734a;
+
   --font-body: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
   --font-title: var(--font-body);
 }

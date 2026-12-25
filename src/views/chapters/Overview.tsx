@@ -1,7 +1,8 @@
-import { ButtonLink } from '../../controls/Button/Button.tsx'
+import { LinkRow } from '../../controls/LinkRow/LinkRow.tsx'
 import { Notice } from '../../controls/Notice/Notice.tsx'
 import { Select } from '../../controls/Select/Select.tsx'
 import { setRouteMode, useRouteMode } from '../../services/routeMode.ts'
+import chapter from './chapter.module.css'
 import styles from './Overview.module.css'
 
 const FACTS = [
@@ -17,7 +18,7 @@ const LINKS = [
   ['#help', '求助卡'],
   ['#fuel', '加油與休息站'],
   ['#sources', '官方資料'],
-]
+] as const
 
 export function Overview() {
   const mode = useRouteMode()
@@ -53,19 +54,13 @@ export function Overview() {
         <strong>出發前最重要：</strong>
         護照及入境資格、駕駛合法證件、實際航班、住宿及還車時間、保險與緊急通訊。其他項目依經驗自行選擇。
       </Notice>
-      <div className={styles.links}>
-        {LINKS.map(([href, label]) => (
-          <ButtonLink key={href} variant="outline" href={href}>
-            {label}
-          </ButtonLink>
-        ))}
-      </div>
+      <LinkRow links={LINKS} />
       <h3>日期選擇</h3>
       <p>
         本次已訂 5/17–21，以下為原先選日參考：優先 5/17–21、5/10–14、5/24–28；4/12–16、4/19–23 可備選。4/5–9
         有機會遇櫻花但不保證；避開 4/29–5/5 黃金週及前後高峰。實際航班、空房及花況另確認。
       </p>
-      <p className={styles.small}>日本時間比台灣快一小時。行程中的日本活動均為 JST；台灣接送為 UTC+8。</p>
+      <p className={chapter.small}>日本時間比台灣快一小時。行程中的日本活動均為 JST；台灣接送為 UTC+8。</p>
     </>
   )
 }

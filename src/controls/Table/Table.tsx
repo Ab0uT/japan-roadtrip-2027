@@ -4,7 +4,8 @@ import styles from './Table.module.css'
 interface TableProps {
   /** 表格的報讀名稱 */
   label: string
-  columns: readonly string[]
+  /** 舊版沒有欄名的對照表可省略 */
+  columns?: readonly string[]
   rows: readonly (readonly ReactNode[])[]
   /** 哪一欄是該列標題，從 0 起算 */
   header?: number
@@ -16,7 +17,7 @@ interface TableProps {
   stack?: boolean
 }
 
-export function Table({ label, columns, rows, header = 0, total, numeric = [], stack }: TableProps) {
+export function Table({ label, columns = [], rows, header = 0, total, numeric = [], stack }: TableProps) {
   const align = (index: number) => (numeric.includes(index) ? styles.numeric : undefined)
   const row = (cells: readonly ReactNode[], key?: number) => (
     <tr key={key} role="row">
@@ -38,15 +39,17 @@ export function Table({ label, columns, rows, header = 0, total, numeric = [], s
     <div className={styles.scroll}>
       {/* 卡片排列會改變顯示方式，明確標示角色才能維持表格的報讀 */}
       <table role="table" className={stack ? `${styles.table} ${styles.stack}` : styles.table} aria-label={label}>
-        <thead role="rowgroup">
-          <tr role="row">
-            {columns.map((column, index) => (
-              <th key={index} scope="col" role="columnheader" className={align(index)}>
-                {column}
-              </th>
-            ))}
-          </tr>
-        </thead>
+        {columns.length > 0 && (
+          <thead role="rowgroup">
+            <tr role="row">
+              {columns.map((column, index) => (
+                <th key={index} scope="col" role="columnheader" className={align(index)}>
+                  {column}
+                </th>
+              ))}
+            </tr>
+          </thead>
+        )}
         <tbody role="rowgroup">{rows.map((cells, index) => row(cells, index))}</tbody>
         {total && <tfoot role="rowgroup">{row(total)}</tfoot>}
       </table>
