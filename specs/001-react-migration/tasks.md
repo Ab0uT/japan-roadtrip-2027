@@ -116,15 +116,19 @@
 
 ## US1 途中離線查資料
 
-- [ ] T008 [US1] 旅遊總覽、每日行程兩章，含 A／B 路線切換
-  - 狀態：Pending
+- [x] T008 [US1] 旅遊總覽、每日行程兩章，含 A／B 路線切換
+  - 狀態：Done
   - 需求：FR-001、FR-003
-  - 範圍：`src/views/chapters/`、`src/data/`
+  - 範圍：`src/views/`、`src/data/`、`src/controls/`、`src/services/routeMode.ts`、`src/App.tsx`、`tests/e2e/`；移除 `public/favicon.svg`
   - 依賴：T002、T007
   - 驗收：`npm run e2e -- -g "FR-003|content:overview|content:days"`：文字與連結和舊版一致；預設 A，切換後展開對應行程，重新開啟後保留
-  - 驗證：NotRun
-  - 證據：無
-  - 未解與下一步：無
+  - 驗證：Passed
+  - 證據：commit=b21e7fe70a2a2eadf426c90bdc9dbb70628502c1；command=npm run build；exit=0；time=2026-12-25T15:04:51+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=建置成功
+  - 證據：commit=b21e7fe70a2a2eadf426c90bdc9dbb70628502c1；command=npm run lint；exit=0；time=2026-12-25T15:04:51+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=無錯誤
+  - 證據：commit=b21e7fe70a2a2eadf426c90bdc9dbb70628502c1；command=npm test；exit=0；time=2026-12-25T15:04:51+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=8 項通過
+  - 證據：commit=b21e7fe70a2a2eadf426c90bdc9dbb70628502c1；command=npm run e2e -- -g "FR-003|content:overview|content:days"；exit=0；time=2026-12-25T15:04:51+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=6 項通過
+  - 證據：commit=b21e7fe70a2a2eadf426c90bdc9dbb70628502c1；command=npm run e2e；exit=0；time=2026-12-25T15:04:51+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=67 項通過
+  - 未解與下一步：切換路線時重設預算（FR-007）尚未實作，於預算章節處理。頁首依設計稿改為當日標題與日期列，原頁首文字移到章節之前；A 路線每天的標題（例如「米子到松江」）舊版沒有，由負責人於 T028 確認。站點與導航資料在 `src/data/itinerary.ts`，供路線地圖章節沿用
 
 - [ ] T009 [US1] 神社海岸、採購、露營椅休息、美食咖啡四章
   - 狀態：Pending
