@@ -62,15 +62,19 @@
   - 證據：commit=c4beb71ce96e47377b900dc9240f7744d5e704c0；command=npm run e2e；exit=0；time=2026-12-25T14:37:03+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=10 項通過
   - 未解與下一步：負責人於 2026-12-25 指示先不裝字型，標題字型移到 T031。切換按鈕暫時放在 `src/main.tsx`，T007 移入頁首
 
-- [ ] T005 [共用] 共用控制項：按鈕、路線切換、日期列、選單、標籤、表格、進度條、提示訊息
-  - 狀態：Pending
+- [x] T005 [共用] 共用控制項：按鈕、路線切換、日期列、選單、標籤、表格、進度條、提示訊息
+  - 狀態：Done
   - 需求：FR-021
-  - 範圍：`src/controls/`、`tests/`；控制項不得讀寫本機儲存
+  - 範圍：`src/controls/`、`tests/`、`tsconfig.test.json`；控制項不得讀寫本機儲存
   - 依賴：T004
   - 驗收：`npm run e2e -- -g controls`：每個控制項都能只用鍵盤操作、有報讀名稱、觸控範圍至少 44px；淺色、深色與大字皆無文字截斷
-  - 驗證：NotRun
-  - 證據：無
-  - 未解與下一步：無
+  - 驗證：Passed
+  - 證據：commit=89a5695d8d02feff6778767031ba228b0e004115；command=npm run build；exit=0；time=2026-12-25T14:44:46+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=建置成功
+  - 證據：commit=89a5695d8d02feff6778767031ba228b0e004115；command=npm run lint；exit=0；time=2026-12-25T14:44:46+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=無錯誤
+  - 證據：commit=89a5695d8d02feff6778767031ba228b0e004115；command=npm test；exit=0；time=2026-12-25T14:44:46+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=8 項通過
+  - 證據：commit=89a5695d8d02feff6778767031ba228b0e004115；command=npm run e2e -- -g controls；exit=0；time=2026-12-25T14:44:46+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=16 項通過
+  - 證據：commit=89a5695d8d02feff6778767031ba228b0e004115；command=npm run e2e；exit=0；time=2026-12-25T14:44:46+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=26 項通過
+  - 未解與下一步：尚未以報讀軟體實測。`ThemeSwitch` 的按鈕於 T007 改用 `IconButton`
 
 - [ ] T006 [共用] 場景插畫元件：海面、日月與章節主題圖
   - 狀態：Pending
