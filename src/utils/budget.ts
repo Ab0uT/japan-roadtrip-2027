@@ -11,6 +11,9 @@ export interface BudgetResult {
   perPerson: number
 }
 
+/** 可選的人數，1 至 6 */
+export const PEOPLE = GROUP_ESTIMATES.map((_, index) => String(index + 1))
+
 /** 人數只能是 1 至 6 的整數，其他內容視為 1 人 */
 function peopleCount(value: string): number {
   const people = Number(value)

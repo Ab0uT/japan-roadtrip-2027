@@ -11,7 +11,11 @@ export function setRouteMode(mode: RouteMode) {
   listeners.forEach((listener) => listener())
 }
 
-function subscribe(listener: () => void) {
+export function getRouteMode() {
+  return current
+}
+
+export function onRouteChange(listener: () => void) {
   listeners.add(listener)
   return () => {
     listeners.delete(listener)
@@ -20,5 +24,5 @@ function subscribe(listener: () => void) {
 
 /** 目前選擇的路線，所有使用的地方會一起更新。 */
 export function useRouteMode() {
-  return useSyncExternalStore(subscribe, () => current)
+  return useSyncExternalStore(onRouteChange, getRouteMode)
 }

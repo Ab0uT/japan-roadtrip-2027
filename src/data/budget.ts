@@ -1,6 +1,29 @@
+import type { BudgetField } from '../services/storage.ts'
 import type { RouteMode } from './itinerary.ts'
 
 export const TRIP_DAYS = 5
+
+/** 可調整的欄位，人數另以選單選擇。`max` 與 `step` 只影響輸入框的增減按鈕 */
+export const BUDGET_INPUTS: readonly {
+  field: Exclude<BudgetField, 'people'>
+  label: string
+  min?: number
+  max?: number
+  step: number
+}[] = [
+  { field: 'rooms', label: '房間數', min: 1, max: 6, step: 1 },
+  { field: 'airfare', label: '機票＋行李／人', max: 100000, step: 500 },
+  { field: 'hotelcost', label: '四晚每房合計', max: 150000, step: 500 },
+  { field: 'carcost', label: '租車基本費（全團）', max: 150000, step: 500 },
+  { field: 'carcover', label: '租車補償（全團）', max: 50000, step: 100 },
+  { field: 'roads', label: '油資＋ETC＋停車（全團）', max: 50000, step: 500 },
+  { field: 'meal', label: '餐飲／人／日', max: 10000, step: 100 },
+  { field: 'tickets', label: '景點＋網路／人', max: 30000, step: 100 },
+  { field: 'personalcover', label: '個人保險／人', max: 30000, step: 100 },
+  { field: 'transfer', label: '台灣接送（全團）', max: 50000, step: 500 },
+  { field: 'reserve', label: '備用金／人', max: 50000, step: 500 },
+  { field: 'shopping', label: '個人購物／人', step: 1000 },
+]
 
 /** 不隨人數與路線改變的估算值（新台幣） */
 export const FIXED_ESTIMATES = {

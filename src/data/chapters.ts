@@ -19,7 +19,7 @@ export const CHAPTERS = [
   { id: 'route', label: '路線地圖', title: '環狀路線地圖', motif: 'lighthouse' },
   { id: 'shrines', label: '神社海岸', title: '神社・海岸自由探索', motif: 'torii' },
   { id: 'shopping-area', label: '採購伴手禮', title: '採購・伴手禮', motif: 'bag' },
-  { id: 'budget', label: '費用與住宿', title: '費用與住宿', motif: 'boat', anchors: ['stay-candidates'] },
+  { id: 'budget', label: '費用與住宿', title: '費用與住宿', eyebrow: 'PLAN YOUR SPENDING', motif: 'boat', anchors: ['stay-candidates'] },
   { id: 'prep', label: '行前準備', title: '行前準備｜依需求篩選', motif: 'bag' },
   { id: 'insurance', label: '租車與保險', title: '租車與保險', motif: 'car' },
   { id: 'road', label: '交通與 ETC', title: '交通、ETC 與每日道路注意', motif: 'car', anchors: ['road-daily', 'road-gear'] },
