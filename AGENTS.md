@@ -18,8 +18,8 @@
 | 安裝 | `npm ci` |
 | 開發 | `npm run dev` |
 | 建置 | `npm run build` |
-| 單一測試 | 無 |
-| 全部測試 | 無 |
+| 單一測試 | `npm test -- -t <名稱>`；瀏覽器測試 `npm run e2e -- -g <名稱>` |
+| 全部測試 | `npm test`；瀏覽器測試 `npm run e2e`（需安裝 Chrome） |
 | 靜態檢查 | `npm run lint` |
 | 流程檢查 | `python tools/check_ai_standard.py`；加 `--run` 執行上列命令 |
 

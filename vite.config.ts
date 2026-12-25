@@ -3,7 +3,8 @@ import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import babel from '@rolldown/plugin-babel'
-import { defineConfig, type Plugin } from 'vite'
+import type { Plugin } from 'vite'
+import { defineConfig } from 'vitest/config'
 
 /** 建置後掃描輸出目錄，把檔案清單與內容雜湊填入 sw.js，讓離線快取隨每次建置更新。 */
 function serviceWorker(): Plugin {
@@ -44,4 +45,7 @@ export default defineConfig({
     babel({ presets: [reactCompilerPreset()] }),
     serviceWorker(),
   ],
+  test: {
+    include: ['tests/unit/**/*.test.ts'],
+  },
 })
