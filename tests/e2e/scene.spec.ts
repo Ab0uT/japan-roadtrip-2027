@@ -1,13 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { serveHarness } from '../harness/serve.ts'
-
-let harness: Awaited<ReturnType<typeof serveHarness>>
-
-test.beforeAll(async () => {
-  harness = await serveHarness('scene.html', test.info().parallelIndex)
-})
-
-test.afterAll(() => harness.close())
+import { HARNESS_URL } from '../harness/url.ts'
 
 const MOTIFS = ['torii', 'lighthouse', 'boat', 'car', 'bag']
 const WIDTHS = [320, 390, 768, 1023, 1024, 1440]
@@ -15,7 +7,7 @@ const WIDTHS = [320, 390, 768, 1023, 1024, 1440]
 async function open(page: Page, width: number, theme = 'light') {
   await page.addInitScript((value) => localStorage.setItem('sanin27-theme', value), theme)
   await page.setViewportSize({ width, height: 900 })
-  await page.goto(harness.url)
+  await page.goto(`${HARNESS_URL}scene.html`)
   await expect(page.getByRole('main')).toBeVisible()
 }
 

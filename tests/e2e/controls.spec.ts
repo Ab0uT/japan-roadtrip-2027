@@ -1,14 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { serveHarness } from '../harness/serve.ts'
-
-// 網站還沒有使用這些控制項，因此另外建置 tests/harness/controls.html
-let harness: Awaited<ReturnType<typeof serveHarness>>
-
-test.beforeAll(async () => {
-  harness = await serveHarness('controls.html', test.info().parallelIndex)
-})
-
-test.afterAll(() => harness.close())
+import { HARNESS_URL } from '../harness/url.ts'
 
 async function open(page: Page, { theme = 'light', large = false } = {}) {
   await page.addInitScript(
@@ -18,7 +9,7 @@ async function open(page: Page, { theme = 'light', large = false } = {}) {
     },
     [theme, large ? '1' : '0'],
   )
-  await page.goto(harness.url)
+  await page.goto(`${HARNESS_URL}controls.html`)
   await expect(page.getByRole('main')).toBeVisible()
 }
 
