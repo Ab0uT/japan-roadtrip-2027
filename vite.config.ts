@@ -37,10 +37,6 @@ function serviceWorker(): Plugin {
 export default defineConfig({
   // GitHub Pages 的專案子路徑
   base: '/japan-roadtrip-2027/',
-  devtools: {
-    // Remove this `apply` property to enable devtools for build as well
-    apply: 'serve',
-  },
   plugins: [
     react(),
     babel({ presets: [reactCompilerPreset()] }),
