@@ -5,8 +5,9 @@ interface TableProps {
   /** 表格的報讀名稱 */
   label: string
   columns: readonly string[]
-  /** 每列的第一格是該列標題 */
   rows: readonly (readonly ReactNode[])[]
+  /** 哪一欄是該列標題，從 0 起算 */
+  header?: number
   /** 總計列 */
   total?: readonly ReactNode[]
   /** 靠右對齊的數字欄，從 0 起算 */
@@ -15,18 +16,18 @@ interface TableProps {
   stack?: boolean
 }
 
-export function Table({ label, columns, rows, total, numeric = [], stack }: TableProps) {
+export function Table({ label, columns, rows, header = 0, total, numeric = [], stack }: TableProps) {
   const align = (index: number) => (numeric.includes(index) ? styles.numeric : undefined)
   const row = (cells: readonly ReactNode[], key?: number) => (
     <tr key={key} role="row">
       {cells.map((cell, index) =>
-        index === 0 ? (
+        index === header ? (
           <th key={index} scope="row" role="rowheader" data-column={columns[index]} className={align(index)}>
             {cell}
           </th>
         ) : (
           <td key={index} role="cell" data-column={columns[index]} className={align(index)}>
-            {cell}
+            {stack ? <div>{cell}</div> : cell}
           </td>
         ),
       )}

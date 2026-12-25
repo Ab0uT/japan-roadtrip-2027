@@ -1,7 +1,11 @@
 import { useState, type ComponentType } from 'react'
 import { CHAPTERS, type Chapter, type ChapterId } from './data/chapters.ts'
+import { Chairing } from './views/chapters/Chairing.tsx'
 import { Days } from './views/chapters/Days.tsx'
+import { Gourmet } from './views/chapters/Gourmet.tsx'
 import { Overview } from './views/chapters/Overview.tsx'
+import { Shopping } from './views/chapters/Shopping.tsx'
+import { Shrines } from './views/chapters/Shrines.tsx'
 import { ChapterTemplate } from './views/shares/ChapterTemplate.tsx'
 import { PageTemplate } from './views/shares/PageTemplate.tsx'
 import { DayHero, DayPanel } from './views/today/DayPanel.tsx'
@@ -10,6 +14,10 @@ import { SiteIntro } from './views/today/SiteIntro.tsx'
 const CONTENT: Partial<Record<ChapterId, ComponentType>> = {
   overview: Overview,
   days: Days,
+  shrines: Shrines,
+  'shopping-area': Shopping,
+  chairing: Chairing,
+  gourmet: Gourmet,
 }
 
 /** 尚未搬移的章節，段落網址先指向所屬章節。 */

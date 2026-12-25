@@ -1,0 +1,6 @@
+/* 擴大觸控範圍，不增加行高 */
+.link {
+  display: inline-block;
+  margin: -0.5rem 0;
+  padding: 0.5rem 0;
+}

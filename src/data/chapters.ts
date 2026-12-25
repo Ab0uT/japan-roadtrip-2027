@@ -35,7 +35,7 @@ export const CHAPTERS = [
   { id: 'esim', label: 'eSIM 通訊', title: 'eSIM 與通訊備援', motif: 'lighthouse' },
   { id: 'help', label: '緊急求助', title: '緊急求助｜英日雙語', motif: 'lighthouse' },
   { id: 'language', label: '實用日語', title: '實用日語', motif: 'boat' },
-  { id: 'chairing', label: '露營椅休息', title: '發呆地圖・露營椅休息（チェアリング）', motif: 'boat' },
+  { id: 'chairing', label: '露營椅休息', title: '發呆地圖・露營椅休息（チェアリング）', eyebrow: 'CHAIRING / SLOW TRAVEL', motif: 'boat' },
   { id: 'gourmet', label: '美食咖啡', title: '島根美食・咖啡推薦', motif: 'boat' },
   { id: 'food', label: '飲食限制', title: '飲食限制與食材辨識', motif: 'boat' },
   { id: 'culture', label: '文化禮儀', title: '文化與禮儀', motif: 'torii' },

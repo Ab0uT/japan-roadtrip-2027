@@ -1,8 +1,9 @@
 import { ButtonLink } from '../../controls/Button/Button.tsx'
 import { ChoiceGroup } from '../../controls/ChoiceGroup/ChoiceGroup.tsx'
 import { Icon } from '../../controls/Icon/Icon.tsx'
-import { DAYS, navigationUrl } from '../../data/itinerary.ts'
+import { DAYS } from '../../data/itinerary.ts'
 import { setRouteMode, useRouteMode } from '../../services/routeMode.ts'
+import { navigationUrl } from '../../utils/googleMaps.ts'
 import styles from './DayPanel.module.css'
 
 interface DayProps {
