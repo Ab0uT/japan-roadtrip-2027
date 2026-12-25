@@ -16,8 +16,11 @@ const CHANGES: Record<string, [before: string, after: string][]> = {
   ],
 }
 
+/** 由程式產生或改變的部分不列入比對，另有專屬測試；其餘文字仍逐字比對 */
+const INTERACTIVE: Record<string, string> = { help: 'option, button, [aria-live], [role=status]' }
+
 /** 已搬移的章節，逐字與舊版比對 */
-const MIGRATED = ['overview', 'days', 'shrines', 'shopping-area', 'insurance', 'road', 'fuel', 'machines', 'apps', 'esim', 'chairing', 'gourmet', 'culture', 'faq', 'emergency', 'sources']
+const MIGRATED = ['overview', 'days', 'shrines', 'shopping-area', 'insurance', 'road', 'fuel', 'machines', 'apps', 'esim', 'help', 'chairing', 'gourmet', 'culture', 'faq', 'emergency', 'sources']
 
 for (const id of MIGRATED)
   test(`content:${id} 文字、表格與連結和舊版相同`, async ({ page }) => {
@@ -28,9 +31,10 @@ for (const id of MIGRATED)
     }
     await page.goto('./')
     const [before, after] = await page.evaluate(
-      ([html, chapter]) => {
+      ([html, chapter, interactive]) => {
         const read = (root: Document) => {
-          const section = root.getElementById(chapter)!
+          const section = root.getElementById(chapter)!.cloneNode(true) as HTMLElement
+          if (interactive) section.querySelectorAll(interactive).forEach((el) => el.remove())
           const text = (el: Element) => el.textContent.replace(/\s+/g, '')
           return {
             text: text(section),
@@ -44,7 +48,7 @@ for (const id of MIGRATED)
         }
         return [read(new DOMParser().parseFromString(html, 'text/html')), read(document)]
       },
-      [expected, id],
+      [expected, id, INTERACTIVE[id] ?? ''],
     )
     expect(before.text.length).toBeGreaterThan(100)
     expect(after).toEqual(before)

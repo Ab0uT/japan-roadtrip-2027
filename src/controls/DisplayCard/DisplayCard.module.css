@@ -134,6 +134,23 @@
   font-size: 0.9375rem;
 }
 
+.call {
+  margin-top: 1rem;
+}
+
+.call a {
+  min-height: 4.25rem;
+  border-radius: 2.5rem;
+  background: var(--display-accent);
+  color: var(--display-bg);
+  font-size: 1.5rem;
+}
+
+/* 按鈕與焦點框同色，改用白色焦點框 */
+.call a:focus-visible {
+  outline-color: var(--display-ink);
+}
+
 .full .actions {
   display: grid;
   grid-auto-columns: minmax(0, 1fr);

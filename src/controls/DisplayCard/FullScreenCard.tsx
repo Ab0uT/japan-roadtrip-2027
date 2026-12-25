@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef } from 'react'
 import { stopSpeaking } from '../../services/speech.ts'
-import { IconButton } from '../Button/Button.tsx'
+import { ButtonLink, IconButton } from '../Button/Button.tsx'
 import { Icon } from '../Icon/Icon.tsx'
 import { CardActions } from './CardActions.tsx'
 import { CardText } from './CardText.tsx'
@@ -31,6 +31,14 @@ export function FullScreenCard({ card, onClose }: { card: CardContent; onClose: 
       <div className={styles.paper}>
         <CardText card={card} />
       </div>
+      {card.call && (
+        <div className={styles.call}>
+          <ButtonLink block href={`tel:${card.call}`}>
+            <Icon name="phone" />
+            撥打 {card.call}
+          </ButtonLink>
+        </div>
+      )}
       <CardActions card={card} />
     </dialog>
   )
