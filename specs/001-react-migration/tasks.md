@@ -48,15 +48,19 @@
   - 證據：commit=0002c636736ed077ae04683a12540bb21aef6121；command=npm run e2e；exit=0；time=2026-12-25T14:34:14+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=3 項通過
   - 未解與下一步：提交前改動鍵值前綴，測試如預期失敗。寫入失敗時回傳 `false`，由使用的章節顯示提示；整個網站的對外請求於 T027 以瀏覽器檢查
 
-- [ ] T004 [共用] 主題與字型：夕照配色變數、淺色／深色／自動、大字模式
-  - 狀態：Pending
+- [x] T004 [共用] 主題：夕照配色變數、淺色／深色／自動、大字模式
+  - 狀態：Done
   - 需求：FR-016、FR-021
-  - 範圍：`src/index.css`、`src/views/shares/theme/`、`src/main.tsx`、`package.json`
+  - 範圍：`src/index.css`、`src/views/shares/theme/`、`src/main.tsx`、`tests/e2e/`
   - 依賴：T003
-  - 驗收：`npm run e2e -- -g theme`：三種設定與大字模式切換後保留；文字對比至少 4.5:1；標題字型只包含標題用到的字，並記錄檔案大小
-  - 驗證：NotRun
-  - 證據：無
-  - 未解與下一步：安裝方案核准的 `@fontsource/lxgw-wenkai-tc`
+  - 驗收：`npm run e2e -- -g theme`：三種設定與大字模式切換後保留；文字對比至少 4.5:1
+  - 驗證：Passed
+  - 證據：commit=c4beb71ce96e47377b900dc9240f7744d5e704c0；command=npm run build；exit=0；time=2026-12-25T14:37:03+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=建置成功
+  - 證據：commit=c4beb71ce96e47377b900dc9240f7744d5e704c0；command=npm run lint；exit=0；time=2026-12-25T14:37:03+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=無錯誤
+  - 證據：commit=c4beb71ce96e47377b900dc9240f7744d5e704c0；command=npm test；exit=0；time=2026-12-25T14:37:03+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=8 項通過
+  - 證據：commit=c4beb71ce96e47377b900dc9240f7744d5e704c0；command=npm run e2e -- -g theme；exit=0；time=2026-12-25T14:37:03+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=7 項通過
+  - 證據：commit=c4beb71ce96e47377b900dc9240f7744d5e704c0；command=npm run e2e；exit=0；time=2026-12-25T14:37:03+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=10 項通過
+  - 未解與下一步：負責人於 2026-12-25 指示先不裝字型，標題字型移到 T031。切換按鈕暫時放在 `src/main.tsx`，T007 移入頁首
 
 - [ ] T005 [共用] 共用控制項：按鈕、路線切換、日期列、選單、標籤、表格、進度條、提示訊息
   - 狀態：Pending
@@ -87,6 +91,16 @@
   - 驗證：NotRun
   - 證據：無
   - 未解與下一步：無
+
+- [ ] T031 [共用] 標題字型：只打包標題用到的字
+  - 狀態：Pending
+  - 需求：FR-021
+  - 範圍：`src/views/shares/theme/`、`package.json`、建置步驟
+  - 依賴：T004、T022、T024
+  - 驗收：`npm run e2e -- -g title-font`：所有標題都有對應字形；字型檔只包含標題用到的字，並記錄檔案大小；離線時正常顯示
+  - 驗證：NotRun
+  - 證據：無
+  - 未解與下一步：開始前先詢問負責人；安裝方案核准的 `@fontsource/lxgw-wenkai-tc`
 
 ## US1 途中離線查資料
 
@@ -304,7 +318,7 @@
   - 狀態：Pending
   - 需求：FR-016、FR-021
   - 範圍：`src/`、`tests/e2e/`
-  - 依賴：T022、T026
+  - 依賴：T022、T026、T031
   - 驗收：`npm run e2e -- -g "FR-016|FR-021"`：列印不缺內容；全站可只用鍵盤操作；產生手機、桌面、淺色、深色、大字、求助卡與地圖畫面供負責人對照
   - 驗證：NotRun
   - 證據：無
