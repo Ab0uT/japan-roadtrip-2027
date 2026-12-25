@@ -4,11 +4,28 @@ import { expect, test } from '@playwright/test'
 
 const legacy = readFileSync(join(import.meta.dirname, '../fixtures/legacy-v5.2.html'), 'utf8')
 
+/** 規格指定的文字差異：不再支援下載單一 HTML 檔，改為加入主畫面後離線使用 */
+const CHANGES: Record<string, [before: string, after: string][]> = {
+  apps: [['直接下載的 HTML 檔可離線閱讀，但部分手機預覽器可能限制互動或儲存。', '請先連線開啟一次，完成後即可離線使用。']],
+  sources: [
+    [
+      '本網站為自包含 HTML，主要文字、地圖示意、清單及試算不需伺服器。下載後請使用能執行 JavaScript 的瀏覽器開啟。',
+      '連線開啟本網站並加入主畫面後，全部章節、清單及試算都可離線使用。',
+    ],
+    ['瀏覽器可能限制本機 HTML 儲存或朗讀', '瀏覽器可能清除本機儲存或限制朗讀'],
+  ],
+}
+
 /** 已搬移的章節，逐字與舊版比對 */
-const MIGRATED = ['overview', 'days', 'shrines', 'shopping-area', 'insurance', 'road', 'fuel', 'machines', 'chairing', 'gourmet']
+const MIGRATED = ['overview', 'days', 'shrines', 'shopping-area', 'insurance', 'road', 'fuel', 'machines', 'apps', 'esim', 'chairing', 'gourmet', 'culture', 'faq', 'emergency', 'sources']
 
 for (const id of MIGRATED)
   test(`content:${id} 文字、表格與連結和舊版相同`, async ({ page }) => {
+    let expected = legacy
+    for (const [before, after] of CHANGES[id] ?? []) {
+      expect(expected.split(before)).toHaveLength(2)
+      expected = expected.replace(before, after)
+    }
     await page.goto('./')
     const [before, after] = await page.evaluate(
       ([html, chapter]) => {
@@ -27,7 +44,7 @@ for (const id of MIGRATED)
         }
         return [read(new DOMParser().parseFromString(html, 'text/html')), read(document)]
       },
-      [legacy, id],
+      [expected, id],
     )
     expect(before.text.length).toBeGreaterThan(100)
     expect(after).toEqual(before)
@@ -71,3 +88,27 @@ for (const [width, large] of [
     })
     expect(problems).toEqual([])
   })
+
+test('content:apps 手機平台篩選只留下該平台的下載連結', async ({ page }) => {
+  await page.goto('./')
+  const platform = page.getByRole('combobox', { name: '平台' })
+  const links = (name: string) => page.locator('#apps').getByRole('link', { name, exact: true })
+  for (const [value, android, ios] of [
+    ['all', 4, 4],
+    ['android', 4, 0],
+    ['ios', 0, 4],
+    ['all', 4, 4],
+  ] as const) {
+    await platform.selectOption(value)
+    await expect(links('Android 下載')).toHaveCount(android)
+    await expect(links('iOS 下載')).toHaveCount(ios)
+  }
+})
+
+test('content:sources FR-023 章節數標示為 22', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('./')
+  await expect(page.getByRole('combobox', { name: '前往章節' }).locator('option').first()).toHaveText('所有章節（22 個）')
+  await page.getByRole('button', { name: '章節' }).click()
+  await expect(page.getByRole('dialog', { name: '全部章節' }).getByText('全部章節（22 個）')).toBeVisible()
+})

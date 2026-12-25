@@ -36,6 +36,22 @@
   border-bottom: 0;
 }
 
+/* 擴大觸控範圍，不增加列高；上下相鄰的連結則拉開，避免誤觸 */
+.table a {
+  display: inline-block;
+  margin: -0.5rem 0;
+  padding: 0.5rem 0;
+}
+
+.table a:has(+ br),
+.table br + a {
+  margin: 0;
+}
+
+.table a:first-child {
+  margin-top: -0.5rem;
+}
+
 .table tfoot th,
 .table tfoot td {
   border-top: 2px solid var(--color-ink);

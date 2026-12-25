@@ -3,6 +3,10 @@
   font-size: 0.875rem;
 }
 
+.filter {
+  margin-bottom: 1.25rem;
+}
+
 /* 要給當地人看或照著念的日文 */
 .phrase {
   margin-bottom: 0.25rem;

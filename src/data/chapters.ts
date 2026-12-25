@@ -41,7 +41,7 @@ export const CHAPTERS = [
   { id: 'culture', label: '文化禮儀', title: '文化與禮儀', motif: 'torii' },
   { id: 'faq', label: '安心旅遊', title: '安心旅遊｜不必過度準備', motif: 'bag' },
   { id: 'emergency', label: '出發前速查', title: '出發前速查與事故提醒', motif: 'car' },
-  { id: 'sources', label: '官方資訊', title: '官方資訊與出發前複核', motif: 'lighthouse' },
+  { id: 'sources', label: '官方資訊', title: '官方資訊與出發前複核', eyebrow: 'REFERENCES', motif: 'lighthouse' },
 ] as const satisfies readonly Chapter[]
 
 export type ChapterId = (typeof CHAPTERS)[number]['id']

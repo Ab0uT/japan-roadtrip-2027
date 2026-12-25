@@ -27,7 +27,7 @@ export function ChapterJump() {
     <Select<ChapterId | ''>
       label="前往章節"
       hideLabel
-      options={[{ value: '', label: '所有章節' }, ...CHAPTERS.map(({ id, label }) => ({ value: id, label }))]}
+      options={[{ value: '', label: `所有章節（${CHAPTERS.length} 個）` }, ...CHAPTERS.map(({ id, label }) => ({ value: id, label }))]}
       value=""
       onChange={(id) => id && goTo(id)}
     />
@@ -62,7 +62,7 @@ export function QuickBar({ current }: { current: string }) {
       </nav>
       <dialog ref={dialog} aria-label="全部章節" className={styles.dialog}>
         <div className={styles.dialogTop}>
-          <strong>全部章節</strong>
+          <strong>全部章節（{CHAPTERS.length} 個）</strong>
           <IconButton label="關閉" onClick={close}>
             <Icon name="close" />
           </IconButton>

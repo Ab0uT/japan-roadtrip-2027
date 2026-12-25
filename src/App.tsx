@@ -1,7 +1,12 @@
 import { useState, type ComponentType } from 'react'
 import { CHAPTERS, type Chapter, type ChapterId } from './data/chapters.ts'
+import { Apps } from './views/chapters/Apps.tsx'
 import { Chairing } from './views/chapters/Chairing.tsx'
+import { Culture } from './views/chapters/Culture.tsx'
 import { Days } from './views/chapters/Days.tsx'
+import { Emergency } from './views/chapters/Emergency.tsx'
+import { Esim } from './views/chapters/Esim.tsx'
+import { Faq } from './views/chapters/Faq.tsx'
 import { Fuel } from './views/chapters/Fuel.tsx'
 import { Gourmet } from './views/chapters/Gourmet.tsx'
 import { Insurance } from './views/chapters/Insurance.tsx'
@@ -10,6 +15,7 @@ import { Overview } from './views/chapters/Overview.tsx'
 import { Road } from './views/chapters/Road.tsx'
 import { Shopping } from './views/chapters/Shopping.tsx'
 import { Shrines } from './views/chapters/Shrines.tsx'
+import { Sources } from './views/chapters/Sources.tsx'
 import { ChapterTemplate } from './views/shares/ChapterTemplate.tsx'
 import { PageTemplate } from './views/shares/PageTemplate.tsx'
 import { DayHero, DayPanel } from './views/today/DayPanel.tsx'
@@ -24,8 +30,14 @@ const CONTENT: Partial<Record<ChapterId, ComponentType>> = {
   road: Road,
   fuel: Fuel,
   machines: Machines,
+  apps: Apps,
+  esim: Esim,
   chairing: Chairing,
   gourmet: Gourmet,
+  culture: Culture,
+  faq: Faq,
+  emergency: Emergency,
+  sources: Sources,
 }
 
 /** 尚未搬移的章節，段落網址先指向所屬章節。 */
