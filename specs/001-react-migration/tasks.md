@@ -172,15 +172,19 @@
   - 證據：commit=dd3d0f3e44854b23aa266ccadf762688689dd0c5；command=npm run e2e；exit=0；time=2026-12-25T15:19:15+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=89 項通過
   - 未解與下一步：除官方資訊的使用說明外，App 章節最後一句也提到下載 HTML 檔，一併改為連線開啟一次後可離線使用；兩處新文字列在 `tests/e2e/content.spec.ts` 的 `CHANGES`，由負責人於 T028 確認。`README.txt` 仍寫可下載單一 HTML，發布前須更新。各項資訊沿用舊版文字，未重新查核
 
-- [ ] T012 [US1] 核心離線快取：與地圖快取分開
-  - 狀態：Pending
+- [x] T012 [US1] 核心離線快取：與地圖快取分開
+  - 狀態：Done
   - 需求：FR-017、FR-018
-  - 範圍：`sw.js`、`vite.config.ts`、`src/services/offline.ts`、`tests/e2e/`
+  - 範圍：`sw.js`、`vite.config.ts`、`src/services/offline.ts`、`src/main.tsx`、`public/manifest.webmanifest`、`tests/`
   - 依賴：T008、T009、T010、T011
   - 驗收：`npm run e2e -- -g "FR-017|FR-018"`：子路徑載入正常；斷網後可重新開啟；由舊版快取更新後連線開啟即為新版；某檔下載失敗時舊快取仍可用
-  - 驗證：NotRun
-  - 證據：無
-  - 未解與下一步：無
+  - 驗證：Passed
+  - 證據：commit=52bf7e8a510084625f77d729ba2dc4b4add122a8；command=npm run build；exit=0；time=2026-12-25T15:25:51+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=建置成功
+  - 證據：commit=52bf7e8a510084625f77d729ba2dc4b4add122a8；command=npm run lint；exit=0；time=2026-12-25T15:25:51+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=無錯誤
+  - 證據：commit=52bf7e8a510084625f77d729ba2dc4b4add122a8；command=npm test；exit=0；time=2026-12-25T15:25:51+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=8 項通過
+  - 證據：commit=52bf7e8a510084625f77d729ba2dc4b4add122a8；command=npm run e2e -- -g "FR-017|FR-018"；exit=0；time=2026-12-25T15:25:51+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=7 項通過
+  - 證據：commit=52bf7e8a510084625f77d729ba2dc4b4add122a8；command=npm run e2e；exit=0；time=2026-12-25T15:25:51+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=96 項通過
+  - 未解與下一步：網路超過 4 秒沒有回應時先顯示已下載的內容，因此訊號很弱時可能看到前一版。從 V5.2 更新的那一次，開著的頁面會自動重新載入一次。地圖快取於 T026 處理，須使用 `sanin-guide-` 以外的前綴，地圖資料放在 `map/`。尚未在 GitHub Pages、Android 與 iOS 實機測試
 
 ## US3 緊急時向當地人求助
 
