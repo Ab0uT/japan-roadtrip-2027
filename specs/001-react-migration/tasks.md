@@ -6,15 +6,18 @@
 
 ## 共用基礎
 
-- [ ] T001 [共用] 建立測試工具與舊版基準：Vitest、Playwright 與 `tests/fixtures/`
-  - 狀態：Pending
+- [x] T001 [共用] 建立測試工具與舊版基準：Vitest、Playwright 與 `tests/fixtures/`
+  - 狀態：Done
   - 需求：FR-001
   - 範圍：`package.json`、`package-lock.json`、`vite.config.ts`、`playwright.config.ts`、`tsconfig*.json`、`tests/`、`AGENTS.md` 命令表；`backup.html` 移入 `tests/fixtures/`，內容不得改動
   - 依賴：無
   - 驗收：`npm test` 與 `npm run e2e` 各有一項範例測試通過；`tests/fixtures/` 的舊版頁面與 Git f4fcf1a 的 `index.html` 內容相同；故意改錯預期值時測試會失敗
-  - 驗證：NotRun
-  - 證據：無
-  - 未解與下一步：安裝方案核准的 `vitest` 與 `@playwright/test`；測試用瀏覽器優先使用電腦已安裝的 Chrome
+  - 驗證：Passed
+  - 證據：commit=c6bed02225c7105b7a9d9033e7a1bb384d5067b6；command=npm run build；exit=0；time=2026-12-25T14:29:41+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=建置成功
+  - 證據：commit=c6bed02225c7105b7a9d9033e7a1bb384d5067b6；command=npm run lint；exit=0；time=2026-12-25T14:29:41+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=無錯誤
+  - 證據：commit=c6bed02225c7105b7a9d9033e7a1bb384d5067b6；command=npm test；exit=0；time=2026-12-25T14:29:41+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=1 項通過
+  - 證據：commit=c6bed02225c7105b7a9d9033e7a1bb384d5067b6；command=npm run e2e；exit=0；time=2026-12-25T14:29:41+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=2 項通過
+  - 未解與下一步：提交前另以錯誤預期值試跑，單元與瀏覽器測試都如預期失敗；舊版頁面檔名為 `legacy-v5.2.html`
 
 - [ ] T002 [共用] 由舊版頁面實際執行，產生預期結果檔 `tests/fixtures/legacy-expected.json`
   - 狀態：Pending
