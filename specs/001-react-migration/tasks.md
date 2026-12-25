@@ -276,15 +276,19 @@
   - 證據：commit=91ca7c6e8fa29b11aeb1911ee6f6dd844eb1fad0；command=npm run e2e；exit=0；time=2026-12-25T16:38:37+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=136 項通過
   - 未解與下一步：金額、住宿與評論沿用舊版，未重新查證；未做報讀軟體與實機測試
 
-- [ ] T019 [US4] 準備清單的篩選與進度計算：`src/utils/prep.ts`
-  - 狀態：Pending
+- [x] T019 [US4] 準備清單的篩選與進度計算：`src/utils/prep.ts`
+  - 狀態：Done
   - 需求：FR-009、FR-010
   - 範圍：`src/utils/`、`src/data/`、`tests/unit/`
   - 依賴：T002
   - 驗收：`npm test -- -t "FR-009|FR-010"`：37 個項目、各篩選組合、完成判定與進度數字和舊版相同
-  - 驗證：NotRun
-  - 證據：無
-  - 未解與下一步：無
+  - 驗證：Passed
+  - 證據：commit=e62feabbeb69a33d7fdd183290fe79638f63d4f9；command=npm run build；exit=0；time=2026-12-25T16:41:30+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=建置成功
+  - 證據：commit=e62feabbeb69a33d7fdd183290fe79638f63d4f9；command=npm run lint；exit=0；time=2026-12-25T16:41:30+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=無錯誤
+  - 證據：commit=e62feabbeb69a33d7fdd183290fe79638f63d4f9；command=npm test；exit=0；time=2026-12-25T16:41:30+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=32 項通過
+  - 證據：commit=e62feabbeb69a33d7fdd183290fe79638f63d4f9；command=npm test -- -t "FR-009|FR-010"；exit=0；time=2026-12-25T16:41:30+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=6 項通過
+  - 證據：commit=e62feabbeb69a33d7fdd183290fe79638f63d4f9；command=npm run e2e；exit=0；time=2026-12-25T16:41:30+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=136 項通過
+  - 未解與下一步：只有項目資料與規則，畫面、儲存、匯出與重設於 T020 接上。項目內容沿用舊版，未重新查證
 
 - [ ] T020 [US4] 行前準備章：清單、匯出與重設
   - 狀態：Pending
