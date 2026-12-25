@@ -1,0 +1,198 @@
+.inline {
+  padding: 1rem 1.25rem;
+  border-radius: 1.25rem;
+  background: var(--color-field);
+}
+
+.inline strong {
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+}
+
+/* 文字：字級以卡片寬度計算 */
+.text {
+  --ja: 1.75rem;
+  --en: 1.125rem;
+  --en-only: 1.5rem;
+
+  container-type: inline-size;
+}
+
+.text p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.text p + p {
+  margin-top: 0.75em;
+}
+
+.text .ja {
+  /* 最長的一段放得進一行，但不小於 1.25rem；真的放不下才從中間換行 */
+  font-size: max(1.25rem, min(var(--ja), 100cqi / (var(--longest) + 0.2)));
+  font-family: var(--font-ja);
+  font-weight: 900;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+
+.text .en,
+.text .enOnly {
+  /* 日文為了放進一行而縮小時，英文不可比日文大 */
+  font-size: max(1.125rem, min(var(--en), 100cqi / (var(--longest) + 0.2)));
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.text .enOnly {
+  font-size: var(--en-only);
+}
+
+.text .romaji {
+  font-size: 1rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.manual {
+  display: grid;
+  gap: 0.375rem;
+  margin-top: 0.75rem;
+}
+
+.manual textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--color-field-line);
+  border-radius: 1rem;
+  background: var(--color-card);
+  color: var(--color-ink);
+  font: inherit;
+}
+
+/* 全螢幕：給別人看，深淺色模式都用相同的高對比配色 */
+.full {
+  --color-ink: var(--display-accent);
+  --color-card: var(--display-bg);
+  --color-field-line: var(--display-line);
+  --color-control: var(--display-control);
+  --color-control-ink: var(--display-ink);
+
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0 max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  border: 0;
+  background: var(--display-bg);
+  color: var(--display-ink);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.full[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.full > * {
+  flex: none;
+  width: 100%;
+  max-width: 60rem;
+  margin-inline: auto;
+}
+
+.top {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: max(0.75rem, env(safe-area-inset-top)) 0 0.75rem;
+  background: var(--display-bg);
+}
+
+.top h2 {
+  margin: 0;
+  padding-top: 0.5rem;
+  color: var(--display-accent);
+  font-size: 1.375rem;
+}
+
+/* 飲食卡的標題會列出全部食材，縮小以留空間給日文 */
+.top h2[data-long] {
+  padding-top: 0;
+  font-size: 0.9375rem;
+}
+
+.full .actions {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+}
+
+.full .actions button {
+  padding-inline: 0;
+  border-color: transparent;
+  background: var(--display-control);
+  color: var(--display-ink);
+}
+
+.paper {
+  margin-bottom: auto;
+  padding: 1.75rem min(1.25rem, 5vw);
+  border-radius: 1.75rem;
+  background: var(--display-paper);
+  color: var(--display-paper-ink);
+}
+
+.full .text {
+  --ja: 3.5rem;
+  --en: 1.75rem;
+  --en-only: 2.5rem;
+}
+
+.full .text[data-size='medium'] {
+  --ja: 2.5rem;
+  --en: 1.5rem;
+  --en-only: 2rem;
+}
+
+.full .text[data-size='long'] {
+  --ja: 1.75rem;
+  --en: 1.25rem;
+  --en-only: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .paper {
+    padding: 3rem;
+  }
+
+  .full .text[data-size='short'] {
+    --ja: 6rem;
+    --en: 2.5rem;
+    --en-only: 4rem;
+  }
+
+  .full .text[data-size='medium'] {
+    --ja: 4rem;
+    --en: 2rem;
+    --en-only: 3rem;
+  }
+
+  .full .text[data-size='long'] {
+    --ja: 2.5rem;
+    --en: 1.5rem;
+    --en-only: 2rem;
+  }
+}

@@ -6,6 +6,6 @@ export default mergeConfig(siteConfig, {
   build: {
     outDir: 'node_modules/.tmp/harness',
     emptyOutDir: true,
-    rolldownOptions: { input: ['tests/harness/controls.html', 'tests/harness/scene.html'] },
+    rolldownOptions: { input: ['tests/harness/controls.html', 'tests/harness/scene.html', 'tests/harness/display.html'] },
   },
 })

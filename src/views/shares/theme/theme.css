@@ -52,8 +52,19 @@
   --fuel-premium-ink: #222;
   --fuel-diesel: #23734a;
 
+  /* 全螢幕展示卡，不隨深淺色改變 */
+  --display-bg: #12314f;
+  --display-ink: #fff;
+  --display-accent: #f7c59f;
+  --display-control: #1f4a6e;
+  --display-line: #6f8ca3;
+  --display-paper: #fff;
+  --display-paper-ink: #12314f;
+
   --font-body: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
   --font-title: var(--font-body);
+  /* 日文漢字的字形與中文不同，給當地人看的文字使用日文字型 */
+  --font-ja: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic UI', 'Yu Gothic', Meiryo, sans-serif;
 }
 
 :root[data-theme='dark'] {
