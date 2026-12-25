@@ -220,17 +220,17 @@
 - [x] T015 [US3] 飲食限制章：15 種食材與過敏說法
   - 狀態：Done
   - 需求：FR-012
-  - 範圍：`src/views/chapters/`、`src/data/`、`src/controls/CheckGroup/`、`src/index.css`、`src/App.tsx`、`tests/`
+  - 範圍：`src/views/chapters/`、`src/data/`、`src/controls/CheckGroup/`、`src/services/storage.ts`、`src/index.css`、`src/App.tsx`、`tests/`
   - 依賴：T002、T003、T007、T013
   - 驗收：`npm test -- -t FR-012:diet` 與 `npm run e2e -- -g content:food`：兩種原因與三種語言的文字和舊版相同；未選食材時顯示提示；選擇會保留
   - 驗證：Passed
-  - 證據：commit=84be480f8e3181b1e5c39935aebb92dc7b7809ba；command=npm run build；exit=0；time=2026-12-25T16:03:00+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=建置成功
-  - 證據：commit=84be480f8e3181b1e5c39935aebb92dc7b7809ba；command=npm run lint；exit=0；time=2026-12-25T16:03:00+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=無錯誤
-  - 證據：commit=84be480f8e3181b1e5c39935aebb92dc7b7809ba；command=npm test；exit=0；time=2026-12-25T16:03:00+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=14 項通過
-  - 證據：commit=84be480f8e3181b1e5c39935aebb92dc7b7809ba；command=npm test -- -t FR-012:diet；exit=0；time=2026-12-25T16:03:00+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=2 項通過
-  - 證據：commit=84be480f8e3181b1e5c39935aebb92dc7b7809ba；command=npm run e2e -- -g content:food；exit=0；time=2026-12-25T16:03:00+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=5 項通過
-  - 證據：commit=84be480f8e3181b1e5c39935aebb92dc7b7809ba；command=npm run e2e；exit=0；time=2026-12-25T16:03:00+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=123 項通過
-  - 未解與下一步：「避免原因」與舊版相同，不會儲存，重新開啟後回到「個人偏好」；過敏者須重新選擇。若要保留須新增儲存鍵值，由負責人決定。日文未經母語者確認，沿用舊版文字
+  - 證據：commit=f3379d0d03c270c25c2a042ab3852e0168d5fd76；command=npm run build；exit=0；time=2026-12-25T16:14:54+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=建置成功
+  - 證據：commit=f3379d0d03c270c25c2a042ab3852e0168d5fd76；command=npm run lint；exit=0；time=2026-12-25T16:14:54+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=無錯誤
+  - 證據：commit=f3379d0d03c270c25c2a042ab3852e0168d5fd76；command=npm test；exit=0；time=2026-12-25T16:14:54+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=14 項通過
+  - 證據：commit=f3379d0d03c270c25c2a042ab3852e0168d5fd76；command=npm test -- -t FR-012:diet；exit=0；time=2026-12-25T16:14:54+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=2 項通過
+  - 證據：commit=f3379d0d03c270c25c2a042ab3852e0168d5fd76；command=npm run e2e -- -g content:food；exit=0；time=2026-12-25T16:14:54+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=6 項通過
+  - 證據：commit=f3379d0d03c270c25c2a042ab3852e0168d5fd76；command=npm run e2e；exit=0；time=2026-12-25T16:14:54+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=124 項通過
+  - 未解與下一步：負責人於 2026-12-25 決定記住「避免原因」，新增鍵值 `sanin27-dietReason`；舊版會忽略此鍵值。日文未經母語者確認，沿用舊版文字
 
 - [ ] T016 [US3] 實用日語章：14 句、補充句與搜尋
   - 狀態：Pending
