@@ -76,15 +76,19 @@
   - 證據：commit=89a5695d8d02feff6778767031ba228b0e004115；command=npm run e2e；exit=0；time=2026-12-25T14:44:46+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=26 項通過
   - 未解與下一步：尚未以報讀軟體實測。`ThemeSwitch` 的按鈕於 T007 改用 `IconButton`
 
-- [ ] T006 [共用] 場景插畫元件：海面、日月與章節主題圖
-  - 狀態：Pending
+- [x] T006 [共用] 場景插畫元件：海面、日月與章節主題圖
+  - 狀態：Done
   - 需求：FR-021
-  - 範圍：`src/controls/Scene/`
+  - 範圍：`src/controls/Scene/`、`tests/`、`playwright.config.ts`
   - 依賴：T004
   - 驗收：`npm run e2e -- -g scene`：淺色與深色畫面符合設計稿；插畫不被報讀，寬度 320 至 1440px 不變形
-  - 驗證：NotRun
-  - 證據：無
-  - 未解與下一步：無
+  - 驗證：Passed
+  - 證據：commit=907854bbc8e52e176976daf8cb6d9218a12bb899；command=npm run build；exit=0；time=2026-12-25T14:50:35+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=建置成功
+  - 證據：commit=907854bbc8e52e176976daf8cb6d9218a12bb899；command=npm run lint；exit=0；time=2026-12-25T14:50:35+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=無錯誤
+  - 證據：commit=907854bbc8e52e176976daf8cb6d9218a12bb899；command=npm test；exit=0；time=2026-12-25T14:50:35+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=8 項通過
+  - 證據：commit=907854bbc8e52e176976daf8cb6d9218a12bb899；command=npm run e2e -- -g scene；exit=0；time=2026-12-25T14:50:35+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=5 項通過；另以截圖對照設計稿
+  - 證據：commit=907854bbc8e52e176976daf8cb6d9218a12bb899；command=npm run e2e；exit=0；time=2026-12-25T14:50:35+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=31 項通過
+  - 未解與下一步：43f28cb 的全部瀏覽器測試曾因測試頁同時建置而失敗，已於 907854b 修正。與設計稿的差異：船上燈籠改為橘紅色，1024px 以上才用寬版頁首；負責人於 T028 確認畫面。各章使用的主題圖於搬移時指定
 
 - [ ] T007 [共用] 基底模板 `PageTemplate`、`ChapterTemplate` 與三種章節導覽
   - 狀態：Pending
