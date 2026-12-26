@@ -19,12 +19,13 @@ const CHANGES: Record<string, [before: string, after: string][]> = {
 /** 由程式產生或改變的部分不列入比對，另有專屬測試；其餘文字仍逐字比對 */
 const INTERACTIVE: Record<string, string> = {
   budget: '.calc, [role=group]',
+  prep: 'option, button, [aria-live], [role=status], #prepHint',
   help: 'option, button, [aria-live], [role=status]',
   food: 'option, button, [aria-live], [role=status], [role=group]',
 }
 
 /** 已搬移的章節，逐字與舊版比對 */
-const MIGRATED = ['overview', 'days', 'shrines', 'shopping-area', 'budget', 'insurance', 'road', 'fuel', 'machines', 'apps', 'esim', 'help', 'language', 'chairing', 'gourmet', 'food', 'culture', 'faq', 'emergency', 'sources']
+const MIGRATED = ['overview', 'days', 'shrines', 'shopping-area', 'budget', 'prep', 'insurance', 'road', 'fuel', 'machines', 'apps', 'esim', 'help', 'language', 'chairing', 'gourmet', 'food', 'culture', 'faq', 'emergency', 'sources']
 
 for (const id of MIGRATED)
   test(`content:${id} 文字、表格與連結和舊版相同`, async ({ page }) => {
@@ -33,6 +34,8 @@ for (const id of MIGRATED)
       expect(expected.split(before)).toHaveLength(2)
       expected = expected.replace(before, after)
     }
+    // 單人模式會隱藏一個項目，改用多人才能比對全部內容
+    if (id === 'prep') await page.addInitScript(() => localStorage.setItem('sanin27-tripMode', 'group'))
     await page.goto('./')
     const [before, after] = await page.evaluate(
       ([html, chapter, interactive]) => {
