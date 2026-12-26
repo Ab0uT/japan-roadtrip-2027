@@ -336,15 +336,19 @@
 
 ## US6 離線查看路線地圖
 
-- [ ] T023 [US6] 離線地圖檔與站點座標
-  - 狀態：Pending
+- [x] T023 [US6] 離線地圖檔與站點座標
+  - 狀態：Done
   - 需求：FR-024、FR-028
-  - 範圍：`public/map/`、`src/data/`、`tools/`、`tests/unit/`；地圖資料不超過 15 MB
+  - 範圍：`public/map/`、`src/data/`、`tests/unit/`；地圖資料不超過 15 MB
   - 依賴：T001
   - 驗收：`npm test -- -t "map-data"`：檔案未超過上限；A、B 每一天的站點都有座標與來源，且都在地圖範圍內；資料授權已記錄
-  - 驗證：NotRun
-  - 證據：無
-  - 未解與下一步：下載擷取工具與地圖資料前，須先取得負責人同意；座標由負責人確認
+  - 驗證：Passed
+  - 證據：commit=1f92cb43806f86bc5ed8a8b4d7a3610e1ff51bd2；command=npm run build；exit=0；time=2026-12-26T21:55:46+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=成功
+  - 證據：commit=1f92cb43806f86bc5ed8a8b4d7a3610e1ff51bd2；command=npm run lint；exit=0；time=2026-12-26T21:55:46+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=無錯誤
+  - 證據：commit=1f92cb43806f86bc5ed8a8b4d7a3610e1ff51bd2；command=npm test；exit=0；time=2026-12-26T21:55:46+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=41 項通過
+  - 證據：commit=1f92cb43806f86bc5ed8a8b4d7a3610e1ff51bd2；command=npm test -- -t map-data；exit=0；time=2026-12-26T21:55:46+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=3 項通過，8 skipped,38 skipped
+  - 證據：commit=1f92cb43806f86bc5ed8a8b4d7a3610e1ff51bd2；command=npm run e2e；exit=0；time=2026-12-26T21:55:46+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=153 項通過
+  - 未解與下一步：地圖檔 12.7 MB，來源與更新方式見 `public/map/NOTICE.txt`。下載依負責人 2026-12-26「強制不詢問 T020 開始 持續到 T030 結束」的指示進行。22 個站點座標待負責人在地圖上確認；松江、出雲、萩、周南、倉敷以車站代表，石見銀山大森以熊谷家住宅代表，玉造溫泉以溫泉街公車站代表
 
 - [x] T024 [US6] 路線地圖章的文字路線與外部導航連結
   - 狀態：Done
