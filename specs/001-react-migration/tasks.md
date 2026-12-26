@@ -378,15 +378,19 @@
   - 證據：commit=081e2b4dab8d13782bcd96ce0ab1f85bffff5393；command=npm run e2e；exit=0；time=2026-12-26T22:14:43+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=167 項通過
   - 未解與下一步：四個套件與 Vite 8 相容。`maplibre-gl` 6.23 會自動帶入 `zustand`，本專案未直接使用。日期改為頁首與地圖共用；站點太近而放不下站名時只顯示編號，站名見旁邊清單。手機以兩指移動地圖，避免擋住頁面捲動。日期與路線的舊測試改為指定頁首的控制項，斷言不變。`npm audit` 有 4 項 high，來自 `budoux` 的間接依賴，並非本次套件
 
-- [ ] T026 [US6] 地圖背景下載與獨立快取
-  - 狀態：Pending
+- [x] T026 [US6] 地圖背景下載與獨立快取
+  - 狀態：Done
   - 需求：FR-026
-  - 範圍：`sw.js`、`vite.config.ts`、`src/services/offline.ts`
+  - 範圍：`sw.js`、`vite.config.ts`、`src/services/offline.ts`、`src/views/chapters/`、`src/controls/Icon/`、`tests/e2e/`
   - 依賴：T012、T025
   - 驗收：`npm run e2e -- -g FR-026`：未開過地圖，斷網後仍可顯示；下載失敗不影響其他章節，下次開啟會再試；網站改版時不重新下載未變更的地圖
-  - 驗證：NotRun
-  - 證據：無
-  - 未解與下一步：無
+  - 驗證：Passed
+  - 證據：commit=c1dc0d26fe4be4d4a2696b6a4403e83aa62d7f89；command=npm run build；exit=0；time=2026-12-26T22:20:14+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=成功
+  - 證據：commit=c1dc0d26fe4be4d4a2696b6a4403e83aa62d7f89；command=npm run lint；exit=0；time=2026-12-26T22:20:14+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=無錯誤
+  - 證據：commit=c1dc0d26fe4be4d4a2696b6a4403e83aa62d7f89；command=npm test；exit=0；time=2026-12-26T22:20:14+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=45 項通過
+  - 證據：commit=c1dc0d26fe4be4d4a2696b6a4403e83aa62d7f89；command=npm run e2e -- -g FR-026；exit=0；time=2026-12-26T22:20:14+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=5 項通過
+  - 證據：commit=c1dc0d26fe4be4d4a2696b6a4403e83aa62d7f89；command=npm run e2e；exit=0；time=2026-12-26T22:20:14+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=172 項通過
+  - 未解與下一步：地圖快取名稱固定為 `sanin-map`，以檔案內容區分版本。開啟網站後在背景下載約 14 MB，中斷時保留已完成的檔案，下次再繼續。下載完成後章節內顯示「地圖已可離線使用」。FR-018 的既有測試改為排除地圖快取後比對核心快取，斷言不變。尚未在手機實測背景下載
 
 ## US2 更新後資料還在，以及上線
 
