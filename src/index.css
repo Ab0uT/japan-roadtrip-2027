@@ -47,9 +47,47 @@ html {
   scroll-padding-top: 5.5rem;
 }
 
+/* 手機的快速列固定在底部，鍵盤移到的項目不可被它蓋住 */
+@media (max-width: 1023px) {
+  html {
+    scroll-padding-bottom: 6.5rem;
+  }
+}
+
 /* 以 hidden 隱藏的內容仍留在頁面，供全站搜尋使用；各元件的排列方式不可讓它出現 */
 [hidden] {
   display: none !important;
+}
+
+/* 列印：不印操作用的按鈕與導覽，保留帶有內容的日語句子按鈕。收合內容由 usePrintAll 展開 */
+@media print {
+  * {
+    /* 白字需要底色才看得見 */
+    print-color-adjust: exact;
+  }
+
+  :root {
+    --color-bg: #fff;
+    font-size: 11pt;
+  }
+
+  nav,
+  dialog,
+  button:not([data-search='item']),
+  [data-print='off'] {
+    display: none !important;
+  }
+
+  h2,
+  h3,
+  summary {
+    break-after: avoid;
+  }
+
+  tr,
+  li {
+    break-inside: avoid;
+  }
 }
 
 /* 搜尋結果的短暫標示 */

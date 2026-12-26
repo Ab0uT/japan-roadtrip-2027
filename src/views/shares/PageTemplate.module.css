@@ -149,3 +149,24 @@
     padding-bottom: 2rem;
   }
 }
+
+@media print {
+  .hero {
+    min-height: 0;
+    padding: 0;
+  }
+
+  .layout {
+    display: block;
+    max-width: none;
+    padding: 0;
+  }
+
+  .main {
+    display: block;
+  }
+
+  .main > * {
+    margin-top: 1.5rem;
+  }
+}

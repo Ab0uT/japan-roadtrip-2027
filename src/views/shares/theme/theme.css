@@ -67,48 +67,57 @@
   --font-ja: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic UI', 'Yu Gothic', Meiryo, sans-serif;
 }
 
-:root[data-theme='dark'] {
-  color-scheme: dark;
+/* 列印一律使用淺色，節省墨水 */
+@media not print {
+  :root[data-theme='dark'] {
+    color-scheme: dark;
 
-  --color-bg: #0b1b2c;
-  --color-card: #142d45;
-  --color-ink: #eaf1f6;
-  --color-muted: #a9bece;
-  --color-line: #2b4964;
-  --color-field: #0f2437;
-  --color-field-line: #6f8ca3;
-  --color-link: #f6b48c;
-  --color-ok: #8cc4e6;
+    --color-bg: #0b1b2c;
+    --color-card: #142d45;
+    --color-ink: #eaf1f6;
+    --color-muted: #a9bece;
+    --color-line: #2b4964;
+    --color-field: #0f2437;
+    --color-field-line: #6f8ca3;
+    --color-link: #f6b48c;
+    --color-ok: #8cc4e6;
 
-  --color-primary: #f2a071;
-  --color-primary-ink: #0b1b2c;
-  --color-selected: #f2a071;
-  --color-selected-ink: #0b1b2c;
-  --color-control: #1d4363;
-  --color-control-ink: #eaf1f6;
-  --color-bar: #1b3a57;
-  --color-chip: #1d4363;
-  --color-notice: #3d2c2a;
-  --color-notice-ink: #f9c6a6;
-  --color-sos: #c22a24;
+    --color-primary: #f2a071;
+    --color-primary-ink: #0b1b2c;
+    --color-selected: #f2a071;
+    --color-selected-ink: #0b1b2c;
+    --color-control: #1d4363;
+    --color-control-ink: #eaf1f6;
+    --color-bar: #1b3a57;
+    --color-chip: #1d4363;
+    --color-notice: #3d2c2a;
+    --color-notice-ink: #f9c6a6;
+    --color-sos: #c22a24;
 
-  --scene-sky: #13283f;
-  --scene-sky-low: #2a3d58;
-  --scene-ink: #f6e3d3;
-  --scene-sun: #f6d9b8;
-  --scene-sea: #173e5b;
-  --scene-land: #081626;
-  --scene-glow: #f2a071;
+    --scene-sky: #13283f;
+    --scene-sky-low: #2a3d58;
+    --scene-ink: #f6e3d3;
+    --scene-sun: #f6d9b8;
+    --scene-sea: #173e5b;
+    --scene-land: #081626;
+    --scene-glow: #f2a071;
 
-  --map-sea: #0f2c44;
-  --map-land: #2a4a66;
-  --map-edge: #4a6e8c;
-  --map-halo: #0b1b2c;
-  --map-line: #f2a071;
-  --map-wave: #2b5474;
+    --map-sea: #0f2c44;
+    --map-land: #2a4a66;
+    --map-edge: #4a6e8c;
+    --map-halo: #0b1b2c;
+    --map-line: #f2a071;
+    --map-wave: #2b5474;
+  }
 }
 
 /* 尺寸一律用 rem，大字模式只需放大根字級 */
 :root[data-large] {
   font-size: 125%;
+}
+
+@media print {
+  :root[data-large] {
+    font-size: 14pt;
+  }
 }

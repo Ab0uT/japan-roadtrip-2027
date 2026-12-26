@@ -4,6 +4,7 @@ import { HeroScene } from '../../controls/Scene/Scene.tsx'
 import { CHAPTERS } from '../../data/chapters.ts'
 import { ChapterJump, ChapterList, QuickBar } from './ChapterNav.tsx'
 import { useCurrentChapter, useHashNavigation } from './navigation.ts'
+import { usePrintAll } from './print.ts'
 import { SiteSearch } from './SiteSearch.tsx'
 import { ThemeSwitch } from './theme/ThemeSwitch.tsx'
 import styles from './PageTemplate.module.css'
@@ -24,14 +25,15 @@ interface PageTemplateProps {
 /** 整個網站的外框：工具列、頁首插畫、章節導覽、內容與頁尾。 */
 export function PageTemplate({ hero, lead, intro, children }: PageTemplateProps) {
   useHashNavigation()
+  usePrintAll()
   const current = useCurrentChapter(CHAPTER_IDS)
 
   return (
     <div id="top">
-      <a href="#content" className={styles.skip}>
+      <a href="#content" data-print="off" className={styles.skip}>
         跳到內容
       </a>
-      <div className={styles.toolbar}>
+      <div data-print="off" className={styles.toolbar}>
         <div className={styles.tools}>
           <a href="#top" className={styles.brand}>
             山陰・山陽 2027
@@ -47,7 +49,9 @@ export function PageTemplate({ hero, lead, intro, children }: PageTemplateProps)
       </div>
 
       <header className={styles.hero}>
-        <HeroScene />
+        <div data-print="off">
+          <HeroScene />
+        </div>
         {hero}
       </header>
 
@@ -57,13 +61,15 @@ export function PageTemplate({ hero, lead, intro, children }: PageTemplateProps)
         </nav>
         <main id="content" className={styles.main}>
           {lead}
-          <ChapterJump />
+          <div data-print="off">
+            <ChapterJump />
+          </div>
           {intro}
           {children}
         </main>
       </div>
 
-      <footer className={styles.footer}>
+      <footer data-print="off" className={styles.footer}>
         山陰・山陽 2027｜旅遊規劃工具
         <br />
         <a href="#top">返回頂端 ↑</a> · <a href="#sources">資料來源與限制</a>

@@ -62,7 +62,7 @@ export function RouteMapPanel() {
         </div>
       </div>
       <div className={styles.columns}>
-        <div className={styles.map}>
+        <div data-print="off" className={styles.map}>
           <p className={styles.offline}>
             {offline && (
               <>

@@ -9,7 +9,9 @@ export function ChapterTemplate({ chapter, children }: { chapter: Chapter; child
 
   return (
     <section id={chapter.id} aria-labelledby={titleId} className={styles.chapter}>
-      <ChapterScene motif={chapter.motif} />
+      <div data-print="off">
+        <ChapterScene motif={chapter.motif} />
+      </div>
       <div className={styles.body}>
         {chapter.eyebrow && <div className={styles.eyebrow}>{chapter.eyebrow}</div>}
         <h2 id={titleId} className={styles.title}>

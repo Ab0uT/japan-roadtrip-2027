@@ -25,7 +25,7 @@ export function DayHero({ index, onChange }: DayProps) {
         </p>
         <h1 className={styles.title}>{day.title}</h1>
       </div>
-      <div className={styles.days}>
+      <div data-print="off" className={styles.days}>
         <ChoiceGroup
           label="選擇日期"
           variant="day-scene"
