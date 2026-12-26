@@ -1,0 +1,14 @@
+離線地圖資料 route.pmtiles
+
+來源：Protomaps Basemap 2026-12-24 版（https://build.protomaps.com/20261224.pmtiles）
+資料：© OpenStreetMap contributors，採用 Open Database License（ODbL）1.0
+      https://www.openstreetmap.org/copyright
+      部分低縮放資料來自 Natural Earth（公有領域）
+使用條件：允許離線使用與散布，須標示來源；修改後的資料庫須以相同條款提供
+
+範圍：東經 131.2–134.1、北緯 33.9–35.7，縮放 0–11
+SHA-256：0bf8547ab31ccd5b387e229d953fec46baafc45e9992704d37a354d28c60d8ae
+
+更新方式：從 https://github.com/protomaps/go-pmtiles/releases 下載 pmtiles（本檔使用 v1.31.2），執行
+pmtiles extract https://build.protomaps.com/<日期>.pmtiles route.pmtiles --bbox=131.2,33.9,134.1,35.7 --maxzoom=11
+檔案不可超過 15 MB。更新後一併修改本檔的日期與 SHA-256。
