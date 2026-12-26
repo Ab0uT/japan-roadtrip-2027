@@ -26,6 +26,8 @@ function lazyFiles(bundle: Rolldown.OutputBundle) {
   return new Set([...all].filter((name) => !initial.has(name)))
 }
 
+const MAP_DATA = 'map/route.pmtiles'
+
 /** 建置後掃描輸出目錄，把檔案清單與內容雜湊填入 sw.js，讓離線快取隨每次建置更新。 */
 function serviceWorker(): Plugin {
   return {
@@ -46,9 +48,16 @@ function serviceWorker(): Plugin {
       const hash = createHash('sha256').update(template)
       for (const file of files) hash.update(file).update(readFileSync(join(dir, file)))
 
+      // 程式檔名已含雜湊；資料檔名固定，以內容雜湊區分版本，未變更就不必重新下載
+      const version = createHash('sha256').update(readFileSync(join(dir, MAP_DATA))).digest('hex').slice(0, 12)
+      const mapFiles = [...[...lazy].sort(), `${MAP_DATA}?v=${version}`]
+      hash.update(mapFiles.join())
+
+      const toList = (names: string[]) => JSON.stringify(names.map((name) => `./${name}`), null, 2)
       const output = template
         .replace('__CACHE_VERSION__', hash.digest('hex').slice(0, 12))
-        .replace('__PRECACHE_FILES__', JSON.stringify(files.map((file) => `./${file}`), null, 2))
+        .replace('__PRECACHE_FILES__', toList(files))
+        .replace('__MAP_FILES__', toList(mapFiles))
       writeFileSync(join(dir, 'sw.js'), output)
     },
   }

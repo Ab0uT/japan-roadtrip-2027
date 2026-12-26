@@ -1,10 +1,13 @@
 // Service Worker 範本。建置時由 vite.config.ts 填入版本與檔案清單，輸出為 dist/sw.js。
 
 // 核心快取：頁面、樣式與所有章節，每次建置換新。舊版網站也使用這個前綴，更新後會一併清除。
-// 地圖快取須使用其他前綴，才不會在網站改版時被刪除。
 const CORE_PREFIX = 'sanin-guide-'
 const CORE = `${CORE_PREFIX}__CACHE_VERSION__`
 const FILES = __PRECACHE_FILES__
+
+// 地圖快取：地圖程式與資料。名稱不隨建置改變，網站改版時只下載有變更的檔案
+const MAP = 'sanin-map'
+const MAP_FILES = __MAP_FILES__
 
 // V5.2 的快取名稱。V5.2 會直接使用瀏覽器暫存的頁面，發布新版後約 10 分鐘內仍可能顯示舊版
 const LEGACY = 'sanin-guide-2027-v5.2'
@@ -37,6 +40,79 @@ async function activate() {
   }
 }
 
+let downloading
+
+/** 下載缺少的地圖檔案。中途失敗時保留已完成的部分，下次開啟網站再繼續。 */
+function downloadMap() {
+  downloading ??= (async () => {
+    const cache = await caches.open(MAP)
+    for (const file of MAP_FILES) {
+      if (await cache.match(file)) continue
+      const response = await fetch(file, { cache: 'no-cache' })
+      if (response.status !== 200) throw new Error(`${file}：${response.status}`)
+      await cache.put(file, response)
+    }
+    // 新版齊全後才移除舊版
+    const wanted = new Set(MAP_FILES.map((file) => new URL(file, self.location.href).href))
+    for (const request of await cache.keys()) if (!wanted.has(request.url)) await cache.delete(request)
+  })().finally(() => {
+    downloading = undefined
+  })
+  return downloading
+}
+
+/** 核心完成後由頁面要求下載地圖，完成時通知該頁面。 */
+async function prepareMap(page) {
+  try {
+    await downloadMap()
+    page?.postMessage('map-ready')
+  } catch (error) {
+    console.warn('地圖尚未下載完成，下次開啟網站時再試：', error)
+  }
+}
+
+/** 地圖資料每次只讀取一小段，須從完整檔案切出來回應。 */
+async function slice(response, range) {
+  const [, first, last] = /^bytes=(\d+)-(\d*)$/.exec(range) ?? []
+  if (!first) return response
+  const blob = await response.blob()
+  const start = Number(first)
+  const end = Math.min(last ? Number(last) : Infinity, blob.size - 1)
+  if (start > end) return new Response(null, { status: 416, headers: { 'content-range': `bytes */${blob.size}` } })
+
+  const headers = new Headers({
+    'content-type': 'application/octet-stream',
+    'content-length': String(end - start + 1),
+    'content-range': `bytes ${start}-${end}/${blob.size}`,
+  })
+  const etag = response.headers.get('etag')
+  if (etag) headers.set('etag', etag)
+  return new Response(blob.slice(start, end + 1), { status: 206, headers })
+}
+
+/** 核心以外的檔案：先用已下載的目前版本，再用網路；離線時改用舊版地圖。 */
+async function openFile(request) {
+  const cached = await fromCore(request)
+  if (cached) return cached
+
+  const cache = await caches.open(MAP)
+  const { pathname } = new URL(request.url)
+  const file = MAP_FILES.find((name) => new URL(name, self.location.href).pathname === pathname)
+  if (!file) return fetch(request)
+
+  const range = request.headers.get('range')
+  const respond = (response) => (range ? slice(response, range) : response)
+  const current = await cache.match(file, { ignoreVary: true })
+  if (current) return respond(current)
+  try {
+    return await fetch(request)
+  } catch (error) {
+    const older = await cache.match(request.url, { ignoreSearch: true, ignoreVary: true })
+    if (older) return respond(older)
+    throw error
+  }
+}
+
 async function fromCore(request) {
   const cache = await caches.open(CORE)
   return cache.match(request, { ignoreVary: true })
@@ -57,11 +133,13 @@ async function openPage(request) {
 self.addEventListener('install', (event) => event.waitUntil(install()))
 self.addEventListener('activate', (event) => event.waitUntil(activate()))
 
+self.addEventListener('message', (event) => {
+  if (event.data === 'download-map') event.waitUntil(prepareMap(event.source))
+})
+
 self.addEventListener('fetch', (event) => {
   const { request } = event
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return
 
-  event.respondWith(
-    request.mode === 'navigate' ? openPage(request) : fromCore(request).then((cached) => cached ?? fetch(request)),
-  )
+  event.respondWith(request.mode === 'navigate' ? openPage(request) : openFile(request))
 })

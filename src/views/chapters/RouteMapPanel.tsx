@@ -6,6 +6,7 @@ import { RouteMap } from '../../controls/RouteMap/RouteMap.tsx'
 import { DAYS, type RouteMode } from '../../data/itinerary.ts'
 import { MAP_BOUNDS, STOP_LOCATIONS } from '../../data/stopLocations.ts'
 import { MAP_URL } from '../../services/mapData.ts'
+import { useMapReady } from '../../services/offline.ts'
 import { setRouteMode, useRouteMode } from '../../services/routeMode.ts'
 import { setSelectedDay, useSelectedDay } from '../../services/selectedDay.ts'
 import { navigationUrl } from '../../utils/googleMaps.ts'
@@ -20,6 +21,7 @@ const MAP_STOPS = { short: locate('short'), full: locate('full') }
 export function RouteMapPanel() {
   const mode = useRouteMode()
   const index = useSelectedDay()
+  const offline = useMapReady()
   const panel = useRef<HTMLDivElement>(null)
   const [visited, setVisited] = useState(false)
   const day = DAYS[mode][index]
@@ -61,6 +63,14 @@ export function RouteMapPanel() {
       </div>
       <div className={styles.columns}>
         <div className={styles.map}>
+          <p className={styles.offline}>
+            {offline && (
+              <>
+                <Icon name="check" />
+                地圖已可離線使用
+              </>
+            )}
+          </p>
           <RouteMap active={visited} stops={MAP_STOPS[mode][index]} url={MAP_URL} bounds={MAP_BOUNDS} />
         </div>
         <div className={styles.side}>

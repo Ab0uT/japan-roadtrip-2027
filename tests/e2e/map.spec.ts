@@ -175,26 +175,30 @@ test('FR-027 裝置不支援地圖時說明原因，改用文字路線', async (
   expect(await mapFiles(page)).toEqual([])
 })
 
-for (const [part, pattern] of [
-  ['地圖程式', '**/assets/MapCanvas-*.js'],
-  ['地圖資料', '**/map/route.pmtiles'],
-] as const)
-  test(`FR-027 尚未下載${part}就離線時提示，連線後可重新載入`, async ({ page, context }) => {
-    // 模擬離線功能尚未完成下載
-    await context.route(pattern, (route) => route.abort('internetdisconnected'))
-    await page.goto('./')
-    await page.evaluate(() => Object.defineProperty(navigator, 'onLine', { value: false, configurable: true }))
-    await chapter(page).scrollIntoViewIfNeeded()
-    await expect(chapter(page).getByRole('status')).toContainText('地圖尚未下載，請連線後再開啟')
-    await expectTextRoute(page)
+test.describe('尚未下載地圖', () => {
+  // 不啟用離線功能，等同背景下載還沒完成
+  test.use({ serviceWorkers: 'block' })
 
-    await context.unroute(pattern)
-    await page.evaluate(() => Reflect.deleteProperty(navigator, 'onLine'))
-    await page.getByRole('button', { name: '重新載入地圖' }).click()
-    await chapter(page).scrollIntoViewIfNeeded()
-    await expect(canvas(page)).toBeVisible()
-    await expect(stops(page)).toHaveCount(3)
-  })
+  for (const [part, pattern] of [
+    ['地圖程式', '**/assets/MapCanvas-*.js'],
+    ['地圖資料', '**/map/route.pmtiles'],
+  ] as const)
+    test(`FR-027 尚未下載${part}就離線時提示，連線後可重新載入`, async ({ page, context }) => {
+        await context.route(pattern, (route) => route.abort('internetdisconnected'))
+      await page.goto('./')
+      await page.evaluate(() => Object.defineProperty(navigator, 'onLine', { value: false, configurable: true }))
+      await chapter(page).scrollIntoViewIfNeeded()
+      await expect(chapter(page).getByRole('status')).toContainText('地圖尚未下載，請連線後再開啟')
+      await expectTextRoute(page)
+
+      await context.unroute(pattern)
+      await page.evaluate(() => Reflect.deleteProperty(navigator, 'onLine'))
+      await page.getByRole('button', { name: '重新載入地圖' }).click()
+      await chapter(page).scrollIntoViewIfNeeded()
+      await expect(canvas(page)).toBeVisible()
+      await expect(stops(page)).toHaveCount(3)
+    })
+})
 
 test('FR-028 地圖上顯示資料來源與授權', async ({ page }) => {
   await page.goto('./#route')

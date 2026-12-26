@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { createServer, type ServerResponse } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { extname, join } from 'node:path'
@@ -10,6 +10,8 @@ const LEGACY_CACHE = 'sanin-guide-2027-v5.2'
 const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript',
+  '.mjs': 'text/javascript',
+  '.pmtiles': 'application/octet-stream',
   '.css': 'text/css',
   '.png': 'image/png',
   '.webmanifest': 'application/manifest+json',
@@ -43,6 +45,8 @@ class Host {
   /** 只讓這個檔案下載失敗 */
   broken = ''
   url = ''
+  /** 收到的檔案要求，依序記錄 */
+  requests: string[] = []
   private waiting: ServerResponse[] = []
 
   private server = createServer((request, response) => {
@@ -50,11 +54,18 @@ class Host {
     if (this.state === 'hang') return void this.waiting.push(response)
     const { pathname } = new URL(request.url!, 'http://localhost')
     const file = pathname.slice(BASE.length) || 'index.html'
+    this.requests.push(file)
     if (this.state === 'error' || file === this.broken) return void response.writeHead(503).end('unavailable')
     try {
       if (!pathname.startsWith(BASE)) throw new Error('不在部署的子路徑')
       const body = this.site(file)
-      response.writeHead(200, { 'content-type': TYPES[extname(file)], 'cache-control': 'max-age=600' }).end(body)
+      const headers = { 'content-type': TYPES[extname(file)], 'cache-control': 'max-age=600' }
+      const range = /^bytes=(\d+)-(\d+)$/.exec(request.headers.range ?? '')
+      if (!range) return void response.writeHead(200, headers).end(body)
+      const [start, end] = [Number(range[1]), Math.min(Number(range[2]), body.length - 1)]
+      response
+        .writeHead(206, { ...headers, 'content-range': `bytes ${start}-${end}/${body.length}`, 'content-length': end - start + 1 })
+        .end(body.slice(start, end + 1))
     } catch {
       response.writeHead(404).end('not found')
     }
@@ -82,7 +93,9 @@ const test = base.extend<{ host: Host }>({
   },
 })
 
-const cacheNames = (page: Page) => page.evaluate(() => caches.keys())
+/** 地圖在背景下載，完成時間不固定，另在 FR-026 檢查 */
+const MAP_CACHE = 'sanin-map'
+const cacheNames = async (page: Page) => (await page.evaluate(() => caches.keys())).filter((name) => name !== MAP_CACHE)
 
 /** 等到離線功能啟用並接管頁面，回傳核心快取名稱 */
 async function ready(page: Page, except: string[] = []) {
@@ -226,7 +239,7 @@ test.describe('FR-018', () => {
     host.broken = 'icon-512.png'
     const partial = await reopen(page, host.url)
     // 直接要求更新，等到這次安裝確定失敗
-    const result = await partial.evaluate(async () => {
+    await partial.evaluate(async () => {
       const registration = (await navigator.serviceWorker.getRegistration())!
       await registration.update().catch(() => {})
       const worker = registration.installing
@@ -234,9 +247,8 @@ test.describe('FR-018', () => {
         await new Promise<void>((resolve) =>
           worker.addEventListener('statechange', () => worker.state === 'redundant' && resolve()),
         )
-      return caches.keys()
     })
-    expect(result).toEqual([before])
+    expect(await cacheNames(partial)).toEqual([before])
 
     host.state = 'down'
     const offline = await reopen(partial, host.url)
@@ -248,5 +260,114 @@ test.describe('FR-018', () => {
     const retried = await reopen(offline, host.url)
     await expect(retried).toHaveTitle('下一版')
     await ready(retried, [before])
+  })
+})
+
+test.describe('FR-026', () => {
+  const DATA = 'map/route.pmtiles'
+  const status = (page: Page) => page.locator('#route').getByText('地圖已可離線使用')
+  const stops = (page: Page) => page.locator('#route [data-stop]')
+  const mapCache = (page: Page) =>
+    page.evaluate(async (name) => {
+      const cache = await caches.open(name)
+      return (await cache.keys()).map(({ url }) => url.split('/').at(-1)!)
+    }, MAP_CACHE)
+
+  /** 地圖不只是開啟，還要畫出離線讀取的陸地與海面 */
+  async function expectMap(page: Page) {
+    await expect(stops(page)).not.toHaveCount(0)
+    await expect(page.locator('#route').getByRole('region', { name: /路線地圖/ })).toBeVisible()
+    await expect
+      .poll(async () => {
+        const image = await page.locator('#route canvas').screenshot()
+        return page.evaluate(async (data) => {
+          const bitmap = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob())
+          const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d')!
+          context.drawImage(bitmap, 0, 0)
+          const { data: pixels } = context.getImageData(0, 0, bitmap.width, bitmap.height)
+          const counts = new Map<string, number>()
+          for (let i = 0; i < pixels.length; i += 4) {
+            const color = pixels.slice(i, i + 3).join()
+            counts.set(color, (counts.get(color) ?? 0) + 1)
+          }
+          // 海 #a9cfdf、陸 #fcebdd 都佔一成以上
+          return ['169,207,223', '252,235,221'].every((color) => (counts.get(color) ?? 0) > pixels.length / 40)
+        }, image.toString('base64'))
+      })
+      .toBe(true)
+  }
+
+  test('未開過地圖，斷網後仍可顯示、縮放與切換日期', async ({ page, host }) => {
+    await page.goto(host.url)
+    await ready(page)
+    await expect(status(page)).toBeAttached()
+    expect(host.requests.filter((file) => file === DATA)).toHaveLength(1)
+
+    host.state = 'down'
+    const offline = await reopen(page, `${host.url}#route`)
+    await expectMap(offline)
+    await expect(status(offline)).toBeVisible()
+    const days = offline.getByRole('radiogroup', { name: '地圖日期' }).getByRole('radio')
+    await offline.getByRole('radiogroup', { name: '地圖路線' }).getByRole('radio', { name: 'B 完整環狀' }).check()
+    await days.nth(1).check()
+    await expect(stops(offline)).toHaveCount(4)
+    await offline.getByRole('button', { name: '放大地圖' }).click()
+    await expectMap(offline)
+  })
+
+  for (const [name, find] of [
+    ['地圖資料', () => DATA],
+    ['地圖程式', (files: string[]) => files.find((file) => /MapCanvas.*\.js$/.test(file))!],
+  ] as const)
+    test(`${name}下載失敗不影響其他章節，下次開啟會再試`, async ({ page, host }) => {
+      host.broken = find(readdirSync(join(ROOT, 'dist/assets')).map((file) => `assets/${file}`))
+      await page.goto(host.url)
+      await ready(page)
+      await expect.poll(() => host.requests).toContain(host.broken)
+
+      host.state = 'down'
+      const offline = await reopen(page, `${host.url}#route`)
+      await expect(chapters(offline)).toHaveCount(22)
+      await expect(offline.locator('#route').getByRole('status').filter({ hasText: /地圖/ })).toBeVisible()
+      await expect(offline.getByRole('list', { name: '地圖站點' }).getByRole('listitem')).toHaveCount(3)
+      await expect(status(offline)).toHaveCount(0)
+
+      host.state = 'online'
+      host.broken = ''
+      const retried = await reopen(offline, host.url)
+      await expect(status(retried)).toBeAttached()
+      host.state = 'down'
+      await expectMap(await reopen(retried, `${host.url}#route`))
+    })
+
+  test('網站改版時不重新下載未變更的地圖', async ({ page, host }) => {
+    await page.goto(host.url)
+    const before = await ready(page)
+    await expect(status(page)).toBeAttached()
+    const files = await mapCache(page)
+
+    host.site = next
+    host.requests = []
+    const updated = await reopen(page, host.url)
+    await ready(updated, [before])
+    await expect(status(updated)).toBeAttached()
+    expect(await mapCache(updated)).toEqual(files)
+    expect(host.requests.filter((file) => file === DATA || /MapCanvas|maplibre/.test(file))).toEqual([])
+  })
+
+  test('地圖有新版時只下載變更的檔案，完成後移除舊版', async ({ page, host }) => {
+    await page.goto(host.url)
+    const before = await ready(page)
+    await expect(status(page)).toBeAttached()
+    const files = await mapCache(page)
+
+    host.site = (file) => (file === 'sw.js' ? next(file).toString().replace(/route\.pmtiles\?v=\w+/, 'route.pmtiles?v=new') : next(file))
+    host.requests = []
+    const updated = await reopen(page, host.url)
+    await ready(updated, [before])
+    await expect
+      .poll(async () => (await mapCache(updated)).toSorted())
+      .toEqual(files.map((file) => file.replace(/\?v=\w+/, '?v=new')).toSorted())
+    expect(host.requests.filter((file) => /^map\/|MapCanvas|maplibre/.test(file))).toEqual([DATA])
   })
 })
