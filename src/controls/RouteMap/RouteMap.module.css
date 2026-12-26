@@ -105,6 +105,7 @@
   stroke-width: 5;
   stroke-linejoin: round;
   paint-order: stroke;
+  font-family: var(--font-title);
   font-size: 1rem;
 }
 

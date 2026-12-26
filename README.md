@@ -15,7 +15,7 @@
 | 建置到 `dist/` | `npm run build` |
 | 測試 | `npm run lint`、`npm test`、`npm run e2e` |
 
-目的與範圍見 [docs/PROJECT.md](docs/PROJECT.md)，協作規則見 [AGENTS.md](AGENTS.md)，地圖資料的來源與更新方式見 [public/map/NOTICE.txt](public/map/NOTICE.txt)。
+目的與範圍見 [docs/PROJECT.md](docs/PROJECT.md)，協作規則見 [AGENTS.md](AGENTS.md)，地圖資料的來源與更新方式見 [public/map/NOTICE.txt](public/map/NOTICE.txt)。修改標題後若出現字型測試失敗，依 [tools/title-font.ts](tools/title-font.ts) 開頭的說明重新產生標題字型。
 
 ## 第一次發布新版
 

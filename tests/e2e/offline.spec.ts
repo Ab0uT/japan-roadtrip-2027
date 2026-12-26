@@ -12,6 +12,8 @@ const TYPES: Record<string, string> = {
   '.js': 'text/javascript',
   '.mjs': 'text/javascript',
   '.pmtiles': 'application/octet-stream',
+  '.woff2': 'font/woff2',
+  '.txt': 'text/plain; charset=utf-8',
   '.css': 'text/css',
   '.png': 'image/png',
   '.webmanifest': 'application/manifest+json',
@@ -188,6 +190,23 @@ test.describe('FR-017', () => {
     expect(cached).toEqual(expect.arrayContaining([...used, ...manifest.icons, manifest.start]))
     expect(manifest).toMatchObject({ display: 'standalone', scope: host.url })
   })
+})
+
+test('title-font 離線時標題仍使用標題字型', async ({ page, host }) => {
+  await page.goto(host.url)
+  await ready(page)
+  host.state = 'down'
+  const offline = await reopen(page, host.url)
+  await expect(offline.getByRole('heading', { level: 1 })).toBeVisible()
+  await expect
+    // 只載入畫面用到的分檔，不可有任何一個失敗
+    .poll(() =>
+      offline.evaluate(() => {
+        const states = [...document.fonts].filter(({ family }) => family.includes('LXGW')).map(({ status }) => status)
+        return { loaded: states.includes('loaded'), pending: states.some((state) => state === 'error' || state === 'loading') }
+      }),
+    )
+    .toEqual({ loaded: true, pending: false })
 })
 
 test.describe('FR-018', () => {

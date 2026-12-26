@@ -1,3 +1,5 @@
+@import './fonts/title.css';
+
 /*
  * 「C 日本海夕照」設計稿的配色。元件只使用這些變數，不直接寫色碼。
  * 名稱結尾的 -ink 是放在同名底色上的文字顏色。
@@ -62,7 +64,7 @@
   --display-paper-ink: #12314f;
 
   --font-body: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
-  --font-title: var(--font-body);
+  --font-title: 'LXGW WenKai TC', var(--font-body);
   /* 日文漢字的字形與中文不同，給當地人看的文字使用日文字型 */
   --font-ja: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic UI', 'Yu Gothic', Meiryo, sans-serif;
 }
