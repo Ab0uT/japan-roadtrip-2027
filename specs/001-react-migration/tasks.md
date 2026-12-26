@@ -290,15 +290,19 @@
   - 證據：commit=e62feabbeb69a33d7fdd183290fe79638f63d4f9；command=npm run e2e；exit=0；time=2026-12-25T16:41:30+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=136 項通過
   - 未解與下一步：只有項目資料與規則，畫面、儲存、匯出與重設於 T020 接上。項目內容沿用舊版，未重新查證
 
-- [ ] T020 [US4] 行前準備章：清單、匯出與重設
-  - 狀態：Pending
+- [x] T020 [US4] 行前準備章：清單、匯出與重設
+  - 狀態：Done
   - 需求：FR-009、FR-010、FR-011、FR-023
-  - 範圍：`src/views/chapters/`、`src/services/`
+  - 範圍：`src/views/chapters/`、`src/services/`、`src/App.tsx`、`src/data/chapters.ts`、`tests/e2e/`
   - 依賴：T003、T007、T019
   - 驗收：`npm run e2e -- -g "FR-011|content:prep"`：狀態會保留；匯出內容正確；取消重設時資料不變；無法儲存時有提示；報讀文字為「外交部」
-  - 驗證：NotRun
-  - 證據：無
-  - 未解與下一步：無
+  - 驗證：Passed
+  - 證據：commit=96723b8ae0746d4e054d12ffa3d6d4a6971d1d95；command=npm run build；exit=0；time=2026-12-26T21:38:00+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=成功
+  - 證據：commit=96723b8ae0746d4e054d12ffa3d6d4a6971d1d95；command=npm run lint；exit=0；time=2026-12-26T21:38:00+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=無錯誤
+  - 證據：commit=96723b8ae0746d4e054d12ffa3d6d4a6971d1d95；command=npm test；exit=0；time=2026-12-26T21:38:00+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=32 項通過
+  - 證據：commit=96723b8ae0746d4e054d12ffa3d6d4a6971d1d95；command=npm run e2e -- -g "FR-011|content:prep"；exit=0；time=2026-12-26T21:38:00+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=7 項通過
+  - 證據：commit=96723b8ae0746d4e054d12ffa3d6d4a6971d1d95；command=npm run e2e；exit=0；time=2026-12-26T21:38:00+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=143 項通過
+  - 未解與下一步：重設確認沿用瀏覽器內建視窗；匯出已在桌面 Chrome 測過，手機瀏覽器待 T030
 
 ## US5 快速找到資訊
 
