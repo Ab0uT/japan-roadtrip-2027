@@ -1,35 +1,44 @@
-# React + TypeScript + Vite
+# 2027 山陰・山陽自駕旅遊指南
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+五天四夜自駕行程的手機網頁：每日行程、離線地圖、準備清單、預算、求助卡與日語。第一次連線開啟後，沒有網路也能使用。
 
-Currently, two official plugins are available:
+網站：<https://ab0ut.github.io/japan-roadtrip-2027/>
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 開發
 
-## React Compiler
+需要 Node.js 22；瀏覽器測試使用電腦已安裝的 Chrome。
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+| 用途 | 命令 |
+|---|---|
+| 安裝 | `npm ci` |
+| 開發 | `npm run dev` |
+| 建置到 `dist/` | `npm run build` |
+| 測試 | `npm run lint`、`npm test`、`npm run e2e` |
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+目的與範圍見 [docs/PROJECT.md](docs/PROJECT.md)，協作規則見 [AGENTS.md](AGENTS.md)，地圖資料的來源與更新方式見 [public/map/NOTICE.txt](public/map/NOTICE.txt)。
 
-## Expanding the Oxlint configuration
+## 第一次發布新版
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+線上的 V5.2 直接使用 `main` 分支的檔案。**步驟 1、2 必須在合併到 `main` 之前完成**，否則 `main` 換成原始碼後，網站會變成空白。
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+1. 保留舊版，供復原使用：
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+   ```sh
+   git tag v5.2 f4fcf1a
+   git branch legacy-v5.2 v5.2
+   git push origin v5.2 legacy-v5.2
+   ```
+
+2. 在 GitHub 的 Settings → Pages，把 Source 由「Deploy from a branch」改為「GitHub Actions」。線上仍是舊版，直到執行發布。
+3. 把新版合併到 `main`。合併與推送都不會發布。
+4. 在 Actions →「發布網站」→ Run workflow，分支選 `main`。檢查全部通過後才會發布。
+5. 用手機開啟網站，確認內容已更新，並在飛航模式下重新開啟一次。
+
+之後的更新只需要步驟 3 至 5。
+
+## 復原
+
+- **回到 V5.2：** 在 Settings → Pages，把 Source 改回「Deploy from a branch」，選擇 `legacy-v5.2` 與 `/ (root)`。
+- **回到新版的前一次發布：** 在 Actions →「發布網站」開啟該次成功的執行紀錄，選擇 Re-run all jobs。
+
+使用者填寫的資料存在自己的瀏覽器，發布與復原都不會刪除。手機下次連線開啟時會換成目前發布的版本；訊號很弱時可能先顯示前一版。
