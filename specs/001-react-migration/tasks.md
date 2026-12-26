@@ -320,15 +320,19 @@
   - 證據：commit=7db341978e4470cdbd3a9ffb9b3f14b3b3a7bd5d；command=npm run e2e；exit=0；time=2026-12-26T21:40:07+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=143 項通過
   - 未解與下一步：只有計算，介面與五個搜尋詞的筆數核對於 T022 進行
 
-- [ ] T022 [US5] 全站搜尋介面與前往結果
-  - 狀態：Pending
+- [x] T022 [US5] 全站搜尋介面與前往結果
+  - 狀態：Done
   - 需求：FR-004、FR-005
-  - 範圍：`src/views/shares/`、`src/controls/`
+  - 範圍：`src/views/`、`src/controls/`、`src/services/hiddenContent.ts`、`src/index.css`、`tests/e2e/`
   - 依賴：T008、T009、T010、T011、T014、T015、T016、T018、T020、T021、T024
   - 驗收：`npm run e2e -- -g "FR-004|FR-005"`：5 個搜尋詞的筆數與舊版相同，差異逐筆說明；收合或被篩選的結果會展開、捲動並標示
-  - 驗證：NotRun
-  - 證據：無
-  - 未解與下一步：無
+  - 驗證：Passed
+  - 證據：commit=09e3923357fb9c97d891efe6a51b1c2243a03eb0；command=npm run build；exit=0；time=2026-12-26T21:51:33+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=成功
+  - 證據：commit=09e3923357fb9c97d891efe6a51b1c2243a03eb0；command=npm run lint；exit=0；time=2026-12-26T21:51:33+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=無錯誤
+  - 證據：commit=09e3923357fb9c97d891efe6a51b1c2243a03eb0；command=npm test；exit=0；time=2026-12-26T21:51:33+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=38 項通過
+  - 證據：commit=09e3923357fb9c97d891efe6a51b1c2243a03eb0；command=npm run e2e -- -g "FR-004|FR-005"；exit=0；time=2026-12-26T21:51:33+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=9 項通過
+  - 證據：commit=09e3923357fb9c97d891efe6a51b1c2243a03eb0；command=npm run e2e；exit=0；time=2026-12-26T21:51:33+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=153 項通過
+  - 未解與下一步：16 個搜尋詞的筆數與順序都和舊版相同，沒有增減。為此，舊版未列入搜尋的 App 下載連結、eSIM 安裝步驟與進度提示，新版同樣不列入。單人模式隱藏的項目，由搜尋前往時會改為多人檢視（舊版無法顯示）
 
 ## US6 離線查看路線地圖
 
