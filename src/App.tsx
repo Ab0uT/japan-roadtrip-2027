@@ -1,5 +1,5 @@
 import { useState, type ComponentType } from 'react'
-import { CHAPTERS, type Chapter, type ChapterId } from './data/chapters.ts'
+import { CHAPTERS, type ChapterId } from './data/chapters.ts'
 import { Apps } from './views/chapters/Apps.tsx'
 import { Budget } from './views/chapters/Budget.tsx'
 import { Chairing } from './views/chapters/Chairing.tsx'
@@ -18,6 +18,7 @@ import { Machines } from './views/chapters/Machines.tsx'
 import { Overview } from './views/chapters/Overview.tsx'
 import { Prep } from './views/chapters/Prep.tsx'
 import { Road } from './views/chapters/Road.tsx'
+import { Route } from './views/chapters/Route.tsx'
 import { Shopping } from './views/chapters/Shopping.tsx'
 import { Shrines } from './views/chapters/Shrines.tsx'
 import { Sources } from './views/chapters/Sources.tsx'
@@ -26,9 +27,10 @@ import { PageTemplate } from './views/shares/PageTemplate.tsx'
 import { DayHero, DayPanel } from './views/today/DayPanel.tsx'
 import { SiteIntro } from './views/today/SiteIntro.tsx'
 
-const CONTENT: Partial<Record<ChapterId, ComponentType>> = {
+const CONTENT: Record<ChapterId, ComponentType> = {
   overview: Overview,
   days: Days,
+  route: Route,
   shrines: Shrines,
   'shopping-area': Shopping,
   budget: Budget,
@@ -50,18 +52,6 @@ const CONTENT: Partial<Record<ChapterId, ComponentType>> = {
   sources: Sources,
 }
 
-/** 尚未搬移的章節，段落網址先指向所屬章節。 */
-function Pending({ anchors = [] }: Pick<Chapter, 'anchors'>) {
-  return (
-    <>
-      {anchors.map((anchor) => (
-        <span key={anchor} id={anchor} />
-      ))}
-      <p>內容搬移中。</p>
-    </>
-  )
-}
-
 function App() {
   const [day, setDay] = useState(0)
 
@@ -71,7 +61,7 @@ function App() {
         const Content = CONTENT[chapter.id]
         return (
           <ChapterTemplate key={chapter.id} chapter={chapter}>
-            {Content ? <Content /> : <Pending anchors={(chapter as Chapter).anchors} />}
+            <Content />
           </ChapterTemplate>
         )
       })}

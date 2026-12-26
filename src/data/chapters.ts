@@ -9,8 +9,6 @@ export interface Chapter {
   /** 選單使用的短名稱 */
   label: string
   motif: Motif
-  /** 章節內可直接前往的段落網址 */
-  anchors?: readonly string[]
 }
 
 export const CHAPTERS = [
@@ -19,17 +17,11 @@ export const CHAPTERS = [
   { id: 'route', label: '路線地圖', title: '環狀路線地圖', motif: 'lighthouse' },
   { id: 'shrines', label: '神社海岸', title: '神社・海岸自由探索', motif: 'torii' },
   { id: 'shopping-area', label: '採購伴手禮', title: '採購・伴手禮', motif: 'bag' },
-  { id: 'budget', label: '費用與住宿', title: '費用與住宿', eyebrow: 'PLAN YOUR SPENDING', motif: 'boat', anchors: ['stay-candidates'] },
+  { id: 'budget', label: '費用與住宿', title: '費用與住宿', eyebrow: 'PLAN YOUR SPENDING', motif: 'boat' },
   { id: 'prep', label: '行前準備', title: '行前準備｜依需求篩選', eyebrow: 'PERSONAL CHECKLIST', motif: 'bag' },
   { id: 'insurance', label: '租車與保險', title: '租車與保險', motif: 'car' },
-  { id: 'road', label: '交通與 ETC', title: '交通、ETC 與每日道路注意', motif: 'car', anchors: ['road-daily', 'road-gear'] },
-  {
-    id: 'fuel',
-    label: '加油與休息站',
-    title: '加油站・休息站・租車加油規定',
-    motif: 'car',
-    anchors: ['fuel-rules', 'fuel-airport', 'fuel-plan', 'fuel-rest', 'fuel-michi', 'fuel-self'],
-  },
+  { id: 'road', label: '交通與 ETC', title: '交通、ETC 與每日道路注意', motif: 'car' },
+  { id: 'fuel', label: '加油與休息站', title: '加油站・休息站・租車加油規定', motif: 'car' },
   { id: 'machines', label: '自助設備', title: '其他自助設備', motif: 'bag' },
   { id: 'apps', label: 'App 準備', title: 'App 與手機準備', motif: 'lighthouse' },
   { id: 'esim', label: 'eSIM 通訊', title: 'eSIM 與通訊備援', motif: 'lighthouse' },
