@@ -409,14 +409,18 @@
   - 未解與下一步：沒有找到需要修正的程式差異。新版外部連結共 171 處：舊版 167 處全部保留，另增頁首當日導航、地圖當日導航與地圖資料的兩個來源。舊版填入的 13 個預算欄位、37 個準備項目、4 個本機聯絡欄位、飲食勾選與 4 個設定，更新後儲存內容與畫面都相同；飲食 15 項中勾選 8 項測試。三個準備項目的報讀文字，舊版與畫面標題不一致，新版統一使用畫面標題
 
 - [ ] T028 [US2] 列印版面、鍵盤操作與設計稿對照畫面
-  - 狀態：Pending
+  - 狀態：InProgress
   - 需求：FR-016、FR-021
   - 範圍：`src/`、`tests/e2e/`
   - 依賴：T022、T026、T031
   - 驗收：`npm run e2e -- -g "FR-016|FR-021"`：列印不缺內容；全站可只用鍵盤操作；產生手機、桌面、淺色、深色、大字、求助卡與地圖畫面供負責人對照
-  - 驗證：NotRun
-  - 證據：無
-  - 未解與下一步：無
+  - 驗證：Passed
+  - 證據：commit=e5df8b4f0c2d6dd2311c540c9950066a70b4344b；command=npm run build；exit=0；time=2026-12-26T22:32:50+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=成功
+  - 證據：commit=e5df8b4f0c2d6dd2311c540c9950066a70b4344b；command=npm run lint；exit=0；time=2026-12-26T22:32:50+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=無錯誤
+  - 證據：commit=e5df8b4f0c2d6dd2311c540c9950066a70b4344b；command=npm test；exit=0；time=2026-12-26T22:32:50+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=45 項通過
+  - 證據：commit=e5df8b4f0c2d6dd2311c540c9950066a70b4344b；command=npm run e2e -- -g "FR-016|FR-021"；exit=0；time=2026-12-26T22:32:50+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=15 項通過
+  - 證據：commit=e5df8b4f0c2d6dd2311c540c9950066a70b4344b；command=npm run e2e；exit=0；time=2026-12-26T22:32:50+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=191 項通過
+  - 未解與下一步：FR-016 已完成：列印時展開全部收合內容、一律淺色、不印操作按鈕，保留日語句子；鍵盤測試逐一走過全站每個可操作元件，並修正手機快速列蓋住焦點的問題。使用者自行隱藏的內容（準備清單篩選、未選的求助情境）不列印，與舊版相同。FR-021 的 11 張對照畫面由測試產生於 `node_modules/.tmp/screens/`。未完成：標題字型（T031）尚未加入，加入後須重新產生畫面，再由負責人確認
 
 - [ ] T029 [US2] 手動觸發的發布流程
   - 狀態：Pending
