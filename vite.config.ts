@@ -3,22 +3,43 @@ import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import babel from '@rolldown/plugin-babel'
-import type { Plugin } from 'vite'
+import type { Plugin, Rolldown } from 'vite'
 import { defineConfig } from 'vitest/config'
+
+/** 延後載入的檔案（目前只有地圖程式），包含樣式與 worker，不含頁面一開始就使用的檔案。 */
+function lazyFiles(bundle: Rolldown.OutputBundle) {
+  const collect = (start: string[], follow: (chunk: Rolldown.OutputChunk) => string[]) => {
+    const found = new Set<string>()
+    const queue = [...start]
+    for (let name = queue.pop(); name; name = queue.pop()) {
+      if (found.has(name)) continue
+      found.add(name)
+      const item = bundle[name]
+      if (item?.type === 'chunk')
+        queue.push(...follow(item), ...(item.viteMetadata?.importedCss ?? []), ...(item.viteMetadata?.importedAssets ?? []))
+    }
+    return found
+  }
+  const entries = Object.values(bundle).flatMap((item) => (item.type === 'chunk' && item.isEntry ? [item.fileName] : []))
+  const initial = collect(entries, (chunk) => chunk.imports)
+  const all = collect(entries, (chunk) => [...chunk.imports, ...chunk.dynamicImports])
+  return new Set([...all].filter((name) => !initial.has(name)))
+}
 
 /** 建置後掃描輸出目錄，把檔案清單與內容雜湊填入 sw.js，讓離線快取隨每次建置更新。 */
 function serviceWorker(): Plugin {
   return {
     name: 'service-worker',
     apply: 'build',
-    writeBundle({ dir }) {
+    writeBundle({ dir }, bundle) {
       if (!dir) throw new Error('service-worker：找不到建置輸出目錄')
 
+      const lazy = lazyFiles(bundle)
       const files = readdirSync(dir, { recursive: true, encoding: 'utf8' })
         .filter((file) => statSync(join(dir, file)).isFile())
         .map((file) => file.replaceAll('\\', '/'))
-        // 地圖資料另外快取，不列入核心
-        .filter((file) => file !== 'sw.js' && !file.endsWith('.map') && !file.startsWith('map/'))
+        // 地圖程式與資料另外快取，不列入核心
+        .filter((file) => file !== 'sw.js' && !file.endsWith('.map') && !file.startsWith('map/') && !lazy.has(file))
         .sort()
 
       const template = readFileSync(join(import.meta.dirname, 'sw.js'), 'utf8')

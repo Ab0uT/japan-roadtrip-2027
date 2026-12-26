@@ -111,6 +111,8 @@ async function reopen(page: Page, url: string) {
   return fresh
 }
 
+const routeB = (page: Page) =>
+  page.getByRole('radiogroup', { name: '切換路線' }).getByRole('radio', { name: 'B 完整環狀' })
 const chapters = (page: Page) => page.locator('main > section[id]')
 
 test.describe('FR-017', () => {
@@ -125,7 +127,7 @@ test.describe('FR-017', () => {
       offline.on('requestfailed', (request) => errors.push(request.url()))
       await expect(chapters(offline)).toHaveCount(22)
       await expect(offline.getByRole('heading', { name: '自助加油操作' })).toBeAttached()
-      await offline.getByRole('radio', { name: 'B 完整環狀' }).check()
+      await routeB(offline).check()
       await expect(offline.getByRole('heading', { level: 1 })).toHaveText('玉造溫泉・神社')
       expect(errors).toEqual([])
       await offline.close()
@@ -191,7 +193,7 @@ test.describe('FR-018', () => {
     await expect(updated.getByRole('radiogroup', { name: '選擇日期' })).toBeVisible({ timeout: 20_000 })
     // 原本開著的舊版分頁也換成新版
     await expect(page.getByRole('radiogroup', { name: '選擇日期' })).toBeVisible()
-    await expect(updated.getByRole('radio', { name: 'B 完整環狀' })).toBeChecked()
+    await expect(routeB(updated)).toBeChecked()
     const core = await ready(updated, [LEGACY_CACHE])
     expect((await cacheNames(updated)).sort()).toEqual([core, 'sanin-map-test'].sort())
 
