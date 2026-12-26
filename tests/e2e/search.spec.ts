@@ -15,10 +15,18 @@ async function search(page: Page, query: string) {
   await box(page).fill(query)
 }
 
+/** 規格指定的新增內容：App 章的日語語音步驟，只多出這一筆 */
+const ADDED: Record<string, { index: number; title: string; text: string }> = {
+  安卓: { index: 4, title: 'App 與手機準備', text: 'Android：「設定」→「無障礙設定」→「文字轉語音輸出」→「安裝語音資料」，選擇日文。' },
+}
+
 test('FR-004 各搜尋詞的筆數與結果和舊版相同', async ({ page }) => {
   await page.goto('./')
   const squash = (text: string) => text.replace(/\s+/g, '')
-  for (const { query, count, results: expected } of legacy) {
+  for (const { query, count: oldCount, results: oldResults } of legacy) {
+    const added = ADDED[query]
+    const count = oldCount + (added ? 1 : 0)
+    const expected = added ? oldResults.toSpliced(added.index, 0, added) : oldResults
     await search(page, query)
     if (!query.trim()) {
       await expect(results(page)).toHaveCount(0)
@@ -44,6 +52,20 @@ test('FR-004 各搜尋詞的筆數與結果和舊版相同', async ({ page }) =>
 })
 
 const found = (page: Page) => page.locator('[data-found]')
+
+test('FR-004 找得到日語語音的準備步驟', async ({ page }) => {
+  await page.goto('./')
+  for (const [query, text] of [
+    ['iPhone 朗讀', '「語音內容」'],
+    ['Android 語音資料', '「文字轉語音輸出」'],
+  ]) {
+    await search(page, query)
+    await expect(results(page)).toHaveCount(1)
+    await results(page).click()
+    await expect(found(page)).toContainText(text)
+    await expect(found(page)).toBeInViewport()
+  }
+})
 
 test('FR-005 五個搜尋詞的每一筆結果都能到達並標示', async ({ page }) => {
   test.setTimeout(120_000)
