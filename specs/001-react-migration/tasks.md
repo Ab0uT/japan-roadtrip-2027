@@ -364,15 +364,19 @@
   - 證據：commit=01038839bed4f4e66d590555a3bffe56d79a7e15；command=npm run e2e；exit=0；time=2026-12-26T21:42:56+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=144 項通過
   - 未解與下一步：只有文字路線與外部導航，站內地圖於 T025 加入。比對導航網址時不計參數順序
 
-- [ ] T025 [US6] 站內地圖與 lazy load
-  - 狀態：Pending
+- [x] T025 [US6] 站內地圖與 lazy load
+  - 狀態：Done
   - 需求：FR-024、FR-025、FR-027、FR-028
-  - 範圍：`src/controls/RouteMap/`、`src/services/`、`src/views/chapters/`、`package.json`
+  - 範圍：`src/controls/`、`src/services/`、`src/utils/`、`src/views/chapters/`、`src/App.tsx`、`package.json`、`vite.config.ts`、`tests/`
   - 依賴：T023、T024
   - 驗收：`npm run e2e -- -g "FR-024|FR-025|FR-027|FR-028"`：站點與順序和文字路線一致；前往章節前不執行地圖程式；裝置不支援時改用文字路線；顯示來源；可只用鍵盤縮放
-  - 驗證：NotRun
-  - 證據：無
-  - 未解與下一步：先做最小驗證，確認套件與 Vite 8 相容；不可行就停止回報
+  - 驗證：Passed
+  - 證據：commit=081e2b4dab8d13782bcd96ce0ab1f85bffff5393；command=npm run build；exit=0；time=2026-12-26T22:14:43+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=成功
+  - 證據：commit=081e2b4dab8d13782bcd96ce0ab1f85bffff5393；command=npm run lint；exit=0；time=2026-12-26T22:14:43+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=無錯誤
+  - 證據：commit=081e2b4dab8d13782bcd96ce0ab1f85bffff5393；command=npm test；exit=0；time=2026-12-26T22:14:43+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=45 項通過
+  - 證據：commit=081e2b4dab8d13782bcd96ce0ab1f85bffff5393；command=npm run e2e -- -g "FR-024|FR-025|FR-027|FR-028"；exit=0；time=2026-12-26T22:14:43+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=14 項通過
+  - 證據：commit=081e2b4dab8d13782bcd96ce0ab1f85bffff5393；command=npm run e2e；exit=0；time=2026-12-26T22:14:43+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=167 項通過
+  - 未解與下一步：四個套件與 Vite 8 相容。`maplibre-gl` 6.23 會自動帶入 `zustand`，本專案未直接使用。日期改為頁首與地圖共用；站點太近而放不下站名時只顯示編號，站名見旁邊清單。手機以兩指移動地圖，避免擋住頁面捲動。日期與路線的舊測試改為指定頁首的控制項，斷言不變。`npm audit` 有 4 項 high，來自 `budoux` 的間接依賴，並非本次套件
 
 - [ ] T026 [US6] 地圖背景下載與獨立快取
   - 狀態：Pending
