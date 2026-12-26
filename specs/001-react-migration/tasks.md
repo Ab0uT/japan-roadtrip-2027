@@ -104,15 +104,19 @@
   - 證據：commit=91ad194114dd42233155df0f7af4ec50098ae512；command=npm run e2e；exit=0；time=2026-12-25T14:56:31+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=60 項通過
   - 未解與下一步：快速列依設計稿為章節、加油、清單、預算、日語，桌面改用側欄；下拉選單在設計稿沒有位置，放在內容最上方。段落網址暫放在各章空白處，搬移內容時移到實際段落。頁首其餘文字與日期列由 T008 處理。`public/favicon.svg` 已不使用，未刪除
 
-- [ ] T031 [共用] 標題字型：只打包標題用到的字
-  - 狀態：Pending
+- [x] T031 [共用] 標題字型：只打包標題用到的字
+  - 狀態：Done
   - 需求：FR-021
-  - 範圍：`src/views/shares/theme/`、`package.json`、建置步驟
+  - 範圍：`src/views/shares/theme/`、`src/controls/RouteMap/`、`src/views/chapters/`、`package.json`、`tools/`、`tests/e2e/`、`public/`、`README.md`
   - 依賴：T004、T022、T024
   - 驗收：`npm run e2e -- -g title-font`：所有標題都有對應字形；字型檔只包含標題用到的字，並記錄檔案大小；離線時正常顯示
-  - 驗證：NotRun
-  - 證據：無
-  - 未解與下一步：開始前先詢問負責人；安裝方案核准的 `@fontsource/lxgw-wenkai-tc`
+  - 驗證：Passed
+  - 證據：commit=6dabfe5603a54b3dde4e7f5c9cb13e6a1aefb24d；command=npm run build；exit=0；time=2026-12-26T22:47:34+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=成功
+  - 證據：commit=6dabfe5603a54b3dde4e7f5c9cb13e6a1aefb24d；command=npm run lint；exit=0；time=2026-12-26T22:47:34+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=無錯誤
+  - 證據：commit=6dabfe5603a54b3dde4e7f5c9cb13e6a1aefb24d；command=npm test；exit=0；time=2026-12-26T22:47:34+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=49 項通過
+  - 證據：commit=6dabfe5603a54b3dde4e7f5c9cb13e6a1aefb24d；command=npm run e2e -- -g title-font；exit=0；time=2026-12-26T22:47:34+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=4 項通過
+  - 證據：commit=6dabfe5603a54b3dde4e7f5c9cb13e6a1aefb24d；command=npm run e2e；exit=0；time=2026-12-26T22:47:34+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=195 項通過
+  - 未解與下一步：負責人於 2026-12-26 同意開始。標題字型共 438 個字、133 KB，其中 125 KB 為一個檔案，其餘小檔建置時併入樣式檔。精簡工具 `subset-font` 2.10.0 只在產生時於專案外執行，不列入依賴。安裝方案核准的 5.3 版，未使用較新的 6.0。修改標題用字後須重新產生，否則測試會失敗。地圖站名與站點清單依設計稿一併改用標題字型
 
 ## US1 途中離線查資料
 
