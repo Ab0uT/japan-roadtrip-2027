@@ -394,15 +394,19 @@
 
 ## US2 更新後資料還在，以及上線
 
-- [ ] T027 [US2] 新舊版全面比對
-  - 狀態：Pending
+- [x] T027 [US2] 新舊版全面比對
+  - 狀態：Done
   - 需求：FR-001、FR-019、FR-020、FR-023
   - 範圍：`tests/e2e/`；只修正比對找出的差異
   - 依賴：T012、T022、T026
   - 驗收：`npm run e2e -- -g "FR-001|FR-019|FR-020|FR-023"`：22 個章節、167 處外部連結、9 處電話無遺漏；每一類舊資料都保留；填寫資料時沒有對外請求
-  - 驗證：NotRun
-  - 證據：無
-  - 未解與下一步：無
+  - 驗證：Passed
+  - 證據：commit=06e78d9385d3e032f61b89df04ce7e5848c315c1；command=npm run build；exit=0；time=2026-12-26T22:26:26+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=成功
+  - 證據：commit=06e78d9385d3e032f61b89df04ce7e5848c315c1；command=npm run lint；exit=0；time=2026-12-26T22:26:26+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=無錯誤
+  - 證據：commit=06e78d9385d3e032f61b89df04ce7e5848c315c1；command=npm test；exit=0；time=2026-12-26T22:26:26+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=45 項通過
+  - 證據：commit=06e78d9385d3e032f61b89df04ce7e5848c315c1；command=npm run e2e -- -g "FR-001|FR-019|FR-020|FR-023"；exit=0；time=2026-12-26T22:26:26+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=6 項通過
+  - 證據：commit=06e78d9385d3e032f61b89df04ce7e5848c315c1；command=npm run e2e；exit=0；time=2026-12-26T22:26:26+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=176 項通過
+  - 未解與下一步：沒有找到需要修正的程式差異。新版外部連結共 171 處：舊版 167 處全部保留，另增頁首當日導航、地圖當日導航與地圖資料的兩個來源。舊版填入的 13 個預算欄位、37 個準備項目、4 個本機聯絡欄位、飲食勾選與 4 個設定，更新後儲存內容與畫面都相同；飲食 15 項中勾選 8 項測試。三個準備項目的報讀文字，舊版與畫面標題不一致，新版統一使用畫面標題
 
 - [ ] T028 [US2] 列印版面、鍵盤操作與設計稿對照畫面
   - 狀態：Pending
