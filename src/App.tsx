@@ -1,5 +1,6 @@
-import { useState, type ComponentType } from 'react'
+import type { ComponentType } from 'react'
 import { CHAPTERS, type ChapterId } from './data/chapters.ts'
+import { setSelectedDay, useSelectedDay } from './services/selectedDay.ts'
 import { Apps } from './views/chapters/Apps.tsx'
 import { Budget } from './views/chapters/Budget.tsx'
 import { Chairing } from './views/chapters/Chairing.tsx'
@@ -53,10 +54,10 @@ const CONTENT: Record<ChapterId, ComponentType> = {
 }
 
 function App() {
-  const [day, setDay] = useState(0)
+  const day = useSelectedDay()
 
   return (
-    <PageTemplate hero={<DayHero index={day} onChange={setDay} />} lead={<DayPanel index={day} />} intro={<SiteIntro />}>
+    <PageTemplate hero={<DayHero index={day} onChange={setSelectedDay} />} lead={<DayPanel index={day} />} intro={<SiteIntro />}>
       {CHAPTERS.map((chapter) => {
         const Content = CONTENT[chapter.id]
         return (

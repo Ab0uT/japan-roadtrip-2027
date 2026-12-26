@@ -5,6 +5,7 @@ import { expect, test, type Page } from '@playwright/test'
 const legacy = readFileSync(join(import.meta.dirname, '../fixtures/legacy-v5.2.html'), 'utf8')
 
 const segment = (page: Page) => page.getByRole('radiogroup', { name: '切換路線' })
+const pageDays = (page: Page) => page.getByRole('radiogroup', { name: '選擇日期' })
 const select = (page: Page) => page.getByRole('combobox', { name: '切換路線' })
 const openDays = (page: Page) =>
   page.locator('#days details').evaluateAll((nodes) => nodes.map((node) => (node as HTMLDetailsElement).open))
@@ -51,7 +52,7 @@ test.describe('FR-003', () => {
     await page.goto('./')
     await page.locator('#days summary').nth(1).click()
     expect(await openDays(page)).toEqual([true, true])
-    await page.getByRole('radio', { name: '5/20' }).check()
+    await pageDays(page).getByRole('radio', { name: '5/20' }).check()
     expect(await openDays(page)).toEqual([true, true])
   })
 
@@ -76,7 +77,7 @@ test.describe('FR-003', () => {
       await segment(page).getByRole('radio', { name }).check()
       expect(expected[index]).toHaveLength(5)
       for (const [day, { stops, url }] of expected[index].entries()) {
-        await page.getByRole('radio', { name: `5/${17 + day}` }).check()
+        await pageDays(page).getByRole('radio', { name: `5/${17 + day}` }).check()
         await expect(page.getByText(`第 ${day + 1} 天，5/${17 + day}`)).toBeVisible()
         await expect(page.getByRole('list', { name: '當日路線' }).getByRole('listitem')).toHaveText(stops)
         const href = await page.getByRole('link', { name: '開啟當日導航' }).getAttribute('href')

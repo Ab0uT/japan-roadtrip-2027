@@ -1,3 +1,6 @@
+/** 離線地圖檔的範圍：西、南、東、北 */
+export const MAP_BOUNDS = [131.2, 33.9, 134.1, 35.7] as const
+
 export interface StopLocation {
   lng: number
   lat: number

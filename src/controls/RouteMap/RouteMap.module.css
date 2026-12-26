@@ -1,0 +1,115 @@
+.frame {
+  overflow: hidden;
+  border-radius: 1.25rem;
+}
+
+.map {
+  position: relative;
+  height: 440px;
+  overflow: hidden;
+  background: var(--map-sea);
+}
+
+.message {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  height: 100%;
+  margin: 0;
+  padding: 1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.message p {
+  margin: 0 0 1rem;
+}
+
+.zoom {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 2;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.zoom button {
+  background: var(--color-bar);
+  color: var(--color-bar-ink);
+}
+
+.source {
+  margin: 0;
+  padding: 0.375rem 0.875rem;
+  background: var(--color-field);
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.stops {
+  position: absolute;
+  inset: 0;
+  /* 站點不攔截地圖操作 */
+  pointer-events: none;
+}
+
+.line {
+  fill: none;
+  stroke: var(--map-line);
+  stroke-width: 4;
+  stroke-dasharray: 2 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.leader {
+  stroke: var(--color-ink);
+  stroke-width: 2;
+}
+
+.dot {
+  fill: var(--map-line);
+  stroke: var(--map-halo);
+  stroke-width: 2.5;
+}
+
+.badge {
+  fill: var(--color-selected);
+  stroke: var(--color-selected-ink);
+  stroke-width: 2;
+}
+
+.order,
+.orders,
+.name {
+  font-weight: 700;
+  dominant-baseline: central;
+}
+
+.order,
+.orders {
+  fill: var(--color-selected-ink);
+  font-size: 16px;
+  text-anchor: middle;
+}
+
+.orders {
+  font-size: 11px;
+}
+
+.name {
+  fill: var(--color-ink);
+  stroke: var(--map-halo);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-size: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .map {
+    height: 560px;
+  }
+}

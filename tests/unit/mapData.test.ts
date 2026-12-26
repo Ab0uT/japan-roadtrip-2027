@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { describe, expect, test } from 'vitest'
 import { DAYS } from '../../src/data/itinerary.ts'
-import { STOP_LOCATIONS } from '../../src/data/stopLocations.ts'
+import { MAP_BOUNDS, STOP_LOCATIONS } from '../../src/data/stopLocations.ts'
 
 const read = (name: string) => readFileSync(new URL(`../../public/map/${name}`, import.meta.url))
 const map = read('route.pmtiles')
@@ -17,6 +17,7 @@ describe('map-data', () => {
     expect(map.toString('latin1', 0, 7)).toBe('PMTiles')
     expect(map[7]).toBe(3)
     expect(map[101]).toBe(11)
+    expect(Object.values(bounds)).toEqual([...MAP_BOUNDS])
     expect(map.length).toBeLessThanOrEqual(15_000_000)
   })
 
