@@ -422,15 +422,19 @@
   - 證據：commit=e5df8b4f0c2d6dd2311c540c9950066a70b4344b；command=npm run e2e；exit=0；time=2026-12-26T22:32:50+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=191 項通過
   - 未解與下一步：FR-016 已完成：列印時展開全部收合內容、一律淺色、不印操作按鈕，保留日語句子；鍵盤測試逐一走過全站每個可操作元件，並修正手機快速列蓋住焦點的問題。使用者自行隱藏的內容（準備清單篩選、未選的求助情境）不列印，與舊版相同。FR-021 的 11 張對照畫面由測試產生於 `node_modules/.tmp/screens/`。未完成：標題字型（T031）尚未加入，加入後須重新產生畫面，再由負責人確認
 
-- [ ] T029 [US2] 手動觸發的發布流程
-  - 狀態：Pending
+- [x] T029 [US2] 手動觸發的發布流程
+  - 狀態：Done
   - 需求：FR-022
-  - 範圍：`.github/workflows/`、`README.md`、`README.txt`；不執行發布
+  - 範圍：`.github/workflows/`、`README.md`、`README.txt`、`tests/unit/`；不執行發布
   - 依賴：T001
   - 驗收：檢查流程檔：只有手動觸發，合併或推送不會發布；發布前必須通過測試；README 寫明發布與復原步驟
-  - 驗證：NotRun
-  - 證據：無
-  - 未解與下一步：GitHub Pages 設定由負責人變更
+  - 驗證：Passed
+  - 證據：commit=d220455b382f6afc6de62e36eb6a7f8777a867f8；command=npm run build；exit=0；time=2026-12-26T22:35:53+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=成功
+  - 證據：commit=d220455b382f6afc6de62e36eb6a7f8777a867f8；command=npm run lint；exit=0；time=2026-12-26T22:35:53+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=無錯誤
+  - 證據：commit=d220455b382f6afc6de62e36eb6a7f8777a867f8；command=npm test；exit=0；time=2026-12-26T22:35:53+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=49 項通過
+  - 證據：commit=d220455b382f6afc6de62e36eb6a7f8777a867f8；command=npm test -- -t FR-022；exit=0；time=2026-12-26T22:35:53+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=4 項通過，10 skipped,45 skipped
+  - 證據：commit=d220455b382f6afc6de62e36eb6a7f8777a867f8；command=npm run e2e；exit=0；time=2026-12-26T22:35:53+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=191 項通過
+  - 未解與下一步：流程只檢查過內容與格式，尚未在 GitHub 執行；其中的測試只在 Windows 跑過，首次在 Ubuntu 執行可能需要調整。已在全新複製的資料夾確認 `npm ci`、建置與單元測試可用。線上網站與 `main` 的 f4fcf1a 內容相同，因此合併前必須先建立復原用的標籤與分支，並把 Pages 來源改為 GitHub Actions，由負責人執行，步驟見 README
 
 - [ ] T030 [US2] 實機測試與負責人確認
   - 狀態：Pending
