@@ -342,15 +342,19 @@
   - 證據：無
   - 未解與下一步：下載擷取工具與地圖資料前，須先取得負責人同意；座標由負責人確認
 
-- [ ] T024 [US6] 路線地圖章的文字路線與外部導航連結
-  - 狀態：Pending
+- [x] T024 [US6] 路線地圖章的文字路線與外部導航連結
+  - 狀態：Done
   - 需求：FR-001、FR-027
-  - 範圍：`src/views/chapters/`、`src/data/`
+  - 範圍：`src/views/chapters/`、`src/data/`、`src/App.tsx`、`tests/e2e/`
   - 依賴：T007、T008
   - 驗收：`npm run e2e -- -g content:route`：A、B 各段文字與導航連結和舊版一致；沒有地圖時仍完整可用
-  - 驗證：NotRun
-  - 證據：無
-  - 未解與下一步：無
+  - 驗證：Passed
+  - 證據：commit=01038839bed4f4e66d590555a3bffe56d79a7e15；command=npm run build；exit=0；time=2026-12-26T21:42:56+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=成功
+  - 證據：commit=01038839bed4f4e66d590555a3bffe56d79a7e15；command=npm run lint；exit=0；time=2026-12-26T21:42:56+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=無錯誤
+  - 證據：commit=01038839bed4f4e66d590555a3bffe56d79a7e15；command=npm test；exit=0；time=2026-12-26T21:42:56+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=38 項通過
+  - 證據：commit=01038839bed4f4e66d590555a3bffe56d79a7e15；command=npm run e2e -- -g content:route；exit=0；time=2026-12-26T21:42:56+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=1 項通過
+  - 證據：commit=01038839bed4f4e66d590555a3bffe56d79a7e15；command=npm run e2e；exit=0；time=2026-12-26T21:42:56+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=144 項通過
+  - 未解與下一步：只有文字路線與外部導航，站內地圖於 T025 加入。比對導航網址時不計參數順序
 
 - [ ] T025 [US6] 站內地圖與 lazy load
   - 狀態：Pending
