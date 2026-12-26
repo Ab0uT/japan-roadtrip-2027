@@ -6,6 +6,7 @@ import { Select } from '../../controls/Select/Select.tsx'
 import { Tag } from '../../controls/Tag/Tag.tsx'
 import { LEVEL_LABELS, OWNER_LABELS, PREP_STAGES, type PrepItem, type PrepStatus } from '../../data/prep.ts'
 import { downloadText } from '../../services/download.ts'
+import { useShowHiddenContent } from '../../services/hiddenContent.ts'
 import { readChoice, writeText } from '../../services/storage.ts'
 import { filterPrep, isDone, prepProgress, statusOptions, type PrepFilters } from '../../utils/prep.ts'
 import chapter from './chapter.module.css'
@@ -44,6 +45,7 @@ const STATUSES: Options<PrepFilters['status']> = [
   { value: 'done', label: '已處理' },
 ]
 
+const ALL_ITEMS = { experience: 'all', role: 'all', level: 'all', status: 'all' } as const
 const ITEMS = PREP_STAGES.flatMap(({ items }) => items)
 const eachItem = (pick: (item: PrepItem) => PrepStatus): Record<number, PrepStatus> =>
   Object.fromEntries(ITEMS.map((item) => [item.id, pick(item)]))
@@ -51,11 +53,8 @@ const defaultStatus = (item: PrepItem) => statusOptions(item)[0]
 
 export function Prep() {
   const [filters, setFilters] = useState<PrepFilters>(() => ({
+    ...ALL_ITEMS,
     tripMode: readChoice('tripMode', ['solo', 'group'], 'solo'),
-    experience: 'all',
-    role: 'all',
-    level: 'all',
-    status: 'all',
   }))
   const [statuses, setStatuses] = useState(() =>
     eachItem((item) => readChoice(`prep-${item.id}`, statusOptions(item), defaultStatus(item))),
@@ -78,7 +77,13 @@ export function Prep() {
       ['2027 山陰山陽準備清單', ...ITEMS.map((item) => `${item.title}：${statuses[item.id]}`)].join('\n'),
     )
 
-  const stages = filterPrep(filters, statuses)
+  // 搜尋結果可能被篩選隱藏；單人模式隱藏的項目另改為多人檢視，不變更已存的模式
+  useShowHiddenContent('prep', (id) => {
+    const multiOnly = ITEMS.find((item) => item.id === id)?.multiOnly
+    setFilters({ ...ALL_ITEMS, tripMode: multiOnly ? 'group' : filters.tripMode })
+  })
+
+  const visible = new Set(filterPrep(filters, statuses).flatMap(({ items }) => items))
   const { done, total, notApplicable } = prepProgress(filters, statuses)
 
   return (
@@ -102,13 +107,13 @@ export function Prep() {
         <Select label="必要性" options={LEVELS} value={filters.level} onChange={(level) => filter({ level })} />
         <Select label="狀態" options={STATUSES} value={filters.status} onChange={(status) => filter({ status })} />
       </div>
-      <p role="status" className={chapter.small}>
+      <p role="status" data-search="off" className={chapter.small}>
         {filters.experience === 'all'
           ? '完整模式：依身分與篩選顯示。'
           : '經驗模式：預設精簡非必要教學；可選「建議」或「選用」重新查看。'}
-        {stages.length === 0 && '沒有符合篩選的事項。'}
+        {visible.size === 0 && '沒有符合篩選的事項。'}
       </p>
-      <div role="status" className={styles.progress}>
+      <div role="status" data-search="off" className={styles.progress}>
         <ProgressBar
           label="適用必要事項"
           value={done}
@@ -118,12 +123,12 @@ export function Prep() {
         <p className={chapter.small}>非必要事項不影響此進度。</p>
       </div>
       <div role="alert">{!saved && <Notice>瀏覽器無法儲存，關閉頁面後進度會遺失，請匯出清單備份。</Notice>}</div>
-      {stages.map(({ title, items }) => (
-        <section key={title}>
+      {PREP_STAGES.map(({ title, items }) => (
+        <section key={title} hidden={!items.some((item) => visible.has(item))}>
           <h3>{title}</h3>
           <ul className={styles.items}>
             {items.map((item) => (
-              <li key={item.id}>
+              <li key={item.id} hidden={!visible.has(item)} data-search="item" data-item={item.id}>
                 <Tag>{LEVEL_LABELS[item.level]}</Tag> <small>{item.owner ?? OWNER_LABELS[item.role]}</small>
                 <strong>{item.title}</strong>
                 <p>

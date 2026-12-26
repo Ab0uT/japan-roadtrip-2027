@@ -1,6 +1,12 @@
 import type { ReactNode } from 'react'
 
 const PATHS = {
+  search: (
+    <>
+      <circle cx="11" cy="11" r="7" />
+      <path d="M16.5 16.5L21 21" />
+    </>
+  ),
   go: <path d="M5 12h13M13 7l5 5-5 5" />,
   navigate: <path d="M12 3l7 17-7-4-7 4z" />,
   menu: <path d="M4 6h16M4 12h16M4 18h16" />,

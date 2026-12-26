@@ -1,12 +1,27 @@
 import { useEffect, useState } from 'react'
 
-/** 展開收合的內容後捲動到位；找不到對應內容時不動作。 */
-function reveal(id: string) {
-  const target = document.getElementById(id)
-  if (!target) return
+const HIGHLIGHT_MS = 3500
+
+/** 展開收合的內容後捲動到位。`highlight` 會短暫標示，並讓鍵盤從該處繼續操作。 */
+export function revealElement(target: Element, highlight = false) {
   for (let details = target.closest('details'); details; details = details.parentElement?.closest('details') ?? null)
     details.open = true
   target.scrollIntoView()
+  if (!highlight) return
+
+  if (target instanceof HTMLElement) {
+    if (target.tabIndex < 0) target.tabIndex = -1
+    target.focus({ preventScroll: true })
+  }
+  document.querySelector('[data-found]')?.removeAttribute('data-found')
+  target.setAttribute('data-found', '')
+  setTimeout(() => target.removeAttribute('data-found'), HIGHLIGHT_MS)
+}
+
+/** 找不到對應內容時不動作。 */
+function reveal(id: string) {
+  const target = document.getElementById(id)
+  if (target) revealElement(target)
 }
 
 function currentHash() {

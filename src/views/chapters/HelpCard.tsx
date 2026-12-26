@@ -3,6 +3,7 @@ import { CARD_LANGUAGES, inLanguage, type CardLanguage } from '../../controls/Di
 import { DisplayCard } from '../../controls/DisplayCard/DisplayCard.tsx'
 import { Select } from '../../controls/Select/Select.tsx'
 import { HELP_PHRASES } from '../../data/helpPhrases.ts'
+import { useShowHiddenContent } from '../../services/hiddenContent.ts'
 import styles from './chapter.module.css'
 
 const SITUATIONS = HELP_PHRASES.map(({ title }, index) => ({ value: String(index), label: title }))
@@ -11,6 +12,7 @@ const SITUATIONS = HELP_PHRASES.map(({ title }, index) => ({ value: String(index
 export function HelpCard() {
   const [situation, setSituation] = useState('0')
   const [language, setLanguage] = useState<CardLanguage>('both')
+  useShowHiddenContent('help', (item) => item !== undefined && setSituation(String(item)))
 
   return (
     <>
@@ -18,7 +20,9 @@ export function HelpCard() {
         <Select label="情境" options={SITUATIONS} value={situation} onChange={setSituation} />
         <Select label="語言" options={CARD_LANGUAGES} value={language} onChange={setLanguage} />
       </div>
-      <DisplayCard card={inLanguage(HELP_PHRASES[Number(situation)], language)} />
+      <div id="help-card">
+        <DisplayCard card={inLanguage(HELP_PHRASES[Number(situation)], language)} />
+      </div>
     </>
   )
 }

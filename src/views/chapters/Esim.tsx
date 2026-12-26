@@ -23,12 +23,12 @@ export function Esim() {
         <ExternalLink href="https://www.kkday.com/zh-tw">KKday</ExternalLink>　<ExternalLink href="https://7fly.tw/">7Fly</ExternalLink>　<ExternalLink href="https://www.travelcaf.com/">TravelCaf</ExternalLink>　<ExternalLink href="https://esimjoy.com.tw/">eSIMjoy</ExternalLink>
       </p>
       <Disclosure summary="Android 安裝">
-        <p>
+        <p data-search="off">
           設定 → 網路和網際網路 → SIM → 新增 eSIM；依業者指示掃碼，抵日選為數據 SIM 並設定漫遊。
         </p>
       </Disclosure>
       <Disclosure summary="iOS 安裝">
-        <p>
+        <p data-search="off">
           設定 → 行動服務 → 加入 eSIM；抵日選擇數據門號，關閉不必要的數據切換。
         </p>
       </Disclosure>

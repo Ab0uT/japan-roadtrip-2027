@@ -52,6 +52,8 @@ test.describe('theme', () => {
       await expect(page.getByRole('link', { name: link })).toBeFocused()
     }
     await page.keyboard.press('Tab')
+    await expect(page.getByRole('button', { name: '全站搜尋' })).toBeFocused()
+    await page.keyboard.press('Tab')
     await expect(largeButton(page)).toBeFocused()
     await page.keyboard.press('Enter')
     await expect(root(page)).toHaveCSS('font-size', '20px')

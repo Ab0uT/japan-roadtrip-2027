@@ -46,3 +46,15 @@ select {
 html {
   scroll-padding-top: 5.5rem;
 }
+
+/* 以 hidden 隱藏的內容仍留在頁面，供全站搜尋使用；各元件的排列方式不可讓它出現 */
+[hidden] {
+  display: none !important;
+}
+
+/* 搜尋結果的短暫標示 */
+[data-found] {
+  outline: 3px solid var(--color-link);
+  outline-offset: 4px;
+  border-radius: 0.5rem;
+}

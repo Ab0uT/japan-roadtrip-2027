@@ -17,7 +17,7 @@ export function BudgetCalculator() {
   const { values, saved, items, total, perPerson } = useBudget()
 
   return (
-    <div role="group" aria-label="預算試算">
+    <div role="group" aria-label="預算試算" data-search="off">
       <div className={styles.summary}>
         <div role="status">
           <div className={styles.label}>每人平均</div>

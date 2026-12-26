@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { FullScreenCard } from '../../controls/DisplayCard/FullScreenCard.tsx'
 import { TextField } from '../../controls/TextField/TextField.tsx'
 import { PHRASES, type Phrase } from '../../data/phrases.ts'
+import { useShowHiddenContent } from '../../services/hiddenContent.ts'
 import { normalizeText } from '../../utils/text.ts'
 import styles from './PhraseList.module.css'
 
@@ -12,6 +13,7 @@ export function PhraseList() {
 
   const keyword = normalizeText(query)
   const matches = PHRASES.filter(({ zh, ja, romaji }) => normalizeText(zh + ja + romaji).includes(keyword))
+  useShowHiddenContent('language', () => setQuery(''))
   const result = matches.length ? `找到 ${matches.length} 句` : '沒有符合的句子，可換個說法或看下方的補充句'
 
   return (
@@ -26,8 +28,16 @@ export function PhraseList() {
         hint={keyword && result}
       />
       <div className={styles.list}>
-        {matches.map((phrase) => (
-          <button key={phrase.ja} type="button" aria-haspopup="dialog" className={styles.phrase} onClick={() => setShown(phrase)}>
+        {PHRASES.map((phrase) => (
+          <button
+            key={phrase.ja}
+            type="button"
+            aria-haspopup="dialog"
+            hidden={!matches.includes(phrase)}
+            data-search="item"
+            className={styles.phrase}
+            onClick={() => setShown(phrase)}
+          >
             <small>{phrase.zh}</small>
             <span lang="ja">{phrase.ja}</span>
             <small>{phrase.romaji}</small>

@@ -1,0 +1,92 @@
+.open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  width: 3rem;
+  min-height: 3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 1.5rem;
+  background: var(--color-control);
+  color: var(--color-control-ink);
+  cursor: pointer;
+}
+
+.open span {
+  display: none;
+}
+
+.dialog {
+  width: min(42rem, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  /* 固定在上方，手機鍵盤出現時仍看得到結果 */
+  margin-top: 0.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 1.5rem;
+  background: var(--color-card);
+  color: var(--color-ink);
+  overscroll-behavior: contain;
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+.top {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: var(--color-card);
+}
+
+.field {
+  flex: 1;
+  min-width: 0;
+}
+
+.results {
+  margin: 0;
+  padding: 0 1rem 1rem;
+  list-style: none;
+}
+
+.results:empty {
+  display: none;
+}
+
+.results button {
+  display: grid;
+  gap: 0.125rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.625rem 0;
+  border: 0;
+  border-top: 1px solid var(--color-line);
+  background: transparent;
+  color: var(--color-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.results small {
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 1024px) {
+  .open {
+    justify-content: flex-start;
+    flex: 0 1 21rem;
+    padding: 0 1.125rem;
+  }
+
+  .open span {
+    display: inline;
+  }
+}

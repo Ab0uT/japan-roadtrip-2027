@@ -10,7 +10,7 @@ export function DisplayCard({ card }: { card: CardContent }) {
   const [open, setOpen] = useState(false)
 
   return (
-    <div>
+    <div data-search="off">
       <div className={styles.inline} aria-live="polite">
         <strong>{card.title}</strong>
         <CardText card={card} />

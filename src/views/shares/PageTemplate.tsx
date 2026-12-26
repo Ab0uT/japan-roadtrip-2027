@@ -4,6 +4,7 @@ import { HeroScene } from '../../controls/Scene/Scene.tsx'
 import { CHAPTERS } from '../../data/chapters.ts'
 import { ChapterJump, ChapterList, QuickBar } from './ChapterNav.tsx'
 import { useCurrentChapter, useHashNavigation } from './navigation.ts'
+import { SiteSearch } from './SiteSearch.tsx'
 import { ThemeSwitch } from './theme/ThemeSwitch.tsx'
 import styles from './PageTemplate.module.css'
 
@@ -31,14 +32,17 @@ export function PageTemplate({ hero, lead, intro, children }: PageTemplateProps)
         跳到內容
       </a>
       <div className={styles.toolbar}>
-        <a href="#top" className={styles.brand}>
-          山陰・山陽 2027
-        </a>
-        <ThemeSwitch />
-        <div className={styles.sos}>
-          <ButtonLink variant="sos" href="#help">
-            緊急求助
-          </ButtonLink>
+        <div className={styles.tools}>
+          <a href="#top" className={styles.brand}>
+            山陰・山陽 2027
+          </a>
+          <SiteSearch />
+          <ThemeSwitch />
+          <div className={styles.sos}>
+            <ButtonLink variant="sos" href="#help">
+              緊急求助
+            </ButtonLink>
+          </div>
         </div>
       </div>
 

@@ -34,8 +34,6 @@ for (const id of MIGRATED)
       expect(expected.split(before)).toHaveLength(2)
       expected = expected.replace(before, after)
     }
-    // 單人模式會隱藏一個項目，改用多人才能比對全部內容
-    if (id === 'prep') await page.addInitScript(() => localStorage.setItem('sanin27-tripMode', 'group'))
     await page.goto('./')
     const [before, after] = await page.evaluate(
       ([html, chapter, interactive]) => {

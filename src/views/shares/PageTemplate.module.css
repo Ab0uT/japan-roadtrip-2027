@@ -18,11 +18,30 @@
   position: sticky;
   top: 0;
   z-index: 6;
+  container: toolbar / inline-size;
+  padding: 0.75rem min(1rem, 4vw);
+  background: var(--scene-sky);
+}
+
+.tools {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.75rem min(1rem, 4vw);
-  background: var(--scene-sky);
+}
+
+/* 小螢幕加大字模式：縮小間距，讓四個按鈕都放得下 */
+@container toolbar (width < 17rem) {
+  .tools {
+    gap: 0.25rem;
+  }
+
+  .tools button {
+    width: 2.5rem;
+  }
+
+  .sos a {
+    padding-inline: 0.75rem;
+  }
 }
 
 .toolbar :focus-visible,
@@ -81,8 +100,11 @@
 
 @media (min-width: 1024px) {
   .toolbar {
-    gap: 0.75rem;
     padding: 1rem 2.5rem;
+  }
+
+  .tools {
+    gap: 0.75rem;
   }
 
   .brand {
