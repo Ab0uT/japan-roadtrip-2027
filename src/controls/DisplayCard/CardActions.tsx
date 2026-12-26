@@ -8,7 +8,7 @@ import styles from './DisplayCard.module.css'
 
 const PROBLEMS: Record<SpeechProblem, string> = {
   unsupported: '此裝置不支援朗讀，請直接展示文字',
-  'no-voice': '此裝置沒有這個語言的語音，請直接展示文字',
+  'no-voice': '若沒有聲音，請直接展示文字',
   failed: '朗讀不可用，請直接展示文字',
 }
 

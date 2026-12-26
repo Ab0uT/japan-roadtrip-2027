@@ -153,12 +153,20 @@ test.describe('FR-013', () => {
     await closed(page)
   })
 
-  test('沒有日語語音或朗讀出錯時，提示改用展示', async ({ page, context }) => {
+  test('清單沒有日語時仍嘗試朗讀並提示；朗讀出錯時，提示改用展示', async ({ page, context }) => {
     await mockSpeech(page, { voices: ['zh-TW', 'en-US'] })
     await open(page)
     await page.getByRole('button', { name: '日語朗讀' }).click()
-    await expect(page.getByRole('status')).toHaveText('此裝置沒有這個語言的語音，請直接展示文字')
-    expect((await speechLog(page)).spoken).toEqual([])
+    await expect(page.getByRole('status')).toHaveText('若沒有聲音，請直接展示文字')
+    expect((await speechLog(page)).spoken).toEqual([{ text: '救急車を呼んでください。', lang: 'ja-JP' }])
+
+    // 確定無法朗讀時，改為顯示錯誤
+    const failing = await context.newPage()
+    await mockSpeech(failing, { voices: ['zh-TW'], error: 'language-unavailable' })
+    await open(failing)
+    await failing.getByRole('button', { name: '日語朗讀' }).click()
+    await expect(failing.getByRole('status')).toHaveText('朗讀不可用，請直接展示文字')
+    expect((await speechLog(failing)).spoken).toHaveLength(1)
 
     const other = await context.newPage()
     // 語音清單尚未載入時仍嘗試朗讀
