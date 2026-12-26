@@ -306,15 +306,19 @@
 
 ## US5 快速找到資訊
 
-- [ ] T021 [US5] 搜尋計算：`src/utils/search.ts`
-  - 狀態：Pending
+- [x] T021 [US5] 搜尋計算：`src/utils/search.ts`
+  - 狀態：Done
   - 需求：FR-004
   - 範圍：`src/utils/`、`tests/unit/`
   - 依賴：T002
   - 驗收：`npm test -- -t FR-004`：不分全半形與大小寫，多詞同時符合，同義詞有效；無結果與空白輸入正確處理
-  - 驗證：NotRun
-  - 證據：無
-  - 未解與下一步：無
+  - 驗證：Passed
+  - 證據：commit=7db341978e4470cdbd3a9ffb9b3f14b3b3a7bd5d；command=npm run build；exit=0；time=2026-12-26T21:40:07+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=成功
+  - 證據：commit=7db341978e4470cdbd3a9ffb9b3f14b3b3a7bd5d；command=npm run lint；exit=0；time=2026-12-26T21:40:07+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=無錯誤
+  - 證據：commit=7db341978e4470cdbd3a9ffb9b3f14b3b3a7bd5d；command=npm test；exit=0；time=2026-12-26T21:40:07+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=38 項通過
+  - 證據：commit=7db341978e4470cdbd3a9ffb9b3f14b3b3a7bd5d；command=npm test -- -t FR-004；exit=0；time=2026-12-26T21:40:07+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=6 項通過，7 skipped,32 skipped
+  - 證據：commit=7db341978e4470cdbd3a9ffb9b3f14b3b3a7bd5d；command=npm run e2e；exit=0；time=2026-12-26T21:40:07+08:00；env=Windows 11、Node 22.18.0、本機 Chrome；output=143 項通過
+  - 未解與下一步：只有計算，介面與五個搜尋詞的筆數核對於 T022 進行
 
 - [ ] T022 [US5] 全站搜尋介面與前往結果
   - 狀態：Pending
