@@ -2,10 +2,10 @@
 
 // 核心快取：頁面、樣式與所有章節，每次建置換新。舊版網站也使用這個前綴，更新後會一併清除。
 const CORE_PREFIX = 'sanin-guide-'
-const CORE = `${CORE_PREFIX}9c988cf22e0b`
+const CORE = `${CORE_PREFIX}cfe8a3455820`
 const FILES = [
-  "./assets/index-BWZzAZV5.js",
   "./assets/index-CM71p4H7.css",
+  "./assets/index-tSeDCauH.js",
   "./assets/title-chinese-traditional-j6WwSfSM.woff2",
   "./icon-192.png",
   "./icon-512.png",
@@ -17,9 +17,9 @@ const FILES = [
 // 地圖快取：地圖程式與資料。名稱不隨建置改變，網站改版時只下載有變更的檔案
 const MAP = 'sanin-map'
 const MAP_FILES = [
-  "./assets/MapCanvas-BYiFGwmI.js",
   "./assets/MapCanvas-Bp8PX4d-.css",
-  "./assets/maplibre-gl-D57OdqBG.js",
+  "./assets/MapCanvas-CpGGsKqv.js",
+  "./assets/maplibre-gl-BGCpBlRE.js",
   "./assets/maplibre-gl-worker-CLgqgpg1.mjs",
   "./map/route.pmtiles?v=0bf8547ab31c"
 ]
